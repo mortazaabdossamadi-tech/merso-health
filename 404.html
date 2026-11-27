@@ -389,6 +389,7 @@ header,.pbar,nav,main,footer{position:relative;z-index:1}
 <section id="home"><div id="hOut"></div>
 <div class="qgrid" id="go"><button class="btn" data-go="check">پایش علائم</button><button class="btn" data-go="period">پریود و تخمک‌گذاری</button><button class="btn" data-go="preg">سن بارداری</button><button class="btn" data-go="gdm">دیابت بارداری</button></div>
 <div class="card" style="padding:13px 15px"><b>نکته امروز</b><p id="tip" style="margin:3px 0 0;font-size:14px;color:var(--mute)"></p></div>
+<div class="card" id="visitCard" style="padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>آمار بازدید سایت</b><p id="visitSub" style="margin:3px 0 0;font-size:13px;color:var(--mute)">در حال بارگذاری...</p></div><div id="visitNums" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
 <div class="inst-card" id="instCard">
   <div><b>نصب مِرسو در گوشی</b><p class="hint" id="instSub">دسترسی سریع مثل اپلیکیشن بدون نیاز به مرورگر</p></div>
   <button class="btn" id="installBtn" style="margin:0;flex:none;padding:9px 15px;border-radius:12px">نصب در گوشی</button>
@@ -1974,6 +1975,38 @@ $('#topInstBtn').onclick=triggerInstall;
 $('#instClose').onclick=()=>{$('#instModal').hidden=true};
 $('#instModal').onclick=e=>{if(e.target===$('#instModal'))$('#instModal').hidden=true};
 $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
+
+/* ---------- آمار بازدید ---------- */
+(function initVisits(){
+  const sub=$('#visitSub'),nums=$('#visitNums');
+  if(!sub||!nums)return;
+  const d=iso(today());
+  let st={total:0,days:[],today:0,last:''};
+  try{const raw=JSON.parse(localStorage.getItem('g:visits')||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw)){st.total=+raw.total||0;st.days=Array.isArray(raw.days)?raw.days.slice(-90):[];st.today=+raw.today||0;st.last=typeof raw.last==='string'?raw.last:''}}catch(e){}
+  if(st.last!==d){st.today=0;st.last=d}
+  let counted=false;
+  try{counted=!!sessionStorage.getItem('merso_v_done')}catch(e){}
+  if(!counted){
+    st.total+=1;st.today+=1;
+    if(!st.days.includes(d))st.days.push(d);
+    try{localStorage.setItem('g:visits',JSON.stringify(st));sessionStorage.setItem('merso_v_done','1')}catch(e){}
+  }
+  const render=(gTotal,gToday,isGlobal)=>{
+    const pill=(lbl,val)=>`<span class="pill p-ok" style="font-size:12.5px">${lbl}: <b>${fa(val)}</b></span>`;
+    if(isGlobal){
+      sub.textContent='آمار لحظه‌ای بازدیدکنندگان وب‌سایت مِرسو (بدون کوکی و ردیابی)';
+      nums.innerHTML=pill('بازدید امروز',gToday)+pill('کل بازدیدها',gTotal)+pill('بازدید شما',st.total);
+    }else{
+      sub.textContent='آمار استفاده شما روی این دستگاه (برای آمار کل سایت، KV کلادفلر را وصل کنید)';
+      nums.innerHTML=pill('بازدید امروز شما',st.today)+pill('کل بازدید شما',st.total)+pill('روزهای فعال',st.days.length);
+    }
+  };
+  render(0,0,false);
+  fetch('/api/visits',{method:counted?'GET':'POST',headers:{'Accept':'application/json'}}).then(r=>r.ok?r.json():null).then(j=>{
+    if(j&&j.global===true&&typeof j.total==='number'){render(j.total,j.today||0,true)}
+  }).catch(()=>{});
+})();
+
 </script>
 </body>
 </html>
