@@ -26,4 +26,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: command: pages deploy dist --project-name=healthproject --commit-dirty=true
+          command: pages deploy dist --project-name=healthproject --commit-dirty=true
