@@ -1,0 +1,58 @@
+name: Security Audit
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Cloudflare Pages security headers & CSP hash
+        run: |
+          python3 - << 'PYEOF'
+          import re, hashlib, base64, sys
+
+          with open('_headers', 'r', encoding='utf-8') as f:
+              headers = f.read()
+
+          required = [
+              'Content-Security-Policy:',
+              'Strict-Transport-Security:',
+              'X-Content-Type-Options: nosniff',
+              'X-Frame-Options:',
+              'Referrer-Policy:',
+              'Cross-Origin-Opener-Policy:',
+          ]
+          for r in required:
+              if r not in headers:
+                  print(f"ERROR: Missing required header: {r}")
+                  sys.exit(1)
+
+          for page in ('index.html', '404.html'):
+              with open(page, 'r', encoding='utf-8') as f:
+                  html = f.read()
+              m = re.search(r'<script>([\s\S]*?)</script>', html)
+              if not m:
+                  print(f"ERROR: No <script> tag found in {page}")
+                  sys.exit(1)
+              digest = base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode('ascii')
+              expected = f"'sha256-{digest}'"
+              if expected not in headers:
+                  print(f"ERROR: CSP hash mismatch for {page}! Expected {expected} in _headers")
+                  sys.exit(1)
+              if re.search(r'\beval\s*\(|new\s+Function\b|document\.write\b', html):
+                  print(f"ERROR: Dangerous JS sink detected in {page}")
+                  sys.exit(1)
+
+          print("All security header and CSP hash checks passed!")
+          PYEOF
