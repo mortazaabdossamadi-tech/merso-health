@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مِرسو | دستیار هوشمند سلامت و مامایی بانوان</title>
 <meta name="description" content="مِرسو؛ دستیار هوشمند سلامت و مامایی بانوان برای پیگیری پریود و تخمک‌گذاری، محاسبه سن بارداری (LMP و سونوگرافی NT)، دیابت بارداری و پایش علائم.">
-<meta name="theme-color" content="#7a2e5c">
+<meta name="theme-color" content="#149d8c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="مِرسو">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%237a2e5c%27/%3E%3Cpath d=%27M32 18v28M18 32h28%27 stroke=%27%23fff%27 stroke-width=%276%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%23149d8c%27/%3E%3Cpath d=%27M32 18v28M18 32h28%27 stroke=%27%23fff%27 stroke-width=%276%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--bg:#fdf8fb;--card:rgba(255,255,255,.86);--ink:#2b1f2a;--mute:#675a6b;--line:#eadce6;--brand:#7a2e5c;--brand2:#f5e3ee;--ok:#267954;--okb:#e3f5ec;--chk:#a86400;--chkb:#fff2d8;--bad:#b3261e;--badb:#fde6e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#1d1520;--card:#2a1f2d;--ink:#f4e9f1;--mute:#b7a6b6;--line:#44344a;--brand:#e5a3cc;--brand2:#3d2740;--ok:#7fd1a2;--okb:#1f3a2c;--chk:#f0b955;--chkb:#3d3016;--bad:#ff9b92;--badb:#47201f}
@@ -178,6 +178,59 @@ header,.pbar,nav,main,footer{position:relative;z-index:1}
 .hd-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .top-inst{margin:0;display:inline-flex;align-items:center;gap:7px;background:var(--brand);color:#fff;border:0;border-radius:99px;padding:8px 15px;font:600 13.5px Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(122,46,92,.2)}
 .top-inst:hover{opacity:.92}
+
+:root{--bg:#f4f7f9;--card:#ffffff;--ink:#1e293b;--mute:#64748b;--line:#e6ecf0;--brand:#149d8c;--brand-d:#0d7e71;--brand2:#e6f7f4;--ok:#0f9d58;--okb:#e6f7ef;--chk:#b45309;--chkb:#fef3c7;--bad:#dc2626;--badb:#fee2e2}
+body{background:#f4f7f9;padding-bottom:96px}
+.med-bg{display:none!important}
+header{background:transparent!important;border:0!important;backdrop-filter:none!important;padding:14px 18px 6px!important;max-width:540px!important}
+.hd-in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd-brand{display:flex;align-items:center;gap:10px}
+.hd-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#18b29f,#0d7e71);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(20,157,140,.25)}
+header h1{font-size:18px;margin:0;color:var(--ink)}
+header p{font-size:12px;margin:0;color:var(--mute)}
+.top-inst{background:#e6f7f4;color:#0d7e71;border:1px solid #bfeae3;border-radius:99px;padding:6px 12px;font:600 12px Vazirmatn,Tahoma,sans-serif;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.pbar,nav,main,footer{max-width:540px!important;padding-inline:16px!important}
+nav#nav{display:none;padding-top:6px!important}
+nav#nav.open{display:grid}
+.card{border-radius:20px;border:1px solid #edf2f5;box-shadow:0 4px 18px rgba(15,23,42,.045)}
+.hero-app{background:linear-gradient(135deg,#17ad9b 0%,#0b7a6d 100%);color:#fff;border-radius:24px;padding:20px;margin:8px 0 16px;box-shadow:0 12px 28px rgba(20,157,140,.24);position:relative;overflow:hidden}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hero-lbl{font-size:12.5px;opacity:.9;font-weight:600}
+.hero-big{font-size:28px;font-weight:800;line-height:1.3;margin:2px 0 8px}
+.hero-bar{height:7px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin:10px 0 12px}
+.hero-bar i{display:block;height:100%;background:#fff;border-radius:99px}
+.hero-bot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero-btn{background:#fff;color:#0d7e71;border:0;border-radius:99px;padding:8px 18px;font:700 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.ring-wrap{position:relative;width:72px;height:72px;flex:none;display:grid;place-items:center}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-txt{position:absolute;font-size:14px;font-weight:800;color:#fff}
+.greet-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.greet-name{font-size:20px;font-weight:800;color:var(--ink)}
+.greet-date{font-size:12px;color:var(--mute)}
+.qrow4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.qtile{background:#fff;border:1px solid #edf2f5;border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.035);font:600 12px Vazirmatn,Tahoma,sans-serif;color:var(--ink)}
+.qtile:active{transform:scale(.97)}
+.qico{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+.qi-mint{background:#d1fae5;color:#0d7e71}.qi-pink{background:#fce7f3;color:#db2777}.qi-sky{background:#e0f2fe;color:#0284c7}.qi-lav{background:#ede9fe;color:#7c3aed}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.sec-hd b{font-size:16px;color:var(--ink)}
+.sec-all{background:none;border:0;color:var(--brand);font:700 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer;padding:2px 4px}
+.tgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcard{background:#fff;border:1px solid #edf2f5;border-radius:20px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:0 4px 14px rgba(15,23,42,.04);cursor:pointer;text-align:right}
+.tcard b{font-size:14.5px;color:var(--ink);display:block;margin-top:4px}
+.tcard p{margin:0;font-size:12px;color:var(--mute);line-height:1.5}
+.tcard .go-lnk{color:var(--brand);font-size:12.5px;font-weight:700;margin-top:4px}
+.sugg-card{background:#fff;border:1px solid #edf2f5;border-radius:18px;padding:13px 14px;margin:10px 0;display:flex;align-items:center;gap:13px;box-shadow:0 4px 14px rgba(15,23,42,.035)}
+.sugg-ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;font-size:22px}
+.si-teal{background:linear-gradient(135deg,#2dd4bf,#0d9488);color:#fff}
+.si-pink{background:linear-gradient(135deg,#f472b6,#db2777);color:#fff}
+.si-blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff}
+.bnav{position:fixed;bottom:0;left:0;right:0;max-width:540px;margin:auto;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #e6ecf0;border-radius:22px 22px 0 0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:80;box-shadow:0 -6px 24px rgba(15,23,42,.06)}
+.bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#64748b;font:600 11px Vazirmatn,Tahoma,sans-serif;cursor:pointer;padding:4px 0}
+.bnav button.on{color:var(--brand)}
+.bnav .fab{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#18b29f,#0d7e71);color:#fff;margin-top:-24px;box-shadow:0 8px 20px rgba(20,157,140,.35);display:grid;place-items:center;font-size:26px;font-weight:400;border:4px solid #f4f7f9}
+.inst-card{background:#fff;border:1px solid #edf2f5;border-radius:18px;padding:13px 15px;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
 </style>
 </head>
 <body>
@@ -201,7 +254,7 @@ header,.pbar,nav,main,footer{position:relative;z-index:1}
   <svg class="med-ico c5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg>
   <svg class="med-ico c6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-7-6-11Z"/></svg>
 </div>
-<header><div class="hd-in"><div><h1>مِرسو</h1><p>دستیار هوشمند سلامت و مامایی بانوان | بر پایه منابع مامایی و زنان ویلیامز</p></div><button type="button" class="top-inst" id="topInstBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب در گوشی</span></button></div></header>
+<header><div class="hd-in"><div class="hd-brand"><div class="hd-logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div><h1>مِرسو</h1><p>همراه سلامت بانوان</p></div></div><button type="button" class="top-inst" id="topInstBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب در گوشی</span></button></div></header>
 <div class="pbar" id="pbar"></div>
 <nav role="tablist" id="nav"></nav>
 <main>
@@ -385,16 +438,29 @@ header,.pbar,nav,main,footer{position:relative;z-index:1}
 <h2>علائم طبیعی در سیکل ماهانه</h2><div id="n2"></div>
 <div class="warn">اگر شدت علامتی ناگهان زیاد شد یا نگرانتان کرد، «طبیعی» بودنش را با پزشک یا ماما چک کنید.</div>
 </section>
-<section id="home"><div id="hOut"></div>
-<div class="qgrid" id="go"><button class="btn" data-go="check">پایش علائم</button><button class="btn" data-go="period">پریود و تخمک‌گذاری</button><button class="btn" data-go="preg">سن بارداری</button><button class="btn" data-go="gdm">دیابت بارداری</button></div>
-<div class="card" style="padding:13px 15px"><b>نکته امروز</b><p id="tip" style="margin:3px 0 0;font-size:14px;color:var(--mute)"></p></div>
-<div class="card" id="visitCard" style="padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>آمار بازدید سایت</b><p id="visitSub" style="margin:3px 0 0;font-size:13px;color:var(--mute)">در حال بارگذاری...</p></div><div id="visitNums" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+<section id="home">
+<div class="greet-row"><div class="greet-name" id="greetName">سلام دوست عزیز 👋</div><div class="greet-date" id="greetDate"></div></div>
+<div id="hOut"></div>
+<div class="qrow4" id="go">
+  <button class="qtile" data-go="preg"><span class="qico qi-mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>سن بارداری</span></button>
+  <button class="qtile" data-go="check"><span class="qico qi-pink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10Z"/></svg></span><span>سلامت و علائم</span></button>
+  <button class="qtile" data-go="period"><span class="qico qi-sky"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span><span>چرخه</span></button>
+  <button class="qtile" data-go="wt"><span class="qico qi-lav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l5-5 4 4 7-8"/></svg></span><span>شاخص‌ها</span></button>
+</div>
+<div class="sec-hd"><b>ابزارهای پرکاربرد</b><button type="button" class="sec-all" id="allToolsBtn">همه ←</button></div>
+<div class="tgrid2">
+  <div class="tcard" data-jump="preg"><div><span class="qico qi-mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>سن بارداری</b><p>هفته دقیق و تاریخ زایمان تخمینی</p></div><span class="go-lnk">شروع ←</span></div>
+  <div class="tcard" data-jump="gdm"><div><span class="qico qi-pink"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-7-6-11Z"/></svg></span><b>دیابت بارداری</b><p>ارزیابی عوامل خطر و قند خون</p></div><span class="go-lnk">شروع ←</span></div>
+</div>
+<div class="sec-hd"><b>پیشنهاد امروز</b></div>
+<div class="sugg-card"><div class="sugg-ico si-teal">📖</div><div style="flex:1"><b>نکته امروز</b><p id="tip" style="margin:3px 0 0;font-size:13px;color:var(--mute)"></p></div></div>
+<div class="sugg-card" id="visitCard"><div class="sugg-ico si-pink">💗</div><div style="flex:1"><b>آمار بازدید سایت</b><p id="visitSub" style="margin:2px 0 6px;font-size:12.5px;color:var(--mute)">در حال بارگذاری...</p><div id="visitNums" style="display:flex;gap:6px;flex-wrap:wrap"></div></div></div>
 <div class="inst-card" id="instCard">
-  <div><b>نصب مِرسو در گوشی</b><p class="hint" id="instSub">دسترسی سریع مثل اپلیکیشن بدون نیاز به مرورگر</p></div>
+  <div><b>نصب مِرسو در گوشی</b><p class="hint" id="instSub" style="margin:2px 0 0">دسترسی سریع مثل اپلیکیشن بدون نیاز به مرورگر</p></div>
   <button class="btn" id="installBtn" style="margin:0;flex:none;padding:9px 15px;border-radius:12px">نصب در گوشی</button>
 </div>
 <div class="util-row">
-  <button class="btn g" id="bkToggle" style="font-size:13.5px;padding:9px 14px">نسخه پشتیبان و بازیابی</button>
+  <button class="btn g" id="bkToggle" style="font-size:13px;padding:8px 14px">نسخه پشتیبان و بازیابی</button>
 </div>
 <div class="card" id="bkBox" hidden><p class="hint" style="margin-top:0">اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود. برای انتقال به گوشی دیگر فایل پشتیبان بگیرید.</p><div class="chips"><button class="btn g" id="bk">دانلود پشتیبان</button><button class="btn g" id="rs">بازیابی از فایل</button></div><input type="file" id="rf" accept=".json" hidden></div>
 </section>
@@ -483,6 +549,13 @@ header,.pbar,nav,main,footer{position:relative;z-index:1}
     </div>
   </div>
 </div>
+<nav class="bnav" id="bnav" aria-label="ناوبری پایین">
+  <button type="button" data-bn="home" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
+  <button type="button" data-bn="toolsMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>ابزارها</span></button>
+  <button type="button" data-bn="log" aria-label="ثبت روزانه"><span class="fab">+</span></button>
+  <button type="button" data-bn="food"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>مقالات</span></button>
+  <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
+</nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -1537,12 +1610,29 @@ pregnant:['از هفته ۲۸ شمارش حرکات جنین را روزانه �
 postpartum:['استراحت، تغذیه و کمک گرفتن از خانواده، بخشی از درمان است.','ویزیت ۴ تا ۶ هفته بعد از زایمان را از دست ندهید.'],
 meno:['کلسیم، ویتامین D و تمرین مقاومتی از استخوان‌ها محافظت می‌کنند.','هر خونریزی بعد از یائسگی را به پزشک بگویید.']};
 function homeP(){
-  if(!ld('prof'))return '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>خوش آمدید به مِرسو</b><p class="hint" style="margin:2px 0 0">برای شخصی‌سازی برنامه و محاسبه‌ها، پروفایل خود را بسازید.</p></div><button class="btn" data-go="prof" style="margin:0">ساخت پروفایل</button></div>';
-  const p=PR(),A=actions().filter(x=>x.l>=2).slice(0,2);
-  let h=`<div class="card" style="padding:13px 15px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>سلام ${esc(p.n||'')}</b> <span class="pill p-ok">${STG[p.st||'cycle']}</span></div><button class="btn g" data-go="plan" style="margin:0;padding:5px 12px;font-size:13px">برنامه کامل من</button></div>`;
-  if(A.length)h+=A.map(x=>`<div class="act a${x.l}" style="margin:8px 0 0"><div>${x.l===3?'🔴':'🟠'}</div><div>${x.x}</div></div>`).join('');
-  return h+'</div>'}
+  const p=PR(),has=!!ld('prof'),name=p.n&&p.n!=='من'?p.n:'دوست عزیز';
+  const gn=$('#greetName'),gd=$('#greetDate');
+  if(gn)gn.textContent=`سلام ${esc(name)} جان 👋`;
+  if(gd)gd.textContent=fs(today());
+  const lmp=ld('lmpE');
+  let lbl='وضعیت فعلی',big='سیکل ماهانه',sub='برای محاسبه دقیق، پروفایل خود را کامل کنید',pct=has?compl(p):25,goTab=has?'plan':'prof',btnTxt=has?'مشاهده جزئیات':'ساخت پروفایل';
+  if(lmp){
+    const l=P(lmp),days=dd(l,today());
+    if(days>=0&&days<=294){
+      const wk=Math.floor(days/7),edd=add(l,280);
+      pct=Math.min(100,Math.max(5,Math.round(days/280*100)));
+      lbl='هفته بارداری';big=`هفته ${fa(wk)}`;sub=`تاریخ تخمینی زایمان: ${fs(edd)}`;goTab='preg';btnTxt='مشاهده جزئیات';
+    }
+  }else if(has){
+    big=STG[p.st||'cycle']||'سیکل ماهانه';
+    const A=actions().filter(x=>x.l>=2);
+    sub=A.length?A[0].x:'برنامه مراقبت شخصی شما آماده است';
+  }
+  const circ=188.4,off=circ-(circ*pct/100);
+  return `<div class="hero-app"><div class="hero-top"><div><div class="hero-lbl">${lbl}</div><div class="hero-big">${big}</div></div><div class="ring-wrap"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span class="ring-txt">${fa(pct)}٪</span></div></div><div class="hero-bar"><i style="width:${pct}%"></i></div><div class="hero-bot"><div class="hero-lbl" style="font-weight:400">${sub}</div><button type="button" class="hero-btn" data-go="${goTab}">${btnTxt}</button></div></div>`;
+}
 function homeX(){const t=today(),st=stg(),has=!!ld('prof');
+  const A=has?(TIPS_ST[st]||[]).concat(TIPS):TIPS;$('#tip').textContent=A[(t.getDate()+t.getMonth())%A.length]}
   $('#go').innerHTML=(has?(GO[st]||GO.cycle):GO.old).map(x=>`<button class="btn${x[0]==='danger'?' g':''}" data-go="${x[0]}">${ic(NAV_OF[x[0]]||x[0])}<span>${x[1]}</span></button>`).join('');
   const A=has?(TIPS_ST[st]||[]).concat(TIPS):TIPS;$('#tip').textContent=A[(t.getDate()+t.getMonth())%A.length]}
 
@@ -2005,6 +2095,31 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
   fetch('/api/visits',{method:counted?'GET':'POST',headers:{'Accept':'application/json'}}).then(r=>r.ok?r.json():null).then(j=>{
     if(j&&j.global===true&&typeof j.total==='number'){render(j.total,j.today||0,true)}
   }).catch(()=>{});
+})();
+
+
+/* ---- Modern App UI Wiring ---- */
+(function(){
+  const nav=$('#nav'),bnav=$('#bnav');
+  $('#home').addEventListener('click',e=>{
+    const g=e.target.closest('[data-go],[data-jump]');
+    if(g){show(g.dataset.go||g.dataset.jump);return}
+  });
+  const allBtn=$('#allToolsBtn');
+  if(allBtn&&nav){allBtn.onclick=()=>{nav.classList.toggle('open');if(nav.classList.contains('open'))nav.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+  if(bnav){
+    bnav.onclick=e=>{
+      const b=e.target.closest('[data-bn]');if(!b)return;
+      const t=b.dataset.bn;
+      bnav.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+      if(t==='toolsMenu'){
+        if(nav){nav.classList.toggle('open');if(nav.classList.contains('open'))nav.scrollIntoView({behavior:'smooth',block:'start'})}
+        return;
+      }
+      if(nav)nav.classList.remove('open');
+      show(t);
+    };
+  }
 })();
 
 </script>
