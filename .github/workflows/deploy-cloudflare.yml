@@ -19,7 +19,8 @@ jobs:
       - name: Prepare publish directory
         run: |
           mkdir -p dist
-          cp index.html 404.html _headers manifest.webmanifest sw.js icon-192.png icon-512.png app.js bg-medical.jpg dist/
+          cp index.html 404.html _headers manifest.webmanifest sw.js icon-192.png icon-512.png app.js bg-medical.jpg merso-logo.png dist/
+          if [ -d fetus ]; then cp -r fetus dist/; fi
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
