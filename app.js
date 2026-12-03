@@ -1880,9 +1880,10 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     const phone=($('#consultPhone')?.value||'').trim();
     const note=($('#consultNote')?.value||'').trim();
     if(!service||!date||!time||!name||!phone||!note){toast('لطفاً همه فیلدهای ضروری را تکمیل کنید.');return}
-    if(!/^09\d{9}$/.test(phone.replace(/[\s-]/g,''))){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کنید.');return}
+    const phoneDigits=phone.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\\s-]/g,'');
+    if(!/^09\d{9}$/.test(phoneDigits)){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کنید.');return}
     const dateLabel=typeof fmtShort==='function'?fmtShort(date):date;
-    const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phone,'توضیحات: '+note,'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\n');
+    const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phoneDigits,'توضیحات: '+note,'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\n');
     const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
     let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
