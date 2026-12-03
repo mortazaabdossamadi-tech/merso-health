@@ -1857,36 +1857,43 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
 })();
 
 
-/* ---- Dedicated consultation request flow ---- */
+/* ---- Appointment request flow (confirmation by provider) ---- */
 (function initConsultServices(){
   const form=$('#consultRequest');
   if(!form)return;
+  const dateInput=$('#consultDate');
+  if(dateInput){dateInput.min=iso(today());}
   document.addEventListener('click',e=>{
     const pick=e.target.closest('[data-service]');
     if(!pick)return;
     const sel=$('#consultService');
     if(sel)sel.value=pick.dataset.service||'';
     const box=$('#consultRequest');
-    if(box){box.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#consultNote')?.focus(),250)}
+    if(box){box.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#consultDate')?.focus(),250)}
   });
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const service=$('#consultService')?.value||'';
+    const date=$('#consultDate')?.value||'';
+    const time=$('#consultTime')?.value||'';
     const name=($('#consultName')?.value||'').trim();
     const phone=($('#consultPhone')?.value||'').trim();
     const note=($('#consultNote')?.value||'').trim();
-    if(!service||!note){toast('نوع خدمت و توضیح درخواست را تکمیل کنید.');return}
-    const message=['سلام، برای دریافت خدمات مِرسو درخواست دارم.','نوع خدمت: '+service,name?'نام: '+name:'',phone?'شماره تماس: '+phone:'','توضیحات: '+note].filter(Boolean).join('\n');
-    const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
+    if(!service||!date||!time||!name||!phone||!note){toast('لطفاً همه فیلدهای ضروری را تکمیل کنید.');return}
+    if(!/^09\\d{9}$/.test(phone.replace(/[\\s-]/g,''))){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کنید.');return}
+    const dateLabel=typeof fmtShort==='function'?fmtShort(date):date;
+    const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phone,'توضیحات: '+note,'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\\n');
     let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
-    if(copied)toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
-    else{
+    const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
+    if(copied){
+      toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
+    }else{
       const noteBox=$('#consultNote');
       if(noteBox){noteBox.value=message;noteBox.focus();noteBox.select()}
       toast('متن درخواست آماده شد؛ آن را کپی و در تلگرام ارسال کنید.');
     }
     if(!chatWindow)toast('تلگرام را باز کنید و متن درخواست را ارسال کنید.');
   });
-})();
+})();;
 
