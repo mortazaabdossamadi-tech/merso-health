@@ -322,6 +322,17 @@ section.on{animation:secFadeIn .22s ease-out}
 .auth-tabs button.on{background:#7a2e5c;color:#fff;border-color:#7a2e5c}
 .auth-msg{font-size:12.5px;margin:6px 0 0;font-weight:600}
 .auth-msg.err{color:#b3261e}.auth-msg.ok{color:#0f766e}
+
+.consult-top{max-width:540px;margin:6px auto 4px;padding:0 16px;position:relative;z-index:2}
+.consult-bar{background:linear-gradient(135deg,rgba(245,227,238,.94),rgba(255,255,255,.96));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #e4c2d7;border-radius:18px;padding:11px 13px;box-shadow:0 6px 18px rgba(122,46,92,.09)}
+.consult-bar-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.consult-bar-hd b{font-size:13.5px;color:#681f4d;display:flex;align-items:center;gap:6px}
+.copy-id-btn{background:#fff;color:#7a2e5c;border:1px solid #dfb5ce;border-radius:99px;padding:3px 10px;font:600 11.5px Vazirmatn,Tahoma,sans-serif;cursor:pointer;direction:ltr}
+.copy-id-btn:active{transform:scale(.96)}
+.consult-bar-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb-bale{background:linear-gradient(135deg,#0ea5a0,#0b7e7a);color:#fff}
+.cb-tg{background:linear-gradient(135deg,#8d386c,#681f4d);color:#fff}
+.consult-bar .consult-btn{padding:9px 10px;font-size:12.5px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -347,6 +358,23 @@ section.on{animation:secFadeIn .22s ease-out}
   <svg class="med-ico c6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-7-6-11Z"/></svg>
 </div>
 <header><div class="hd-in"><div class="hd-brand"><div class="hd-logo-wrap"><img src="./merso-logo.png" alt="مِرسو | MerSo" class="hd-logo-img"></div><div><h1>مِرسو</h1><p>همراه سلامت بانوان</p><span class="hd-ref">بر اساس آخرین رفرنس‌های مامایی</span></div></div><button type="button" class="top-inst" id="topInstBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>نصب در گوشی</span></button></div></header>
+<div class="consult-top" id="consultTop">
+  <div class="consult-bar">
+    <div class="consult-bar-hd">
+      <b>🩺 ویزیت و مشاوره با کارشناس مامایی</b>
+      <button type="button" class="copy-id-btn" id="copyMidwifeId" title="کپی آیدی">📋 @midwife_soniya</button>
+    </div>
+    <div class="consult-bar-btns">
+      <a class="consult-btn cb-bale" href="https://ble.ir/midwife_soniya" target="_blank" rel="noopener noreferrer">
+        <span>پیام در بله (بدون فیلتر)</span>
+      </a>
+      <a class="consult-btn cb-tg" id="tgConsultLink" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer">
+        <span>پیام در تلگرام</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <div class="pbar" id="pbar"></div>
 <nav role="tablist" id="nav"></nav>
 <main>
@@ -544,21 +572,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <div class="tcard" data-jump="preg"><div><span class="qico qi-mint"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="currentColor" fill-opacity=".14"/><path d="M8 3v4M16 3v4M3.5 9.5h17"/><path d="M9.5 14.5l1.8 1.8 3.5-3.5"/></svg></span><b>سن بارداری</b><p>هفته دقیق و تاریخ زایمان تخمینی</p></div><span class="go-lnk">شروع ←</span></div>
   <div class="tcard" data-jump="gdm"><div><span class="qico qi-pink"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.2 4.2-6 7.7-6 11a6 6 0 0 0 12 0c0-3.3-2.8-6.8-6-11Z" fill="currentColor" fill-opacity=".16"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2.8 2.5"/></svg></span><b>دیابت بارداری</b><p>ارزیابی عوامل خطر و قند خون</p></div><span class="go-lnk">شروع ←</span></div>
 </div>
-<div class="consult-card" id="consultCard">
-  <div class="consult-hd">
-    <span class="qico qi-pink"><svg class="ico-heart" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-    <div><b>مشاوره و دریافت ویزیت آنلاین</b><p>برای دریافت مشاوره تخصصی، مستقیم در تلگرام پیام دهید</p></div>
-  </div>
-  <div class="consult-btns" style="grid-template-columns:1fr">
-    <a class="consult-btn cb-midwife" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-.9-.6-1.6-1.5-1.3L2.7 10.1c-.9.3-.9 1.6 0 1.9l4.5 1.4 1.7 5.3c.2.7 1.1.9 1.6.4l2.5-2.4 4.7 3.5c.7.5 1.7.1 1.9-.8l2.3-14.8z"/></svg>
-      <span>ویزیت و مشاوره با کارشناس مامایی<small>@midwife_soniya</small></span>
-    </a>
-  </div>
-</div>
-<div class="sec-hd"><b>پیشنهاد امروز</b></div>
-<div class="sugg-card"><div class="sugg-ico si-teal"><svg class="ico-float" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22z" fill="currentColor" fill-opacity=".18"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2z" fill="currentColor" fill-opacity=".18"/></svg></div><div style="flex:1"><b>نکته امروز</b><p id="tip" style="margin:3px 0 0;font-size:13px;color:var(--mute)"></p></div></div>
-<div class="sugg-card" id="visitCard"><div class="sugg-ico si-pink"><svg class="ico-heart" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-7.5-10.2A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.5 2.8c0 5.4-7.5 10.2-7.5 10.2Z" fill="currentColor" fill-opacity=".22"/><path class="ico-ecg" d="M7.5 11.5h2l1.2-2.2 1.8 4.2 1.3-2h2.7"/></svg></div><div style="flex:1"><b>آمار بازدید سایت</b><p id="visitSub" style="margin:2px 0 6px;font-size:12.5px;color:var(--mute)">در حال بارگذاری...</p><div id="visitNums" style="display:flex;gap:6px;flex-wrap:wrap"></div></div></div>
 <div class="inst-card"  id="instCard">
   <div><b>نصب مِرسو در گوشی</b><p class="hint" id="instSub" style="margin:2px 0 0">دسترسی سریع مثل اپلیکیشن بدون نیاز به مرورگر</p></div>
   <button class="btn" id="installBtn" style="margin:0;flex:none;padding:9px 15px;border-radius:12px">نصب در گوشی</button>
@@ -683,6 +696,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=12" defer></script>
+<script src="./app.js?v=13" defer></script>
 </body>
 </html>

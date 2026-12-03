@@ -1824,3 +1824,32 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     }
   }).catch(()=>{});
 })();
+
+
+/* ---- Midwife Consultation Copy ID & Smart Telegram Link ---- */
+(function(){
+  const cp=$('#copyMidwifeId');
+  if(cp){
+    cp.onclick=()=>{
+      const id='@midwife_soniya';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(id).then(()=>toast('آیدی @midwife_soniya کپی شد.')).catch(()=>toast('آیدی: @midwife_soniya'));
+      }else{
+        const ta=document.createElement('textarea');ta.value=id;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');toast('آیدی @midwife_soniya کپی شد.')}catch(e){toast('آیدی: @midwife_soniya')}
+        document.body.removeChild(ta);
+      }
+    };
+  }
+  const tg=$('#tgConsultLink');
+  if(tg){
+    tg.onclick=e=>{
+      const isMob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+      if(isMob){
+        e.preventDefault();
+        window.location.href='tg://resolve?domain=midwife_soniya';
+        setTimeout(()=>{window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer')},900);
+      }
+    };
+  }
+})();
