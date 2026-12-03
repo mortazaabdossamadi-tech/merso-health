@@ -333,6 +333,33 @@ section.on{animation:secFadeIn .22s ease-out}
 .cb-bale{background:linear-gradient(135deg,#0ea5a0,#0b7e7a);color:#fff}
 .cb-tg{background:linear-gradient(135deg,#8d386c,#681f4d);color:#fff}
 .consult-bar .consult-btn{padding:9px 10px;font-size:12.5px;border-radius:12px}
+
+/* ---- Dedicated consultation services ---- */
+.consult-page-hero{background:linear-gradient(135deg,#7a2e5c 0%,#4b1738 100%);color:#fff;border-radius:22px;padding:20px;margin:8px 0 16px;box-shadow:0 12px 28px rgba(122,46,92,.2);position:relative;overflow:hidden}
+.consult-page-hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.16);border-radius:50%;left:-52px;top:-80px;box-shadow:0 0 0 22px rgba(255,255,255,.04),0 0 0 46px rgba(255,255,255,.035)}
+.consult-page-hero .eyebrow{font-size:12px;opacity:.82;font-weight:700}
+.consult-page-hero h2{color:#fff;margin:7px 0;font-size:21px}
+.consult-page-hero p{color:rgba(255,255,255,.88);font-size:13px;line-height:1.9;margin:0;max-width:520px}
+.consult-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 16px}
+.consult-service{background:#fff;border:1px solid #ead5e2;border-radius:18px;padding:14px;box-shadow:0 5px 16px rgba(72,25,54,.055);display:flex;flex-direction:column;min-height:190px}
+.consult-service-icon{width:45px;height:45px;border-radius:15px;background:#f5e3ee;color:#7a2e5c;display:grid;place-items:center;margin-bottom:10px}
+.consult-service-icon svg{width:24px;height:24px}
+.consult-service b{font-size:14px;color:#4b1738}
+.consult-service p{font-size:12px;line-height:1.8;color:var(--mute);margin:5px 0 12px;flex:1}
+.consult-service button{border:0;border-radius:11px;background:#7a2e5c;color:#fff;padding:9px 10px;font:700 12px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.consult-service button:active{transform:scale(.98)}
+.consult-request{background:#fff;border:1px solid #ead5e2;border-radius:20px;padding:15px;margin:14px 0;box-shadow:0 6px 20px rgba(72,25,54,.05)}
+.consult-request h3{font-size:16px;color:#681f4d;margin:0 0 5px}
+.consult-request .hint{margin:0 0 12px}
+.consult-request label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 5px;color:var(--ink)}
+.consult-request input,.consult-request select,.consult-request textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff;color:var(--ink);font:13px Vazirmatn,Tahoma,sans-serif}
+.consult-request textarea{min-height:92px;resize:vertical}
+.consult-request .btn{width:100%;margin-top:12px}
+.consult-contact-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.consult-contact-row a{display:flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;border-radius:12px;padding:10px;font-size:12px;font-weight:700}
+.consult-privacy{background:#fff8e8;border:1px solid #f2dfb3;color:#72521b;border-radius:13px;padding:11px 12px;font-size:11.5px;line-height:1.9;margin:12px 0}
+@media(max-width:390px){.consult-service-grid{gap:8px}.consult-service{padding:11px;min-height:200px}.consult-contact-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -664,6 +691,68 @@ section.on{animation:secFadeIn .22s ease-out}
 <label for="pnn">نام پروفایل جدید</label><input id="pnn" maxlength="30"><button class="btn" id="pnb">ساخت پروفایل جدید</button>
 <div><button class="btn g" id="pdel">حذف این پروفایل و همه داده‌هایش</button></div></div>
 </section>
+
+<section id="consult">
+  <div class="consult-page-hero">
+    <div class="eyebrow">خدمات سلامت مِرسو</div>
+    <h2>مشاوره و ویزیت آنلاین</h2>
+    <p>خدمت موردنظرتان را انتخاب کنید و درخواست خود را برای هماهنگی با کارشناس ارسال کنید. برای بررسی مدارک پزشکی، فایل یا تصویر واضح گزارش را پس از شروع گفتگو بفرستید.</p>
+  </div>
+  <h2>خدمات قابل درخواست</h2>
+  <div class="consult-service-grid">
+    <article class="consult-service">
+      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M8 13h8M8 17h6M8 9h2"/></svg></div>
+      <b>تفسیر آزمایش‌های پزشکی</b>
+      <p>بررسی نتایج آزمایش و توضیح موارد خارج از محدوده، با توجه به شرح حال و شرایط فرد.</p>
+      <button type="button" data-service="تفسیر آزمایش‌های پزشکی">درخواست تفسیر آزمایش</button>
+    </article>
+    <article class="consult-service">
+      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="m21 15-5-5-8 8"/></svg></div>
+      <b>تفسیر سونوگرافی</b>
+      <p>توضیح گزارش سونوگرافی، بررسی اصطلاحات و پاسخ به پرسش‌های مرتبط با نتیجه.</p>
+      <button type="button" data-service="تفسیر سونوگرافی">درخواست تفسیر سونوگرافی</button>
+    </article>
+    <article class="consult-service">
+      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 12h5"/></svg></div>
+      <b>مشاوره تلفنی</b>
+      <p>ثبت درخواست برای گفت‌وگوی تلفنی و هماهنگی زمان تماس با ارائه‌دهنده خدمت.</p>
+      <button type="button" data-service="مشاوره تلفنی">درخواست مشاوره تلفنی</button>
+    </article>
+    <article class="consult-service">
+      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 22h8M12 19v3M8 10h8M12 7v6"/></svg></div>
+      <b>ویزیت آنلاین</b>
+      <p>درخواست ویزیت غیرحضوری و هماهنگی درباره زمان و بستر برگزاری جلسه.</p>
+      <button type="button" data-service="ویزیت آنلاین">درخواست ویزیت آنلاین</button>
+    </article>
+  </div>
+  <div class="consult-request">
+    <h3>ثبت درخواست مشاوره</h3>
+    <p class="hint">اطلاعات زیر فقط برای آماده‌سازی پیام درخواست شماست و در این سایت ذخیره یا ارسال نمی‌شود.</p>
+    <form id="consultRequest">
+      <label for="consultService">نوع خدمت</label>
+      <select id="consultService" required>
+        <option value="">انتخاب کنید</option>
+        <option>تفسیر آزمایش‌های پزشکی</option>
+        <option>تفسیر سونوگرافی</option>
+        <option>مشاوره تلفنی</option>
+        <option>ویزیت آنلاین</option>
+      </select>
+      <label for="consultName">نام (اختیاری)</label>
+      <input id="consultName" maxlength="60" autocomplete="name" placeholder="نام شما">
+      <label for="consultPhone">شماره تماس (اختیاری)</label>
+      <input id="consultPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="شماره‌ای برای هماهنگی">
+      <label for="consultNote">توضیح کوتاه درخواست</label>
+      <textarea id="consultNote" maxlength="700" placeholder="مثلاً می‌خواهم نتیجه آزمایش خونم بررسی شود..." required></textarea>
+      <button class="btn" type="submit">کپی متن درخواست و باز کردن تلگرام</button>
+    </form>
+    <div class="consult-contact-row">
+      <a class="cb-bale" href="https://ble.ir/midwife_soniya" target="_blank" rel="noopener noreferrer">گفت‌وگو در بله</a>
+      <a class="cb-tg" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer">گفت‌وگو در تلگرام</a>
+    </div>
+  </div>
+  <div class="consult-privacy">نکته مهم: این بخش سامانه نوبت‌دهی یا تماس تصویری نیست؛ درخواست شما برای هماهنگی به پیام‌رسان منتقل می‌شود. مدارک پزشکی و اطلاعات هویتی حساس را فقط پس از اطمینان از هویت و صلاحیت ارائه‌دهنده خدمت ارسال کنید. در صورت علائم اورژانسی، منتظر پاسخ آنلاین نمانید و با ۱۱۵ تماس بگیرید.</div>
+</section>
+
 </main>
 <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
 <div class="modal-bg" id="instModal" hidden role="dialog" aria-modal="true" aria-labelledby="instTitle">
