@@ -1201,7 +1201,7 @@ function homeP(){
   return `<div class="hero-app"><div class="hero-top"><div><div class="hero-lbl">${lbl}</div><div class="hero-big">${big}</div></div><div class="ring-wrap"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span class="ring-txt">${fa(pct)}٪</span></div></div><div class="hero-bar"><i style="width:${pct}%"></i></div><div class="hero-bot"><div class="hero-lbl" style="font-weight:400">${sub}</div><button type="button" class="hero-btn" data-go="${goTab}">${btnTxt}</button></div></div>`;
 }
 function homeX(){const t=today(),st=stg(),has=!!ld('prof');
-  const A=has?(TIPS_ST[st]||[]).concat(TIPS):TIPS;$('#tip').textContent=A[(t.getDate()+t.getMonth())%A.length]}
+  const A=has?(TIPS_ST[st]||[]).concat(TIPS):TIPS;if($('#tip'))$('#tip').textContent=A[(t.getDate()+t.getMonth())%A.length]}
 
 
 /* ---------- ناوبری ---------- */
