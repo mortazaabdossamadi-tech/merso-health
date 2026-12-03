@@ -195,15 +195,10 @@ function fetusImgFile(w){
 function hydrateFetusImgs(root){
   if(!root)return;
   root.querySelectorAll('img.wdev-photo').forEach(img=>{
-    img.addEventListener('load',()=>{
-      img.hidden=false;
-      const fb=img.nextElementSibling;if(fb)fb.hidden=true;
-    });
-    img.addEventListener('error',()=>{img.hidden=true});
-    if(img.complete&&img.naturalWidth>0){
-      img.hidden=false;
-      const fb=img.nextElementSibling;if(fb)fb.hidden=true;
-    }
+    const fb=img.nextElementSibling;
+    img.addEventListener('error',()=>{img.hidden=true;if(fb)fb.hidden=false});
+    img.addEventListener('load',()=>{img.hidden=false;if(fb)fb.hidden=true});
+    if(img.complete&&img.naturalWidth===0){img.hidden=true;if(fb)fb.hidden=false}
   });
 }
 
@@ -212,8 +207,8 @@ function renderWdevCard(w){
   const wd=WDEV[wKey];
   if(!wd)return '';
   const sz=WSIZE[wKey]||'';
-  const src=fetusImgFile(wKey);
-  return `<div class="wdev-card"><div class="wdev-flex"><div class="wdev-illu"><img class="wdev-photo" src="${src}" alt="تکامل جنین هفته ${fa(w)}" loading="lazy" hidden><span class="wdev-fb">${fetalSvg(wKey)}</span></div><div class="wdev-body"><b>تکامل جنین در هفته ${fa(w)} (بر اساس ویلیامز)</b><span class="wdev-meta">${wd[0]}</span>${sz?`<span class="wdev-size">اندازه: ${sz}</span>`:''}<p>${wd[1]}</p><div class="wdev-credit">منبع علمی متن: مامایی ویلیامز | تصویرسازی آموزشی اختصاصی مِرسو</div></div></div></div>`;
+  const src=fetusImgFile(wKey)+'?v=8';
+  return `<div class="wdev-card"><div class="wdev-flex"><div class="wdev-illu"><img class="wdev-photo" src="${src}" alt="تکامل جنین هفته ${fa(w)}"><span class="wdev-fb" hidden>${fetalSvg(wKey)}</span></div><div class="wdev-body"><b>تکامل جنین در هفته ${fa(w)} (بر اساس ویلیامز)</b><span class="wdev-meta">${wd[0]}</span>${sz?`<span class="wdev-size">اندازه: ${sz}</span>`:''}<p>${wd[1]}</p><div class="wdev-credit">منبع علمی متن: مامایی ویلیامز | تصویرسازی آموزشی اختصاصی مِرسو</div></div></div></div>`;
 }
 
 function renderWdevExplorer(initW){
