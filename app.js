@@ -1883,9 +1883,9 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     if(!/^09\d{9}$/.test(phone.replace(/[\s-]/g,''))){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کنید.');return}
     const dateLabel=typeof fmtShort==='function'?fmtShort(date):date;
     const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phone,'توضیحات: '+note,'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\n');
+    const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
     let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
-    const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
     if(copied){
       toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
     }else{
