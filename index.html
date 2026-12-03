@@ -726,8 +726,8 @@ section.on{animation:secFadeIn .22s ease-out}
     </article>
   </div>
   <div class="consult-request">
-    <h3>ثبت درخواست مشاوره</h3>
-    <p class="hint">اطلاعات زیر فقط برای آماده‌سازی پیام درخواست شماست و در این سایت ذخیره یا ارسال نمی‌شود.</p>
+    <h3>درخواست نوبت آنلاین</h3>
+    <p class="hint">تاریخ و ساعت دلخواهتان را انتخاب کنید. پس از ارسال، برای تأیید نهایی نوبت با شما هماهنگ می‌شود.</p>
     <form id="consultRequest">
       <label for="consultService">نوع خدمت</label>
       <select id="consultService" required>
@@ -737,20 +737,34 @@ section.on{animation:secFadeIn .22s ease-out}
         <option>مشاوره تلفنی</option>
         <option>ویزیت آنلاین</option>
       </select>
-      <label for="consultName">نام (اختیاری)</label>
-      <input id="consultName" maxlength="60" autocomplete="name" placeholder="نام شما">
-      <label for="consultPhone">شماره تماس (اختیاری)</label>
-      <input id="consultPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="شماره‌ای برای هماهنگی">
-      <label for="consultNote">توضیح کوتاه درخواست</label>
-      <textarea id="consultNote" maxlength="700" placeholder="مثلاً می‌خواهم نتیجه آزمایش خونم بررسی شود..." required></textarea>
-      <button class="btn" type="submit">کپی متن درخواست و باز کردن تلگرام</button>
+      <div class="row">
+        <div>
+          <label for="consultDate">تاریخ پیشنهادی نوبت</label>
+          <input id="consultDate" type="date" required>
+        </div>
+        <div>
+          <label for="consultTime">ساعت پیشنهادی</label>
+          <select id="consultTime" required>
+            <option value="">انتخاب ساعت</option>
+            <option>۹ تا ۱۲</option><option>۱۲ تا ۱۵</option><option>۱۵ تا ۱۸</option><option>۱۸ تا ۲۱</option>
+          </select>
+        </div>
+      </div>
+      <label for="consultName">نام و نام خانوادگی</label>
+      <input id="consultName" maxlength="60" autocomplete="name" placeholder="نام شما" required>
+      <label for="consultPhone">شماره تماس</label>
+      <input id="consultPhone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="مثلاً ۰۹۱۲۱۲۳۴۵۶۷" required>
+      <label for="consultNote">توضیح کوتاه درخواست (بدون اطلاعات پزشکی حساس)</label>
+      <textarea id="consultNote" maxlength="500" placeholder="در صورت نیاز، توضیح کوتاهی درباره درخواستتان بنویسید..." required></textarea>
+      <p class="hint">ارسال فرم به معنی ثبت درخواست است، نه تأیید قطعی نوبت. زمان نهایی پس از بررسی و هماهنگی اعلام می‌شود.</p>
+      <button class="btn" type="submit">ارسال درخواست نوبت در تلگرام</button>
     </form>
     <div class="consult-contact-row">
       <a class="cb-bale" href="https://ble.ir/midwife_soniya" target="_blank" rel="noopener noreferrer">گفت‌وگو در بله</a>
       <a class="cb-tg" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer">گفت‌وگو در تلگرام</a>
     </div>
   </div>
-  <div class="consult-privacy">نکته مهم: این بخش سامانه نوبت‌دهی یا تماس تصویری نیست؛ درخواست شما برای هماهنگی به پیام‌رسان منتقل می‌شود. مدارک پزشکی و اطلاعات هویتی حساس را فقط پس از اطمینان از هویت و صلاحیت ارائه‌دهنده خدمت ارسال کنید. در صورت علائم اورژانسی، منتظر پاسخ آنلاین نمانید و با ۱۱۵ تماس بگیرید.</div>
+  <div class="consult-privacy">نکته مهم: این بخش درخواست نوبت را آماده و برای هماهنگی به پیام‌رسان منتقل می‌کند؛ تا زمان تأیید ارائه‌دهنده، نوبت قطعی نیست. مدارک پزشکی و اطلاعات هویتی حساس را فقط پس از اطمینان از هویت و صلاحیت ارائه‌دهنده خدمت ارسال کنید. در صورت علائم اورژانسی، منتظر پاسخ آنلاین نمانید و با ۱۱۵ تماس بگیرید.</div>
 </section>
 
 </main>
@@ -788,6 +802,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=14" defer></script>
+<script src="./app.js?v=15" defer></script>
 </body>
 </html>
