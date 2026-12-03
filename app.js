@@ -56,11 +56,13 @@ const IC={
   food:'<path d="M12 20c4.5 0 7-3.5 7-8.5 0-3-2-5.5-5-6.5-1 2.5-3 4-6 4 0 6 1.5 11 4 11Z"/><path d="M12 20V11"/>',
   post:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/>',
   cu:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
-  danger:'<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/>'
+  danger:'<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
+  consult:'<path d="M22 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L2 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M9 12h6M12 9v6"/>'
 };
 const ic=k=>`<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.home}</svg></span>`;
 const tabs=[
   ['home','خانه'],
+  ['consult','مشاوره و ویزیت'],
   ['plan','برنامه من'],
   ['period','پریود و تخمک‌گذاری'],
   ['preg','سن و روزشمار بارداری'],
@@ -74,7 +76,7 @@ const tabs=[
   ['post','پس از زایمان'],
   ['cu','مراقبت‌ها و چکاپ']
 ];
-const ALL_SEC=['home','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
+const ALL_SEC=['home','consult','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
 const NAV_OF={danger:'check',norm:'check',dly:'preg',tools:'wt',cl:'cu'};
 function show(id){
   if(!ALL_SEC.includes(id))id='home';
@@ -1853,3 +1855,37 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     };
   }
 })();
+
+
+/* ---- Dedicated consultation request flow ---- */
+(function initConsultServices(){
+  const form=$('#consultRequest');
+  if(!form)return;
+  document.addEventListener('click',e=>{
+    const pick=e.target.closest('[data-service]');
+    if(!pick)return;
+    const sel=$('#consultService');
+    if(sel)sel.value=pick.dataset.service||'';
+    const box=$('#consultRequest');
+    if(box){box.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#consultNote')?.focus(),250)}
+  });
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const service=$('#consultService')?.value||'';
+    const name=($('#consultName')?.value||'').trim();
+    const phone=($('#consultPhone')?.value||'').trim();
+    const note=($('#consultNote')?.value||'').trim();
+    if(!service||!note){toast('نوع خدمت و توضیح درخواست را تکمیل کنید.');return}
+    const message=['سلام، برای دریافت خدمات مِرسو درخواست دارم.','نوع خدمت: '+service,name?'نام: '+name:'',phone?'شماره تماس: '+phone:'','توضیحات: '+note].filter(Boolean).join('\n');
+    let copied=false;
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
+    if(copied)toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
+    else{
+      const noteBox=$('#consultNote');
+      if(noteBox){noteBox.value=message;noteBox.focus();noteBox.select()}
+      toast('متن درخواست آماده شد؛ آن را کپی و در تلگرام ارسال کنید.');
+    }
+    window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
+  });
+})();
+
