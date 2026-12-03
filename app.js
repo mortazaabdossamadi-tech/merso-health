@@ -1877,6 +1877,7 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     const note=($('#consultNote')?.value||'').trim();
     if(!service||!note){toast('نوع خدمت و توضیح درخواست را تکمیل کنید.');return}
     const message=['سلام، برای دریافت خدمات مِرسو درخواست دارم.','نوع خدمت: '+service,name?'نام: '+name:'',phone?'شماره تماس: '+phone:'','توضیحات: '+note].filter(Boolean).join('\n');
+    const chatWindow=window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
     let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
     if(copied)toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
@@ -1885,7 +1886,7 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
       if(noteBox){noteBox.value=message;noteBox.focus();noteBox.select()}
       toast('متن درخواست آماده شد؛ آن را کپی و در تلگرام ارسال کنید.');
     }
-    window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer');
+    if(!chatWindow)toast('تلگرام را باز کنید و متن درخواست را ارسال کنید.');
   });
 })();
 
