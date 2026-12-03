@@ -364,6 +364,7 @@ function dly(d){
     tri=w<14?'سه‌ماهه اول':w<28?'سه‌ماهه دوم':'سه‌ماهه سوم';
   let ck={};if(td)try{ck=JSON.parse(ld('dk'+iso(t))||'{}')}catch(e){}
   let h=`<div class="res"><div class="hint">${td?'امروز':'روز '+fa(DN)}${l?' | '+fmt(add(l,DN)):''}</div><div class="big">${fa(w)} هفته و ${fa(r)} روز</div><div>${tri}</div><div class="bar"><i style="width:${Math.min(100,DN/280*100)}%"></i></div>${edd?`<div class="hint">تاریخ احتمالی زایمان (${fa(Math.max(0,dd(t,edd)))} روز دیگر)</div><div><b>${fmt(edd)}</b></div>`:''}</div>`;
+  h+=renderWdevCard(w);
   h+=`<div class="card"><b>${s[2]}</b><p>${s[3]}</p></div>`;
   h+=`<div class="card"><b>💊 مکمل‌ها</b>${s[4].map((x,i)=>td?`<label class="ck"><input type="checkbox" data-k="${i}"${ck[i]?' checked':''}>${x}</label>`:`<div class="ck">• ${x}</div>`).join('')}<p class="hint">${td?'تیک بزنید تا ثبت امروز بماند. ':''}دوز دقیق مکمل‌ها را پزشک یا ماما برای شما تأیید کند.</p></div>`;
   h+=`<div class="card"><b>✅ کارهای این روزها</b><ul>${s[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
@@ -371,6 +372,7 @@ function dly(d){
   if(q.length||nx)h+=`<div class="card"><b>🗓️ آزمایش و سونوگرافی</b>${q.map(x=>`<div class="ck">${TY[x[2]][0]} ${x[3]}</div>`).join('')}${nx?`<p class="hint">مورد بعدی: ${nx[3]} (از هفته ${fa(nx[0])}، ${fa(nx[0]*7-DN)} روز دیگر)</p>`:''}<button class="btn g" data-go="scr">برنامه کامل غربالگری</button></div>`;
   if(DN>=294)h+='<p class="err">به ۴۲ هفته رسیده یا گذشته‌اید؛ همین حالا با پزشک تماس بگیرید.</p>';
   $('#dlyOut').innerHTML=h+'<button class="btn g" data-go="danger">علائم خطر بارداری</button>';
+  hydrateFetusImgs($('#dlyOut'));
 }
 $('#dly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)show(b.dataset.go);else if(b.dataset.d)dly(b.dataset.d==='0'?'t':DN+ +b.dataset.d)});
 $('#dlyN').oninput=e=>{if(e.target.value!=='')dly(+e.target.value)};
@@ -1263,7 +1265,9 @@ function pfSave(){
   if(me&&p.n&&me.name!==p.n){me.name=p.n;try{localStorage.setItem('g:profiles',JSON.stringify(L))}catch(e){}pbar()}
   syncP(p);pfInfo();
   const k=p.st+'|'+p.sa+'|'+(hasC(p,'dm')||hasC(p,'gdmh'));
-  if(k!==navKey){navKey=k;renderNav()}}
+  if(k!==navKey){navKey=k;renderNav()}
+  const ps=$('#pfSaved');if(ps)ps.textContent='✓ ذخیره خودکار انجام شد';
+  if(window._idbSync)window._idbSync();}
 function pfEv(e){const t=e.target,id=t.id||'';
   if(id==='pnn')return;
   if(t.dataset&&t.dataset.c&&t.checked)g$('pfnone').checked=false;
@@ -1690,5 +1694,57 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
       if(nav)nav.classList.remove('open');
       show(t);
     };
+  }
+})();
+
+
+/* ---- Persistent Storage & IndexedDB Auto-Backup ---- */
+(function(){
+  if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
+  if(typeof indexedDB==='undefined')return;
+  const DB='MersoVaultDB',STN='kv';
+  const openDB=()=>new Promise((res,rej)=>{
+    const req=indexedDB.open(DB,1);
+    req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STN))req.result.createObjectStore(STN)};
+    req.onsuccess=()=>res(req.result);
+    req.onerror=()=>rej(req.error);
+  });
+  let _t=null;
+  const syncNow=()=>{
+    clearTimeout(_t);
+    _t=setTimeout(()=>{
+      const snap={};
+      try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);snap[k]=localStorage.getItem(k)}}catch(e){return}
+      if(!Object.keys(snap).length)return;
+      openDB().then(db=>{
+        const tx=db.transaction(STN,'readwrite');
+        tx.objectStore(STN).put(snap,'ls_backup');
+      }).catch(()=>{});
+    },300);
+  };
+  window._idbSync=syncNow;
+  window.addEventListener('pagehide',syncNow);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')syncNow()});
+  document.addEventListener('change',syncNow,true);
+  // Auto-restore if localStorage is empty (e.g., cleared by browser)
+  let hasData=false;
+  try{hasData=!!localStorage.getItem('prof')||!!localStorage.getItem('g:profiles')||!!localStorage.getItem('lmpE')}catch(e){}
+  if(!hasData){
+    openDB().then(db=>new Promise(res=>{
+      const req=db.transaction(STN,'readonly').objectStore(STN).get('ls_backup');
+      req.onsuccess=()=>res(req.result);
+      req.onerror=()=>res(null);
+    })).then(snap=>{
+      if(snap&&typeof snap==='object'&&Object.keys(snap).length){
+        Object.keys(snap).forEach(k=>{if(typeof snap[k]==='string')try{localStorage.setItem(k,snap[k])}catch(e){}});
+        try{
+          PID=localStorage.getItem('g:active')||'p1';
+          profUI();pbar();renderNav();period();preg();dly('t');home();
+          toast('اطلاعات پروفایل شما به‌صورت خودکار بازیابی شد.');
+        }catch(e){}
+      }
+    }).catch(()=>{});
+  }else{
+    syncNow();
   }
 })();
