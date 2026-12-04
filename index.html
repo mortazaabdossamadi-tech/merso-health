@@ -360,6 +360,67 @@ section.on{animation:secFadeIn .22s ease-out}
 .consult-privacy{background:#fff8e8;border:1px solid #f2dfb3;color:#72521b;border-radius:13px;padding:11px 12px;font-size:11.5px;line-height:1.9;margin:12px 0}
 @media(max-width:390px){.consult-service-grid{gap:8px}.consult-service{padding:11px;min-height:200px}.consult-contact-row{grid-template-columns:1fr}}
 
+
+/* ---- Merso information architecture and visual polish ---- */
+nav#nav{display:none!important}
+nav#nav.open{display:block!important;max-width:540px!important;padding:8px 16px 18px!important;margin:0 auto 8px!important}
+.nav-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 12px}
+.nav-topline b{display:block;font-size:15px;color:var(--brand);font-weight:800}
+.nav-topline small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+#navClose{width:34px;height:34px;min-height:34px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--mute);font-size:22px;line-height:1;padding:0}
+.nav-group{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:17px;margin:8px 0;overflow:hidden;box-shadow:0 3px 12px rgba(70,32,62,.035)}
+.nav-group[open]{border-color:rgba(122,46,92,.27);box-shadow:0 6px 18px rgba(122,46,92,.07)}
+.nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;list-style:none;cursor:pointer}
+.nav-group summary::-webkit-details-marker{display:none}
+.nav-group summary:after{content:"⌄";color:var(--brand);font-size:19px;line-height:1;transition:transform .18s}
+.nav-group[open] summary:after{transform:rotate(180deg)}
+.nav-group-copy{min-width:0;flex:1}
+.nav-group-copy b{display:block;color:var(--ink);font-size:13.5px;font-weight:800}
+.nav-group-copy small{display:block;color:var(--mute);font-size:11px;font-weight:400;margin-top:1px}
+.nav-group-count{flex:none;min-width:25px;height:25px;display:grid;place-items:center;border-radius:99px;background:var(--brand2);color:var(--brand);font-size:11px;font-weight:800}
+.nav-group-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 11px}
+nav#nav .nav-group-items button.nav-item{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;width:100%;min-width:0;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:600 12px/1.4 Vazirmatn,Tahoma,sans-serif;text-align:right;box-shadow:none}
+nav#nav .nav-group-items button.nav-item:hover{border-color:var(--brand);transform:translateY(-1px)}
+nav#nav .nav-group-items button.nav-item .ni{width:29px;height:29px;border-radius:10px}
+nav#nav .nav-group-items button.nav-item[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba(255,255,255,.2);color:#fff}
+.qrow4{gap:8px;margin:14px 0 18px}
+.qtile{min-height:78px;padding:10px 4px;border-radius:16px;font-size:11.5px}
+.qtile .qico{margin-bottom:1px}
+.sec-hd{margin:20px 0 10px}
+.sec-hd b{font-size:15px;font-weight:800}
+.sec-all{border:0;background:var(--brand2);color:var(--brand);padding:6px 11px;border-radius:99px;font:700 11px Vazirmatn,Tahoma,sans-serif;cursor:pointer}
+.home-tool-grid{gap:10px}
+.home-tool-grid .tcard{width:100%;min-width:0;border-radius:17px;padding:13px;text-align:right;font:inherit;color:var(--ink);line-height:1.55}
+.home-tool-grid .tcard .qico{width:36px;height:36px;border-radius:12px;display:inline-grid;place-items:center;font-size:18px;margin-bottom:5px}
+.home-tool-grid .tcard b{font-size:13px}
+.home-tool-grid .tcard p{font-size:11.5px;line-height:1.7}
+.home-tool-grid .go-lnk{font-size:11.5px}
+.utility-panel{margin:15px 0 12px;border:1px solid var(--line);background:rgba(255,255,255,.65);border-radius:16px;padding:0 12px}
+.utility-panel>summary{padding:11px 2px;color:var(--mute);font-size:12px;font-weight:700}
+.utility-panel[open]{padding-bottom:10px}
+.utility-panel .sugg-card{margin:8px 0}
+#home .sugg-card#visitCard{background:rgba(255,255,255,.82)!important}
+#home .inst-card{margin:8px 0}
+#home .util-row{margin:8px 0}
+.consult-top{margin-top:5px;margin-bottom:7px}
+.consult-bar{padding:9px 11px;border-radius:16px}
+@media(min-width:560px){
+  nav#nav.open{max-width:760px!important}
+  .nav-group-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main{max-width:760px!important}
+  .home-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .qrow4{gap:6px}
+  .qtile{font-size:10.5px;min-height:72px}
+  .nav-group-items{grid-template-columns:1fr}
+  .home-tool-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-group summary:after{transition:none}
+  .nav-group-items button.nav-item:hover{transform:none}
+}
 </style>
 </head>
 <body>
@@ -710,19 +771,28 @@ section.on{animation:secFadeIn .22s ease-out}
 <section id="home">
 <div class="greet-row"><div class="greet-name" id="greetName">سلام دوست عزیز 👋</div><div class="greet-date" id="greetDate"></div></div>
 <div id="hOut"></div>
-<div class="qrow4" id="go">
-  <button class="qtile" data-go="preg"><span class="qico qi-mint"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".14"/><path d="M12 7v5l3.2 2.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span>سن بارداری</span></button>
-  <button class="qtile" data-go="check"><span class="qico qi-pink"><svg class="ico-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10Z" fill="currentColor" fill-opacity=".16"/><path class="ico-ecg" d="M7.5 11.5h2l1.2-2.2 1.8 4.2 1.3-2h2.7"/></svg></span><span>سلامت و علائم</span></button>
-  <button class="qtile" data-go="period"><span class="qico qi-sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-opacity=".35"/><path class="ico-spin" d="M12 3.5a8.5 8.5 0 0 1 7.4 4.3" stroke-width="2.4"/><circle cx="12" cy="12" r="3" fill="currentColor" fill-opacity=".2"/></svg></span><span>چرخه</span></button>
-  <button class="qtile" data-go="wt"><span class="qico qi-lav"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor" fill-opacity=".12"/><path class="ico-ecg" d="M6.5 15.5l3.5-3.5 2.8 2.5 4.7-5.5"/><circle cx="17.5" cy="9" r="1.4" fill="currentColor"/></svg></span><span>شاخص‌ها</span></button>
+<div class="qrow4" id="go" aria-label="دسترسی سریع">
+  <button class="qtile" data-go="preg"><span class="qico qi-mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M8 3v4M16 3v4M3.5 9.5h17"/></svg></span><span>بارداری</span></button>
+  <button class="qtile" data-go="women"><span class="qico qi-pink"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20.5s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10.5c0 5.5-7 10-7 10Z"/></svg></span><span>سلامت زنان</span></button>
+  <button class="qtile" data-go="check"><span class="qico qi-sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h3.5l2-5 3.5 10 2-5H20"/></svg></span><span>پایش علائم</span></button>
+  <button class="qtile" data-go="consult"><span class="qico qi-lav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/></svg></span><span>مشاوره</span></button>
 </div>
-<div class="sec-hd"><b>ابزارهای پرکاربرد</b><button type="button" class="sec-all" id="allToolsBtn">همه ←</button></div>
-<div class="tgrid2">
-  <div class="tcard" data-jump="preg"><div><span class="qico qi-mint"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5" fill="currentColor" fill-opacity=".14"/><path d="M8 3v4M16 3v4M3.5 9.5h17"/><path d="M9.5 14.5l1.8 1.8 3.5-3.5"/></svg></span><b>سن بارداری</b><p>هفته دقیق و تاریخ زایمان تخمینی</p></div><span class="go-lnk">شروع ←</span></div>
-  <div class="tcard" data-jump="gdm"><div><span class="qico qi-pink"><svg class="ico-float" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.2 4.2-6 7.7-6 11a6 6 0 0 0 12 0c0-3.3-2.8-6.8-6-11Z" fill="currentColor" fill-opacity=".16"/><path d="M9.5 14.5a2.8 2.8 0 0 0 2.8 2.5"/></svg></span><b>دیابت بارداری</b><p>ارزیابی عوامل خطر و قند خون</p></div><span class="go-lnk">شروع ←</span></div>
+<div class="sec-hd"><b>مراقبت‌های بارداری</b><button type="button" class="sec-all" id="allToolsBtn">همه دسته‌ها ←</button></div>
+<div class="tgrid2 home-tool-grid">
+  <button type="button" class="tcard" data-jump="preg"><div><span class="qico qi-mint">📅</span><b>سن بارداری و زایمان</b><p>محاسبه هفته، روز و تاریخ احتمالی زایمان</p></div><span class="go-lnk">ورود به ابزار ←</span></button>
+  <button type="button" class="tcard" data-jump="wt"><div><span class="qico qi-lav">⚖️</span><b>پایش وزن بارداری</b><p>BMI، محدوده افزایش وزن و تاریخچه وزن‌گیری</p></div><span class="go-lnk">ورود به ابزار ←</span></button>
+  <button type="button" class="tcard" data-jump="gdm"><div><span class="qico qi-pink">🩸</span><b>دیابت بارداری</b><p>ثبت قند خون، بررسی روند و گزارش برای ویزیت</p></div><span class="go-lnk">ورود به ابزار ←</span></button>
+  <button type="button" class="tcard" data-jump="food"><div><span class="qico qi-teal">🥗</span><b>تغذیه و دارو</b><p>ایمنی غذا، مکمل‌ها، داروها و راهنمای تغذیه</p></div><span class="go-lnk">ورود به راهنما ←</span></button>
+</div>
+<div class="sec-hd"><b>سلامت عمومی زنان</b><button type="button" class="sec-all" data-jump="women">مشاهده همه ←</button></div>
+<div class="tgrid2 home-tool-grid">
+  <button type="button" class="tcard" data-jump="women"><div><span class="qico qi-pink">♀</span><b>PCOS و سلامت پستان</b><p>ارزیابی اولیه علائم و راهنمای تغییرات پستان</p></div><span class="go-lnk">ورود به راهنما ←</span></button>
+  <button type="button" class="tcard" data-jump="period"><div><span class="qico qi-sky">◷</span><b>پریود و تخمک‌گذاری</b><p>پیگیری سیکل، پنجره باروری و پیش‌بینی پریود</p></div><span class="go-lnk">ورود به ابزار ←</span></button>
+  <button type="button" class="tcard" data-jump="disch"><div><span class="qico qi-mint">✚</span><b>بررسی ترشحات</b><p>راهنمای علائم، موارد هشدار و زمان مراجعه</p></div><span class="go-lnk">ورود به راهنما ←</span></button>
 </div>
 <div class="sec-hd"><b>پیشنهاد امروز</b></div>
 <div class="sugg-card"><div class="sugg-ico si-teal"><svg class="ico-float" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22z" fill="currentColor" fill-opacity=".18"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2z" fill="currentColor" fill-opacity=".18"/></svg></div><div style="flex:1"><b>نکته امروز</b><p id="tip" style="margin:3px 0 0;font-size:13px;color:var(--mute)"></p></div></div>
+<details class="utility-panel"><summary>امکانات دستگاه، نصب و پشتیبان‌گیری</summary>
 <div class="sugg-card" id="visitCard"><div class="sugg-ico si-pink"><svg class="ico-heart" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.8-7.5-10.2A4.2 4.2 0 0 1 12 7.5a4.2 4.2 0 0 1 7.5 2.8c0 5.4-7.5 10.2-7.5 10.2Z" fill="currentColor" fill-opacity=".22"/><path class="ico-ecg" d="M7.5 11.5h2l1.2-2.2 1.8 4.2 1.3-2h2.7"/></svg></div><div style="flex:1"><b>آمار بازدید سایت</b><p id="visitSub" style="margin:2px 0 6px;font-size:12.5px;color:var(--mute)">در حال بارگذاری...</p><div id="visitNums" style="display:flex;gap:6px;flex-wrap:wrap"></div></div></div>
 <div class="inst-card" id="instCard">
   <div><b>نصب مِرسو در گوشی</b><p class="hint" id="instSub" style="margin:2px 0 0">دسترسی سریع مثل اپلیکیشن بدون نیاز به مرورگر</p></div>
@@ -732,6 +802,8 @@ section.on{animation:secFadeIn .22s ease-out}
   <button class="btn g" id="bkToggle" style="font-size:13px;padding:8px 14px">نسخه پشتیبان و بازیابی</button>
 </div>
 <div class="card" id="bkBox" hidden><p class="hint" style="margin-top:0">اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود. برای انتقال به گوشی دیگر فایل پشتیبان بگیرید.</p><div class="chips"><button class="btn g" id="bk">دانلود پشتیبان</button><button class="btn g" id="rs">بازیابی از فایل</button></div><input type="file" id="rf" accept=".json" hidden></div>
+</details>
+
 </section>
 
 <section id="tools">
@@ -918,12 +990,12 @@ section.on{animation:secFadeIn .22s ease-out}
 </div>
 <nav class="bnav" id="bnav" aria-label="ناوبری پایین">
   <button type="button" data-bn="home" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
-  <button type="button" data-bn="toolsMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>ابزارها</span></button>
+  <button type="button" data-bn="toolsMenu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>دسته‌ها</span></button>
   <button type="button" data-bn="log" aria-label="ثبت روزانه"><span class="fab">+</span></button>
   <button type="button" data-bn="women" aria-label="سلامت زنان"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><path d="M12 15v7M9 19h6"/></svg><span>سلامت زنان</span></button>
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=26" defer></script>
+<script src="./app.js?v=27" defer></script>
 </body>
 </html>
