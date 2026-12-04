@@ -341,6 +341,15 @@ section.on{animation:secFadeIn .22s ease-out}
 .consult-page-hero h2{color:#fff;margin:7px 0;font-size:21px}
 .consult-page-hero p{color:rgba(255,255,255,.88);font-size:13px;line-height:1.9;margin:0;max-width:520px}
 .consult-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 16px}
+ .consult-offer{display:inline-flex;align-self:flex-start;background:#f9e9f1;color:#7a2e5c;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;margin:-2px 0 8px}
+ .consult-price{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px;flex-wrap:wrap}
+ .consult-price del{font-size:12px;color:#8a8790}
+ .consult-price strong{font-size:20px;color:#7a2e5c;font-weight:900}
+ .consult-price small{font-size:11px;font-weight:700}
+ .consult-features{font-size:11.5px;line-height:1.9;color:var(--mute);padding-right:18px;margin:0 0 10px}
+ .consult-instagram{display:inline-flex;margin-top:10px;background:#fff;color:#7a2e5c;border:1px solid rgba(255,255,255,.55);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;text-decoration:none;position:relative;z-index:1}
+ .consult-vip{border:1.5px solid #d8b36b;background:linear-gradient(160deg,#fffdf7,#fff)}
+
 .consult-service{background:#fff;border:1px solid #ead5e2;border-radius:18px;padding:14px;box-shadow:0 5px 16px rgba(72,25,54,.055);display:flex;flex-direction:column;min-height:190px}
 .consult-service-icon{width:45px;height:45px;border-radius:15px;background:#f5e3ee;color:#7a2e5c;display:grid;place-items:center;margin-bottom:10px}
 .consult-service-icon svg{width:24px;height:24px}
@@ -885,33 +894,35 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
   <div class="consult-page-hero">
     <div class="eyebrow">خدمات سلامت مِرسو</div>
     <h2>مشاوره و ویزیت آنلاین</h2>
-    <p>خدمت موردنظرتان را انتخاب کنید و درخواست خود را برای هماهنگی با کارشناس ارسال کنید. برای بررسی مدارک پزشکی، فایل یا تصویر واضح گزارش را پس از شروع گفتگو بفرستید.</p>
+    <p>سه روش همراهی و مشاوره متناسب با نیازتان؛ خدمت موردنظر را انتخاب کنید تا درخواست شما برای هماهنگی به پیام‌رسان منتقل شود.</p><a class="consult-instagram" href="https://www.instagram.com/midwife.soniay/" target="_blank" rel="noopener noreferrer">📷 ارتباط با ماما و دنبال‌کردن صفحه اینستاگرام: @midwife.soniay</a>
   </div>
   <h2>خدمات قابل درخواست</h2>
   <div class="consult-service-grid">
     <article class="consult-service">
       <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h5M8 13h8M8 17h6M8 9h2"/></svg></div>
-      <b>تفسیر آزمایش‌های پزشکی</b>
-      <p>بررسی نتایج آزمایش و توضیح موارد خارج از محدوده، با توجه به شرح حال و شرایط فرد.</p>
-      <button type="button" data-service="تفسیر آزمایش‌های پزشکی">درخواست تفسیر آزمایش</button>
-    </article>
-    <article class="consult-service">
-      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="m21 15-5-5-8 8"/></svg></div>
-      <b>تفسیر سونوگرافی</b>
-      <p>توضیح گزارش سونوگرافی، بررسی اصطلاحات و پاسخ به پرسش‌های مرتبط با نتیجه.</p>
-      <button type="button" data-service="تفسیر سونوگرافی">درخواست تفسیر سونوگرافی</button>
+      <span class="consult-offer">تخفیف افتتاحیه · ظرفیت محدود</span>
+      <b>مشاوره تک‌موضوعی</b>
+      <p>بررسی یک موضوع مشخص؛ از جمله تفسیر آزمایش یا سونوگرافی و پاسخ به پرسش‌های مرتبط با همان موضوع.</p>
+      <div class="consult-price"><del>۹۹,۰۰۰ تومان</del><strong>۴۹,۰۰۰ <small>تومان</small></strong></div>
+      <button type="button" data-service="مشاوره تک‌موضوعی (بررسی آزمایش یا سونوگرافی) - ۴۹ هزار تومان">رزرو مشاوره تک‌موضوعی</button>
     </article>
     <article class="consult-service">
       <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-4 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 9h8M8 12h5"/></svg></div>
-      <b>مشاوره تلفنی</b>
-      <p>ثبت درخواست برای گفت‌وگوی تلفنی و هماهنگی زمان تماس با ارائه‌دهنده خدمت.</p>
-      <button type="button" data-service="مشاوره تلفنی">درخواست مشاوره تلفنی</button>
+      <span class="consult-offer">پیشنهاد ویژه معرفی دوستان</span>
+      <b>مشاوره جامع بارداری یا سلامت زنان</b>
+      <p>بررسی شرح‌حال از طریق ویس و چت، تنظیم برنامه مراقبت بارداری، بررسی مشکلات قاعدگی و تنبلی تخمدان، مراقبت پیش از بارداری و پاسخ به چند سؤال مرتبط.</p>
+      <ul class="consult-features"><li>۲۰ دقیقه گفت‌وگوی اختصاصی</li><li>ارسال ویس راهنمای کامل</li><li>با معرفی ۳ نفر، یک نوبت مشاوره برای خودتان رایگان است؛ شرایط معرفی هنگام رزرو هماهنگ می‌شود.</li></ul>
+      <div class="consult-price"><strong>۱۵۹,۰۰۰ <small>تومان</small></strong></div>
+      <button type="button" data-service="مشاوره جامع بارداری یا سلامت زنان - ۱۵۹ هزار تومان">رزرو مشاوره جامع 👇</button>
     </article>
-    <article class="consult-service">
-      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 22h8M12 19v3M8 10h8M12 7v6"/></svg></div>
-      <b>ویزیت آنلاین</b>
-      <p>درخواست ویزیت غیرحضوری و هماهنگی درباره زمان و بستر برگزاری جلسه.</p>
-      <button type="button" data-service="ویزیت آنلاین">درخواست ویزیت آنلاین</button>
+    <article class="consult-service consult-vip">
+      <div class="consult-service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V7l-8-4Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
+      <span class="consult-offer">اشتراک ۳۰ روزه</span>
+      <b>ماما همراه آنلاین (VIP)</b>
+      <p>برای مادرانی که می‌خواهند در طول ماه برای پرسش‌ها و علائم بارداری، ارتباط مستقیم و پیگیری منظم داشته باشند.</p>
+      <ul class="consult-features"><li>پیگیری هفتگی علائم</li><li>راهنمایی درباره شمارش حرکات جنین</li><li>بررسی آزمایش‌ها و راهنمایی تغذیه</li></ul>
+      <div class="consult-price"><strong>۳۹۰,۰۰۰ <small>تومان / ماهانه</small></strong></div>
+      <button type="button" data-service="اشتراک ماما همراه آنلاین VIP - ۳۹۰ هزار تومان / ۳۰ روز">ثبت‌نام اشتراک VIP 👇</button>
     </article>
   </div>
   <div class="consult-request">
@@ -921,10 +932,9 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
       <label for="consultService">نوع خدمت</label>
       <select id="consultService" required>
         <option value="">انتخاب کنید</option>
-        <option>تفسیر آزمایش‌های پزشکی</option>
-        <option>تفسیر سونوگرافی</option>
-        <option>مشاوره تلفنی</option>
-        <option>ویزیت آنلاین</option>
+        <option>مشاوره تک‌موضوعی (بررسی آزمایش یا سونوگرافی) - ۴۹ هزار تومان</option>
+        <option>مشاوره جامع بارداری یا سلامت زنان - ۱۵۹ هزار تومان</option>
+        <option>اشتراک ماما همراه آنلاین VIP - ۳۹۰ هزار تومان / ۳۰ روز</option>
       </select>
       <div class="row">
         <div>
@@ -991,6 +1001,6 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=30" defer></script>
+<script src="./app.js?v=31" defer></script>
 </body>
 </html>
