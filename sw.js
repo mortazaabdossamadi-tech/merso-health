@@ -1,4 +1,4 @@
-const CACHE_NAME = 'merso-v17';
+const CACHE_NAME = 'merso-v18';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
 });
