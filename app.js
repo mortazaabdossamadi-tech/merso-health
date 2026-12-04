@@ -90,7 +90,7 @@ function show(id){
   if(typeof setBgMood==='function')setBgMood(id);
   if(id==='wt')wt();if(id==='dly')dly('t');if(id==='home')home();if(id==='gdm')gsub(ld('gsub')||'ov');if(id==='plan')plan();if(id==='prof')profUI();if(id==='food')foodP()
 
-  const bn=$('#bnav');if(bn){const map={home:'home',log:'log',food:'food',prof:'prof'};const target=map[id]||'toolsMenu';bn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.bn===target));}
+  const bn=$('#bnav');if(bn){const map={home:'home',log:'log',food:'food',women:'women',prof:'prof'};const target=map[id]||'toolsMenu';bn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.bn===target));}
 }
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b){$('#nav').classList.remove('open');show(b.dataset.t)}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.subtab button');if(b&&b.dataset.sub)show(b.dataset.sub)});
