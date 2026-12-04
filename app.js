@@ -85,6 +85,7 @@ function show(id){
   const navId=NAV_OF[id]||id;
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===navId));
+  document.querySelectorAll('#nav .nav-group').forEach(g=>{g.open=Array.from(g.querySelectorAll('[data-t]')).some(b=>b.dataset.t===navId)});
   document.querySelectorAll('.subtab button').forEach(b=>b.classList.toggle('on',b.dataset.sub===id));
   sv('tab',id);
   if(typeof setBgMood==='function')setBgMood(id);
@@ -92,7 +93,7 @@ function show(id){
 
   const bn=$('#bnav');if(bn){const map={home:'home',log:'log',food:'food',women:'women',prof:'prof'};const target=map[id]||'toolsMenu';bn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.bn===target));}
 }
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){$('#nav').classList.remove('open');show(b.dataset.t)}};
+$('#nav').onclick=e=>{if(e.target.closest('#navClose')){$('#nav').classList.remove('open');return}const b=e.target.closest('button[data-t]');if(b){$('#nav').classList.remove('open');show(b.dataset.t)}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.subtab button');if(b&&b.dataset.sub)show(b.dataset.sub)});
 
 /* ---- period ---- */
@@ -1282,11 +1283,33 @@ function homeX(){const t=today(),st=stg(),has=!!ld('prof');
 /* ---------- ناوبری ---------- */
 const HID={cycle:['preg','dly','wt','scr','gdm','tools','post','cl'],trying:['wt','scr','tools','post','cl'],pregnant:['period','post'],postpartum:['preg','dly','wt','scr','tools','cl'],meno:['period','preg','dly','wt','scr','gdm','tools','post','cl']};
 const ORD={pregnant:['home','plan','preg','dly','scr','check','wt','gdm','tools','log'],trying:['home','plan','period','preg','dly','food','check','gdm'],postpartum:['home','plan','post','check','period','food','gdm'],cycle:['home','plan','period','check','disch','log'],meno:['home','plan','cu','check','food']};
-function renderNav(){const p=PR(),st=p.st||'cycle',on=!!ld('prof'),cur=NAV_OF[ld('tab')]||ld('tab');
+function renderNav(){
+  const p=PR(),st=p.st||'cycle',on=!!ld('prof');
+  const cur=NAV_OF[ld('tab')]||ld('tab')||'home';
   const hid=(!on||p.sa)?[]:(HID[st]||[]).filter(id=>!(id==='gdm'&&st!=='meno'&&(hasC(p,'dm')||hasC(p,'gdmh'))));
   const o=on?(ORD[st]||[]):[];
   const L=o.map(id=>tabs.find(t=>t[0]===id)).filter(Boolean).concat(tabs.filter(t=>o.indexOf(t[0])<0)).filter(t=>hid.indexOf(t[0])<0||t[0]===cur);
-  $('#nav').innerHTML=L.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===cur}">${ic(t[0])}<span>${t[1]}</span></button>`).join('')}
+  const groups=[
+    {id:'account',title:'خانه و پرونده من',desc:'نمای کلی، برنامه شخصی و اطلاعات حساب',items:['home','plan','prof']},
+    {id:'pregnancy',title:'بارداری و زایمان',desc:'سن بارداری، وزن، قند، تغذیه و مراقبت‌ها',items:['preg','wt','gdm','scr','food','post','cu']},
+    {id:'women',title:'سلامت عمومی زنان',desc:'قاعدگی، ترشحات و ارزیابی‌های سلامت زنان',items:['women','period','disch']},
+    {id:'tracking',title:'پایش و ثبت علائم',desc:'بررسی علائم، راهنمای فوریت و دفتر ثبت روزانه',items:['check','log']},
+    {id:'services',title:'مشاوره و خدمات',desc:'درخواست ویزیت و ارتباط با کارشناس',items:['consult']}
+  ];
+  const markup=groups.map(g=>{
+    const items=L.filter(t=>g.items.includes(t[0]));
+    if(!items.length)return '';
+    const active=items.some(t=>t[0]===cur);
+    return `<details class="nav-group" data-nav-group="${g.id}" ${active?'open':''}>
+      <summary><span class="nav-group-copy"><b>${g.title}</b><small>${g.desc}</small></span><span class="nav-group-count">${fa(items.length)}</span></summary>
+      <div class="nav-group-items">${items.map(t=>`<button type="button" class="nav-item" role="tab" data-t="${t[0]}" aria-selected="${t[0]===cur}">${ic(t[0])}<span>${t[1]}</span></button>`).join('')}</div>
+    </details>`;
+  }).join('');
+  $('#nav').innerHTML=`<div class="nav-topline"><div><b>دسته‌بندی امکانات مِرسو</b><small>بخش موردنظر را از دسته‌های زیر انتخاب کنید.</small></div><button type="button" id="navClose" aria-label="بستن دسته‌بندی">×</button></div>`+markup;
+  $('#nav').querySelectorAll('.nav-group').forEach(g=>g.addEventListener('toggle',()=>{
+    if(g.open)$('#nav').querySelectorAll('.nav-group').forEach(other=>{if(other!==g)other.open=false});
+  }));
+}
 function pbar(){const L=profs(),me=L.find(x=>x.id===PID)||L[0];
   $('#pbar').innerHTML=`<div class="av">${esc((me.name||'؟').charAt(0))}</div><select id="pSel" aria-label="انتخاب پروفایل">${L.map(x=>`<option value="${esc(x.id)}"${x.id===PID?' selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn g" style="margin:0;padding:6px 14px" data-t2="prof">پروفایل</button>`}
 $('#pbar').onchange=e=>{if(e.target.id==='pSel'){try{localStorage.setItem('g:active',e.target.value)}catch(x){}location.reload()}};
