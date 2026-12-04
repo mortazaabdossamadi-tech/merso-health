@@ -632,6 +632,21 @@ section.on{animation:secFadeIn .22s ease-out}
 <label><input type="checkbox" data-nutri-check="supp"> مکمل تجویزشده را طبق دستور مصرف کردم (در صورت تجویز)</label>
 <p id="nutriProgress" class="res" aria-live="polite"></p>
 </div>
+<h2>غذای موردنظرت را جستجو کن</h2>
+<div class="card" id="foodFinder">
+<p class="hint">نام غذا را بنویس یا دسته‌بندی را انتخاب کن. وضعیت هر مورد، دلیل و جایگزین امن‌تر نمایش داده می‌شود.</p>
+<label for="foodSearch">جستجوی غذا یا نوشیدنی</label>
+<input id="foodSearch" type="search" placeholder="مثلاً پنیر فتا، جگر، سوشی، قهوه، ماهی تن">
+<div class="form-grid">
+<label for="foodStatus">وضعیت مصرف
+<select id="foodStatus"><option value="all">همه موارد</option><option value="safe">معمولاً قابل مصرف</option><option value="caution">با محدودیت یا شرط</option><option value="avoid">پرهیز در بارداری</option></select></label>
+<label for="foodCategory">گروه غذایی
+<select id="foodCategory"><option value="all">همه گروه‌ها</option><option value="dairy">لبنیات و پنیر</option><option value="meat">گوشت و تخم‌مرغ</option><option value="fish">ماهی و غذاهای دریایی</option><option value="produce">میوه و سبزی</option><option value="drinks">نوشیدنی‌ها</option><option value="other">سایر</option></select></label>
+</div>
+<p class="hint" id="foodCount" aria-live="polite"></p>
+<div id="foodResults" aria-live="polite"></div>
+<p class="hint">اگر غذایی در این فهرست پیدا نشد، به معنی بی‌خطر بودن آن نیست. ترکیبات، روش آماده‌سازی، پاستوریزه بودن و مقدار مصرف اهمیت دارند.</p>
+</div>
 <h2>غذاهای مفید و مواد مغذی در بارداری</h2><div id="f1"></div>
 <h2>مواردی که بهتر است محدود شوند</h2><div id="f2"></div>
 <h2>غذاها و مواجهه‌هایی که باید از آن‌ها پرهیز شود</h2><div id="f3"></div>
@@ -875,6 +890,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=24" defer></script>
+<script src="./app.js?v=25" defer></script>
 </body>
 </html>
