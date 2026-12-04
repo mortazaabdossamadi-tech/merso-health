@@ -80,7 +80,26 @@ const tabs=[
 ];
 const ALL_SEC=['home','consult','women','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
 const NAV_OF={danger:'check',norm:'check',dly:'preg',tools:'wt',cl:'cu'};
-function show(id){
+let pageTrail=[];
+let activePage=null;
+function updateBackButton(){
+  const bar=$('#pageBackBar'),btn=$('#pageBackBtn');
+  if(!bar||!btn)return;
+  const visible=!!activePage&&activePage!=='home';
+  bar.hidden=!visible;
+  btn.disabled=!visible;
+}
+function goBack(){
+  if(!activePage||activePage==='home')return;
+  const previous=pageTrail.pop()||'home';
+  show(previous,{fromBack:true});
+}
+$('#pageBackBtn')?.addEventListener('click',goBack);
+function show(id,options={}){
+  if(!ALL_SEC.includes(id))id='home';
+  if(activePage&&activePage!==id&&!options.fromBack)pageTrail.push(activePage);
+  activePage=id;
+
   if(!ALL_SEC.includes(id))id='home';
   const navId=NAV_OF[id]||id;
   document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
@@ -92,6 +111,9 @@ function show(id){
   if(id==='wt')wt();if(id==='dly')dly('t');if(id==='home')home();if(id==='gdm')gsub(ld('gsub')||'ov');if(id==='plan')plan();if(id==='prof')profUI();if(id==='food')foodP()
 
   const bn=$('#bnav');if(bn){const map={home:'home',log:'log',food:'food',women:'women',prof:'prof'};const target=map[id]||'toolsMenu';bn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.bn===target));}
+
+  updateBackButton();
+  if(options.fromBack)window.scrollTo({top:0,behavior:'smooth'});
 }
 $('#nav').onclick=e=>{if(e.target.closest('#navClose')){$('#nav').classList.remove('open');return}const b=e.target.closest('button[data-t]');if(b){$('#nav').classList.remove('open');show(b.dataset.t)}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.subtab button');if(b&&b.dataset.sub)show(b.dataset.sub)});
