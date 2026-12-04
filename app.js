@@ -2131,35 +2131,46 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
 })();
 
 
-/* ---- Women's health: breast symptom guide (triage aid, not diagnosis) ---- */
+/* ---- Women's health: breast symptom guide (live, per-symptom guidance) ---- */
 (function initBreastGuide(){
  const btn=document.getElementById('breastAssess');
- if(!btn)return;
  const out=document.getElementById('breastResult');
- const checked=id=>document.getElementById(id).checked;
- const contacts='<div class="breast-contact-links" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"><a class="consult-btn cb-bale" href="https://ble.ir/midwife_soniya" target="_blank" rel="noopener noreferrer" style="font-size:11px;padding:6px 10px;border-radius:10px">هماهنگی ویزیت در بله</a><a class="consult-btn cb-tg" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer" style="font-size:11px;padding:6px 10px;border-radius:10px">پیام در تلگرام</a></div>';
- btn.addEventListener('click',()=>{
-  const lump=checked('brLump'),axilla=checked('brAxilla'),skin=checked('brSkin'),nipple=checked('brNipple'),discharge=checked('brDischarge'),pain=checked('brPain'),red=checked('brRed'),fever=checked('brFever');
-  const any=lump||axilla||skin||nipple||discharge||pain||red||fever;
-  if(!any){out.innerHTML='<div class="res"><b>علامتی انتخاب نشده است.</b><p>این ابزار بدون انتخاب علائم نمی‌تواند راهنمایی اختصاصی ارائه کند. اگر تغییر تازه یا نگران‌کننده‌ای مشاهده کردید، برای معاینه اقدام کنید.</p></div>';return;}
-  let cls='res',title='',body='',note='';
-  if(red){
-   cls='warn';title='ارزیابی حضوری همان روز لازم است.';
-   body=fever?'قرمزی، گرمی، تورم یا درد پستان همراه تب/لرز می‌تواند با التهاب یا عفونت پستان و گاهی آبسه دیده شود. امروز برای معاینه حضوری و تصمیم درباره درمان مراجعه کنید.':'قرمزی، گرمی، تورم یا درد واضح یک پستان نیازمند بررسی حضوری سریع، ترجیحاً همان روز، است؛ به‌خصوص اگر شیرده هستید یا توده/تورم هم وجود دارد.';
-   note='اگر گیجی، ضعف شدید، غش، تنگی نفس یا بدحالی قابل‌توجه دارید، مستقیماً به اورژانس مراجعه کنید و منتظر پاسخ پیام نمانید.';
-  }else if(fever){
-   cls='warn';title='تب به‌تنهایی با این ابزار قابل ارزیابی نیست.';
-   body='اگر تب همراه درد، قرمزی، گرمی یا تورم پستان است، ارزیابی حضوری همان روز لازم است. اگر علت تب روشن نیست یا حال عمومی بد است، ارزیابی پزشکی حضوری انجام دهید.';
-   note='در بدحالی شدید، مراجعه به اورژانس را به تماس آنلاین موکول نکنید.';
-  }else if(lump||axilla||skin||nipple||discharge){
-   cls='warn';title='برای این تغییرات، معاینه حضوری را در اولین فرصت نزدیک هماهنگ کنید.';
-   body='توده جدید پستان یا زیربغل، فرورفتگی/تغییر پوست، تغییر تازه نوک پستان یا ترشح خودبه‌خودی باید توسط پزشک بررسی شود. ترشح خونی یا شفافِ خودبه‌خودی و یک‌طرفه، فرورفتگی تازه نوک پستان و تغییر پوست اهمیت ویژه دارند. بسیاری از این تغییرات علت خوش‌خیم دارند، اما از راه دور نمی‌توان علت را مشخص کرد.';
-   note='برای تشخیص ممکن است معاینه و برحسب سن و یافته‌ها سونوگرافی، ماموگرافی یا نمونه‌برداری لازم شود. پیام آنلاین فقط برای راهنمایی و هماهنگی است و نباید مراجعه حضوری را عقب بیندازد.';
-  }else if(pain){
-   cls='res';title='درد ماندگار یا تازه را پیگیری کنید.';
-   body='درد پستان به‌تنهایی معمولاً نشانه سرطان نیست و علل خوش‌خیم زیادی دارد؛ بااین‌حال اگر موضعی، ماندگار، رو به تشدید یا همراه تغییر دیگری است، برای معاینه وقت بگیرید.';
-   note='اگر بعداً توده، تغییر پوست/نوک پستان، ترشح خودبه‌خودی یا قرمزی و تب اضافه شد، سطح فوریت بالاتر می‌رود.';
+ if(!out)return;
+ const ids=['brLump','brAxilla','brSkin','brNipple','brDischarge','brPain','brRed','brFever'];
+ const checked=id=>!!document.getElementById(id)?.checked;
+ const links=(urgent)=>'<div class="breast-contact-links" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><a class="consult-btn cb-bale" href="https://ble.ir/midwife_soniya" target="_blank" rel="noopener noreferrer" style="font-size:11px;padding:6px 10px;border-radius:10px">'+(urgent?'هماهنگی غیر اورژانسی در بله':'درخواست ویزیت در بله')+'</a><a class="consult-btn cb-tg" href="https://t.me/midwife_soniya" target="_blank" rel="noopener noreferrer" style="font-size:11px;padding:6px 10px;border-radius:10px">'+(urgent?'پیام غیر اورژانسی در تلگرام':'مشاوره در تلگرام')+'</a></div>';
+ const rules={
+  brLump:{title:'توده یا ضخیم‌شدن تازه در پستان',level:'معاینه حضوری در اولین فرصت نزدیک',cls:'warn',body:'هر توده یا ضخیم‌شدن تازه باید با معاینه پزشک بررسی شود؛ بیشتر توده‌ها خوش‌خیم‌اند، اما از روی لمس یا این فرم نمی‌توان علت را مشخص کرد. برای ارزیابی حضوری وقت بگیرید و آن را به چرخه بعدی پریود موکول نکنید.',note:'برحسب سن و معاینه ممکن است سونوگرافی، ماموگرافی تشخیصی یا نمونه‌برداری درخواست شود.'},
+  brAxilla:{title:'توده یا تورم تازه در زیربغل',level:'معاینه حضوری در اولین فرصت نزدیک',cls:'warn',body:'توده یا تورم جدید زیربغل می‌تواند علت‌های مختلفی از جمله غدد لنفاوی واکنشی داشته باشد، اما باید همراه با معاینه پستان و ناحیه زیربغل بررسی شود.',note:'اگر همراه تب، قرمزی، گرمی یا درد واضح است، ارزیابی همان روز مناسب‌تر است.'},
+  brSkin:{title:'فرورفتگی، پوست پرتقالی یا تغییر تازه اندازه و شکل پستان',level:'معاینه حضوری سریع',cls:'warn',body:'فرورفتگی یا جمع‌شدن پوست، ضخیم‌شدن موضعی، تغییر جدید اندازه یا شکل یک پستان یا قرمزی/پوسته‌ریزی پایدار باید معاینه شود. این تغییرات همیشه به معنی سرطان نیستند، ولی نباید نادیده گرفته شوند.',note:'اگر تغییر پوست با گرمی، تورم، درد یا تب همراه است، همان روز ارزیابی حضوری شوید.'},
+  brNipple:{title:'فرورفتگی تازه یا زخم و راش ماندگار نوک پستان',level:'معاینه حضوری در اولین فرصت نزدیک',cls:'warn',body:'فرورفتگی جدید نوک پستان، تغییر جهت آن، زخم یا راش/پوسته‌ریزی ماندگار اطراف نوک پستان نیازمند معاینه است؛ به‌خصوص اگر فقط یک طرف را درگیر کرده یا قبلاً وجود نداشته است.',note:'اگر این حالت از مدت‌ها قبل وجود داشته و تغییری نکرده، فوریت ممکن است کمتر باشد؛ تغییر تازه باید بررسی شود.'},
+  brDischarge:{title:'ترشح خودبه‌خودی از نوک پستان',level:'معاینه حضوری در اولین فرصت نزدیک',cls:'warn',body:'ترشح خودبه‌خودی، به‌ویژه اگر خونی یا شفاف، یک‌طرفه یا از یک مجرا باشد، باید توسط پزشک بررسی شود. ترشح شیری در بارداری یا شیردهی می‌تواند فیزیولوژیک باشد، اما ترشح جدید یا غیرمعمول نیز نیاز به ارزیابی دارد.',note:'برای بررسی ترشح، نوک پستان را مرتب فشار ندهید؛ رنگ، یک‌طرفه یا دوطرفه بودن و خودبه‌خودی بودن آن را یادداشت کنید.'},
+  brPain:{title:'درد تازه، موضعی یا ماندگار پستان و زیربغل',level:'ویزیت پزشکی در صورت تداوم یا تشدید',cls:'res',body:'درد پستان به‌تنهایی معمولاً نشانه سرطان نیست و علل خوش‌خیم شایعی دارد. اگر درد جدید، موضعی، ماندگار، رو به تشدید یا مختل‌کننده فعالیت روزانه است، برای معاینه وقت بگیرید؛ به‌خصوص اگر تغییر دیگری هم وجود دارد.',note:'اگر درد با قرمزی، گرمی، تورم یا تب همراه شد، ارزیابی همان روز لازم است.'},
+  brRed:{title:'قرمزی، گرمی، تورم یا درد واضح یک پستان',level:'ارزیابی حضوری همان روز',cls:'warn',body:'این ترکیب می‌تواند با التهاب یا عفونت پستان و گاهی آبسه دیده شود؛ در شیردهی شایع‌تر است اما محدود به شیردهی نیست. امروز برای معاینه حضوری مراجعه کنید، به‌خصوص اگر علائم سریع شروع شده یا رو به بدترشدن‌اند.',note:'اگر بدحالی شدید، گیجی، غش یا ضعف قابل‌توجه دارید، مستقیماً به اورژانس مراجعه کنید. پیام آنلاین نباید مراجعه را به تأخیر بیندازد.'},
+  brFever:{title:'تب، لرز یا احساس ناخوشی عمومی',level:'بسته به علائم همراه، ارزیابی همان روز',cls:'warn',body:'اگر تب یا لرز همراه درد، قرمزی، گرمی، تورم یا توده دردناک پستان است، همان روز معاینه شوید؛ احتمال عفونت یا آبسه باید بررسی شود. اگر تب به علامت پستانی مربوط نیست، علت تب نیز به ارزیابی جداگانه نیاز دارد.',note:'در بدحالی شدید، گیجی، غش، تنگی نفس یا ضعف شدید، اورژانس را انتخاب کنید؛ منتظر پاسخ بله یا تلگرام نمانید.'}
+ };
+ function render(){
+  const selected=ids.filter(checked);
+  if(!selected.length){
+   out.innerHTML='<p class="hint">با انتخاب هر علامت، راهنمای اختصاصی آن در این قسمت ظاهر می‌شود.</p>';
+   return;
   }
-  out.innerHTML='<div class="'+cls+'"><b>'+title+'</b><p>'+body+'</p>'+(note?'<p class="hint">'+note+'</p>':'')+'<p class="hint">این نتیجه تشخیص یا رد سرطان نیست؛ انتخاب‌ها فقط راهنمای سطح اقدام هستند.</p>'+contacts+'</div>';
- });
+  const hasUrgent=selected.includes('brRed')||selected.includes('brFever');
+  let html='';
+  if(hasUrgent){
+   html+='<div class="warn"><b>توجه به فوریت:</b> به‌دلیل انتخاب قرمزی/گرمی/تورم پستان یا تب، در صورت وجود علائم عفونت پستان ارزیابی حضوری همان روز لازم است. در بدحالی شدید به اورژانس مراجعه کنید؛ مشاوره آنلاین را جایگزین مراجعه نکنید.</div>';
+  }else if(selected.some(id=>['brLump','brAxilla','brSkin','brNipple','brDischarge'].includes(id))){
+   html+='<div class="res"><b>اقدام پیشنهادی:</b> یک یا چند تغییر تازه پستان انتخاب شده است. برای معاینه حضوری در اولین فرصت نزدیک وقت بگیرید؛ این فرم نمی‌تواند علت را تشخیص دهد.</div>';
+  }
+  html+='<h3 style="margin:12px 0 6px">راهنمای هر علامت انتخاب‌شده</h3>';
+  selected.forEach(id=>{
+   const r=rules[id],urgent=(id==='brRed'||id==='brFever');
+   html+='<div class="step" style="margin:9px 0"><b>'+r.title+'</b><div class="pill '+(urgent?'p-vh':id==='brPain'?'p-hi':'p-hi')+'">'+r.level+'</div><p style="margin:7px 0">'+r.body+'</p><p class="hint" style="margin:4px 0">'+r.note+'</p><p class="hint" style="margin:6px 0 0">'+(urgent?'این لینک‌ها فقط برای هماهنگی غیر اورژانسی هستند و نباید مراجعه حضوری را عقب بیندازند.':'برای هماهنگی ویزیت یا مشاوره غیر اورژانسی می‌توانید از این راه‌ها استفاده کنید؛ پیام آنلاین جایگزین معاینه نیست.')+'</p>'+links(urgent)+'</div>';
+  });
+  html+='<p class="hint">این راهنما فقط سطح اقدام را پیشنهاد می‌کند و سرطان یا بیماری دیگری را تشخیص یا رد نمی‌کند. حتی اگر علامت با انتخاب تیک برطرف شد، اگر تغییر تازه یا پایدار است، ارزیابی پزشکی را پیگیری کنید.</p>';
+  out.innerHTML=html;
+ }
+ ids.forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',render)});
+ if(btn)btn.addEventListener('click',render);
+ render();
 })();
