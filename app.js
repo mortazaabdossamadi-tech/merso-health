@@ -1424,7 +1424,9 @@ $('#fq').addEventListener('input',e=>{
     }
     h+='<div class="lv lv'+(l>=3?3:l===2?2:1)+'"><b>'+d[2]+'</b><br><span style="font-weight:400">'+msg+'</span></div>';
   });
-  if(!found)h='<div class="warn">این نام در فهرست محدود این سایت پیدا نشد؛ این به معنی بی‌خطر بودن دارو نیست. مادهٔ مؤثره را از روی جعبه پیدا کنید و از پزشک یا داروساز بپرسید. نام تجاری ممکن است ترکیبات مختلفی داشته باشد.</div>';
+  const foodMatch=[...document.querySelectorAll('#food details')].some(d=>nz(d.textContent).indexOf(q)>=0);
+  if(!found&&!foodMatch)h='<div class="warn">این نام در فهرست محدود داروهای سایت پیدا نشد؛ این به معنی بی‌خطر بودن دارو نیست. مادهٔ مؤثره را از روی جعبه پیدا کنید و از پزشک یا داروساز بپرسید. نام تجاری ممکن است ترکیبات مختلفی داشته باشد.</div>';
+  else if(!found&&foodMatch)h='<p class="hint">راهنمای مرتبط با این غذا در فهرست پایین صفحه مشخص شده است.</p>';
   o.innerHTML=h;
 });
 
