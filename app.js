@@ -63,6 +63,7 @@ const ic=k=>`<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width=
 const tabs=[
   ['home','خانه'],
   ['consult','مشاوره و ویزیت'],
+  ['women','سلامت زنان'],
   ['plan','برنامه من'],
   ['period','پریود و تخمک‌گذاری'],
   ['preg','سن و روزشمار بارداری'],
@@ -76,7 +77,7 @@ const tabs=[
   ['post','پس از زایمان'],
   ['cu','مراقبت‌ها و چکاپ']
 ];
-const ALL_SEC=['home','consult','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
+const ALL_SEC=['home','consult','women','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
 const NAV_OF={danger:'check',norm:'check',dly:'preg',tools:'wt',cl:'cu'};
 function show(id){
   if(!ALL_SEC.includes(id))id='home';
@@ -1898,3 +1899,31 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
   });
 })();;
 
+
+/* ---- Women's health: PCOS symptom guide (education, not diagnosis) ---- */
+(function initPCOSGuide(){
+ const btn=document.getElementById('pcosAssess');
+ if(!btn)return;
+ btn.addEventListener('click',()=>{
+  const cycle=document.getElementById('pcosCycle').value;
+  const hair=document.getElementById('pcosHair').checked;
+  const acne=document.getElementById('pcosAcne').checked;
+  const scalp=document.getElementById('pcosScalp').checked;
+  const weight=document.getElementById('pcosWeight').checked;
+  const androgen=hair||acne||scalp;
+  const out=document.getElementById('pcosResult');
+  if(!cycle){out.innerHTML='<div class="warn">لطفاً وضعیت قاعدگی را انتخاب کنید.</div>';return;}
+  let title='',body='';
+  if(cycle==='irregular'||cycle==='few'){
+   title='بهتر است برای ارزیابی وقت بگیرید.';
+   body='نامنظمی قاعدگی می‌تواند علت‌های مختلفی داشته باشد؛ از جمله PCOS، اختلالات تیروئید، تغییر وزن، استرس و افزایش پرولاکتین. '+(androgen?'همراهی آن با علائم پوستی یا موهای زائد، بررسی PCOS را هم مهم می‌کند.':'حتی بدون علائم پوستی نیز بهتر است علت نامنظمی بررسی شود.');
+  }else if(androgen){
+   title='در صورت تداوم علائم، با پزشک مشورت کنید.';
+   body='آکنه، موهای زائد یا کم‌پشتی مو به‌تنهایی به معنی PCOS نیستند. اگر این علائم جدید، پیشرونده یا آزاردهنده‌اند، ارزیابی علت‌های هورمونی و غیرهورمونی مفید است.';
+  }else{
+   title='از پاسخ‌ها نشانه واضحی برای نگرانی فوری دیده نمی‌شود.';
+   body='این نتیجه PCOS را رد نمی‌کند. اگر علامت دیگری دارید، قاعدگی تغییر کرده یا نگرانی‌تان ادامه دارد، برای ارزیابی فردی مراجعه کنید.';
+  }
+  out.innerHTML='<div class="res"><b>'+title+'</b><p>'+body+'</p><p class="hint">این ابزار غربالگری تشخیصی نیست. تشخیص PCOS نیازمند بررسی بالینی و کنار گذاشتن علت‌های مشابه است.</p></div>';
+ });
+})();
