@@ -405,6 +405,29 @@ section.on{animation:secFadeIn .22s ease-out}
 <div class="pbar" id="pbar"></div>
 <nav role="tablist" id="nav"></nav>
 <main>
+<section id="women">
+<div class="gh"><div class="ic">♀</div><div><b>سلامت زنان</b><p>راهنماها و ابزارهای ساده برای خانم‌های غیرباردار</p></div></div>
+<div class="card">
+<h2 style="margin-top:0">بررسی اولیه علائم سندرم تخمدان پلی‌کیستیک (PCOS)</h2>
+<p>به چند سؤال پاسخ دهید تا بدانید آیا بهتر است درباره علائم خود با پزشک یا ماما صحبت کنید. این بررسی تشخیص پزشکی نیست.</p>
+<label for="pcosCycle">قاعدگی شما معمولاً چگونه است؟</label>
+<select id="pcosCycle"><option value="">انتخاب کنید</option><option value="regular">معمولاً منظم است</option><option value="irregular">نامنظم است یا فاصله پریودها اغلب بیشتر از ۳۵ روز است</option><option value="few">در سال کمتر از ۸ بار پریود می‌شوم</option><option value="unknown">نمی‌دانم / تازه شروع به قاعدگی کرده‌ام</option></select>
+<label class="ck"><input type="checkbox" id="pcosHair">موهای ضخیم و زائد در صورت، چانه، سینه یا شکم دارم</label>
+<label class="ck"><input type="checkbox" id="pcosAcne">جوش‌های ماندگار یا شدید دارم</label>
+<label class="ck"><input type="checkbox" id="pcosScalp">کم‌پشتی موی سر با الگوی زنانه دارم</label>
+<label class="ck"><input type="checkbox" id="pcosWeight">افزایش وزن یا دشواری در کنترل وزن را تجربه می‌کنم</label>
+<button class="btn" type="button" id="pcosAssess">مشاهده راهنمای من</button>
+<div id="pcosResult" aria-live="polite"></div>
+<p class="hint">اگر قاعدگی‌ها قبلاً منظم بوده‌اند و ناگهان قطع شده‌اند، یا احتمال بارداری وجود دارد، علت‌های دیگر نیز باید بررسی شوند.</p>
+</div>
+<h2>PCOS چیست؟</h2>
+<div class="card"><b>سندرم تخمدان پلی‌کیستیک یک اختلال هورمونی شایع است.</b><p>ممکن است با نامنظمی قاعدگی، افزایش موهای زائد، آکنه یا مشکلات تخمک‌گذاری همراه باشد. داشتن PCOS به معنی وجود کیست خطرناک در تخمدان نیست و همه افراد همه این علائم را ندارند.</p></div>
+<h2>چه زمانی باید مراجعه کنم؟</h2>
+<div class="card"><ul><li>قاعدگی‌ها مرتباً نامنظم‌اند یا چند ماه قطع شده‌اند.</li><li>موهای زائد، آکنه یا ریزش موی سر به‌تدریج بیشتر شده است.</li><li>برای بارداری تلاش می‌کنید و قاعدگی نامنظم دارید.</li><li>برای بررسی قند خون، فشارخون و سلامت متابولیک به ارزیابی نیاز دارید.</li></ul></div>
+<div class="warn">در صورت درد ناگهانی و شدید شکم یا لگن، غش، تب یا خونریزی شدید، منتظر این ابزار نمانید و فوراً ارزیابی پزشکی بگیرید.</div>
+<h2>چطور بررسی می‌شود؟</h2>
+<div class="card"><p>پزشک بر اساس شرح حال، معاینه و در صورت نیاز آزمایش‌های هورمونی و بررسی‌های دیگر تصمیم می‌گیرد. سونوگرافی به‌تنهایی PCOS را ثابت نمی‌کند و برای همه افراد ضروری نیست. درمان به علائم، شرایط فرد و هدف او از بارداری بستگی دارد.</p></div>
+</section>
 <section id="period">
 <div class="card">
 <div class="row"><div><label for="lmp1">اولین روز آخرین پریود</label><input type="date" id="lmp1"></div>
@@ -802,6 +825,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=15" defer></script>
+<script src="./app.js?v=16" defer></script>
 </body>
 </html>
