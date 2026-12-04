@@ -493,11 +493,17 @@ section.on{animation:secFadeIn .22s ease-out}
 <section id="wt">
 <div class="subtab" data-grp="wt"><button data-sub="wt">نمودار وزن‌گیری</button><button data-sub="tools">حرکات جنین و انقباضات</button></div>
 <div class="card">
-<div class="row"><div><label for="wh">قد (سانتی‌متر)</label><input type="number" id="wh" min="120" max="210"></div><div><label for="wage">سن (سال)</label><input type="number" id="wage" min="12" max="55"></div></div>
-<div class="row"><div><label for="ww0">وزن قبل از بارداری (کیلوگرم)</label><input type="number" id="ww0" min="30" max="200" step="0.1"></div><div><label for="ww1">وزن فعلی (کیلوگرم)</label><input type="number" id="ww1" min="30" max="250" step="0.1"></div></div>
-<label class="ck"><input type="checkbox" id="wtw">بارداری دوقلو</label>
-<p class="hint">برای مقایسه با هفته فعلی، سن بارداری را در بخش «سن بارداری» وارد کنید. محدوده‌ها بر اساس توصیه‌های IOM بر پایه نمایه توده بدنی (BMI) قبل از بارداری هستند.</p>
-<button class="btn" id="wAdd">ثبت وزن فعلی در تاریخچه</button><div id="wLog"></div><div id="wOut"></div></div></section>
+<h2 style="margin-top:0">پایش افزایش وزن در بارداری</h2>
+<p class="hint">قد و وزن پیش از بارداری را وارد کنید؛ سپس وزن‌های دوره بارداری را همراه تاریخ ثبت کنید. ابزار، BMI پیش از بارداری، محدوده افزایش وزن پیشنهادی و روند ثبت‌شده را نمایش می‌دهد.</p>
+<div class="row"><div><label for="wh">قد (سانتی‌متر)</label><input type="number" id="wh" min="120" max="210" step="0.1" inputmode="decimal"></div><div><label for="wage">سن (سال)</label><input type="number" id="wage" min="12" max="55" inputmode="numeric"></div></div>
+<div class="row"><div><label for="ww0">وزن پیش از بارداری (کیلوگرم)</label><input type="number" id="ww0" min="30" max="200" step="0.1" inputmode="decimal"></div><div><label for="ww1">وزن در تاریخ انتخاب‌شده (کیلوگرم)</label><input type="number" id="ww1" min="30" max="250" step="0.1" inputmode="decimal"></div></div>
+<div class="row"><div><label for="wDate">تاریخ اندازه‌گیری وزن</label><input type="date" id="wDate"></div><div><label class="ck" for="wtw"><input type="checkbox" id="wtw"> بارداری دوقلو</label><p class="hint">برای سه‌قلویی یا بیشتر، این محاسبه‌گر مناسب نیست.</p></div></div>
+<p class="hint">سن بارداری از تاریخ آخرین قاعدگی ثبت‌شده در بخش «سن و روزشمار بارداری» محاسبه می‌شود. اگر هنوز ثبت نکرده‌اید، ابتدا آن تاریخ را وارد کنید.</p>
+<div class="chips"><button class="btn" id="wAdd" type="button">ثبت وزن در تاریخچه</button><button class="btn g" id="wExport" type="button">خروجی تاریخچه (CSV)</button></div>
+<div id="wOut"></div>
+<div id="wLog"></div>
+<p class="hint">اطلاعات این ابزار فقط در همین مرورگر و روی دستگاه شما ذخیره می‌شود و به سرور ارسال نمی‌شود. برای پیگیری بالینی، نمودار و نتایج را با پزشک یا ماما مرور کنید.</p>
+</div></section>
 
 <section id="scr">
 <p class="hint">اگر سن بارداری را در بخش «سن بارداری» وارد کرده باشید، مرحله فعلی شما مشخص می‌شود.</p>
