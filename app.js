@@ -549,8 +549,8 @@ $('#fq').oninput=e=>{const q=e.target.value.trim();document.querySelectorAll('#f
 const caffeineCalc=()=>{const vals=[['cafCoffee',95],['cafEspresso',63],['cafTea',47],['cafCola',34],['cafEnergy',80]];let total=0;vals.forEach(([id,mg])=>{const el=$('#'+id);if(el)total+=Math.max(0,Math.min(50,+el.value||0))*mg});const out=$('#cafResult');if(!out)return;out.innerHTML='<b>مجموع تخمینی: '+fa(total)+' میلی‌گرم در روز</b><p>'+(total<=200?'در محدوده توصیه معمول بارداری (حداکثر ۲۰۰ میلی‌گرم در روز) است.':'از حد معمول ۲۰۰ میلی‌گرم در روز، حدود '+fa(total-200)+' میلی‌گرم بیشتر است؛ مقدار نوشیدنی‌های کافئین‌دار را کاهش دهید.')+'</p><span class="hint">این محاسبه تقریبی است؛ اندازه فنجان، روش دم‌آوری و برند می‌تواند مقدار واقعی را تغییر دهد.</span>'};
 ['cafCoffee','cafEspresso','cafTea','cafCola','cafEnergy'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('input',caffeineCalc)});caffeineCalc();
 
-/* ---- weight gain ---- */
-const wlog=()=>{try{return JSON.parse(ld('wlog')||'[]')}catch(e){return[]}};
+/* ---- pregnancy weight tracker ---- */
+const wlog=()=>{try{const a=JSON.parse(ld('wlog')||'[]');return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&x.length===2&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x[0])&&Number.isFinite(+x[1])):[]}catch(e){return[]}};
 function wchart(band,max,pts){
   const X=w=>34+w/40*278,Y=g=>166-Math.max(0,g)/max*158,hi=[],lo=[];
   for(let w=0;w<=40;w+=2){const b=band(w);hi.push(X(w)+','+Y(b[1]));lo.unshift(X(w)+','+Y(b[0]))}
@@ -558,40 +558,79 @@ function wchart(band,max,pts){
   [0,10,20,30,40].forEach(w=>g+=`<text x="${X(w)}" y="182" font-size="10" text-anchor="middle" fill="var(--mute)">${fa(w)}</text>`);
   g+=`<text x="30" y="170" font-size="10" text-anchor="end" fill="var(--mute)">۰</text><text x="30" y="14" font-size="10" text-anchor="end" fill="var(--mute)">${fa(Math.round(max))}</text>`;
   if(pts.length){g+=`<polyline fill="none" stroke="var(--brand)" stroke-width="2" points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`+pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="var(--brand)"/>`).join('')}
-  return g+'</svg><p class="hint">محدوده رنگی، افزایش وزن توصیه‌شده در هر هفته بارداری (محور افقی) بر حسب کیلوگرم است. نقطه‌ها وزن‌های ثبت‌شده شما هستند.</p>'}
-function wt(){
-  ['wh','wage','ww0','ww1'].forEach(i=>sv(i,$('#'+i).value));sv('wtw',$('#wtw').checked?'1':'');
-  const h=+$('#wh').value/100,w0=+$('#ww0').value,w1=+$('#ww1').value,age=+$('#wage').value,tw=$('#wtw').checked,o=$('#wOut'),WL=wlog();
-  $('#wLog').innerHTML=WL.map(x=>`<span class="chip">${fs(P(x[0]))}: ${fa(x[1])} کیلو <button data-d="${esc(x[0])}" aria-label="حذف">×</button></span>`).join('');
-  if(!h||!w0){o.innerHTML='<p class="hint">قد و وزن قبل از بارداری را وارد کنید.</p>';return}
-  if(h<1.2||h>2.1||w0<30||w0>200){o.innerHTML='<p class="err">قد یا وزن واردشده معتبر نیست.</p>';return}
-  const b=w0/(h*h),i=b<18.5?0:b<25?1:b<30?2:3,nm=['کم‌وزن','وزن طبیعی','اضافه‌وزن','چاق'][i];
-  const tot=tw?[null,[17,25],[14,23],[11,19]][i]:[[12.5,18],[11.5,16],[7,11.5],[5,9]][i],rt=[[.44,.58],[.35,.5],[.23,.33],[.17,.27]][i];
-  let h2=`<div class="res"><div class="hint">نمایه توده بدنی قبل از بارداری: ${fa(b.toFixed(1))} (${nm})</div>`;
-  if(!tot){o.innerHTML=h2+'<div class="big">اطلاعات کافی نیست</div><div>برای دوقلوها در افراد کم‌وزن، محدوده استاندارد وجود ندارد. با پزشک خود برنامه‌ریزی کنید.</div></div>';return}
-  const band=w=>tw?[tot[0]*w/40,tot[1]*w/40]:w<=13?[.5*w/13,2*w/13]:[.5+(w-13)*rt[0],2+(w-13)*rt[1]];
-  h2+=`<div class="big">${fa(tot[0])} تا ${fa(tot[1])} کیلوگرم</div><div>افزایش وزن کل توصیه‌شده${tw?' (دوقلو)':''}</div><div class="hint">وزن نهایی تقریبی: ${fa((w0+tot[0]).toFixed(1))} تا ${fa((w0+tot[1]).toFixed(1))} کیلوگرم</div></div>`;
-  if(!tw)h2+=`<p class="hint">از سه‌ماهه دوم به بعد هفته‌ای حدود ${fa(rt[0])} تا ${fa(rt[1])} کیلوگرم (سه‌ماهه اول مجموعاً ۰٫۵ تا ۲ کیلوگرم).</p>`;
-  const v=ld('lmpE'),l=v?P(v):null,wk=v?Math.min(40,dd(l,today())/7):null;
-  if(wk===null)h2+='<p class="hint">برای مقایسه با هفته فعلی، سن بارداری را در بخش «سن بارداری» وارد کنید.</p>';
-  else{
-    const [lo,hi]=band(wk),wkp=Math.floor(wk);
-    h2+=`<div class="card"><b>امروز (هفته ${fa(wkp)})</b><div class="hint">وزن مورد انتظار: ${fa((w0+lo).toFixed(1))} تا ${fa((w0+hi).toFixed(1))} کیلوگرم (افزایش ${fa(lo.toFixed(1))} تا ${fa(hi.toFixed(1))})</div><div class="hint">انرژی اضافه روزانه: ${tw?'حدود ۶۰۰ کیلوکالری (با نظر پزشک)':wk<14?'در سه‌ماهه اول تقریباً نیازی نیست':wk<28?'حدود ۳۴۰ کیلوکالری':'حدود ۴۵۰ کیلوکالری'}</div></div>`;
-    if(w1>=30){const g=w1-w0;
-      const st=g<lo-.5?['lv2','افزایش وزن شما کمتر از حد انتظار است.','کم‌اشتهایی یا استفراغ طولانی را به پزشک بگویید و مشاوره تغذیه بگیرید.']:g>hi+.5?['lv2','افزایش وزن شما بیشتر از حد انتظار است.','رژیم لاغری در بارداری توصیه نمی‌شود؛ با پزشک یا ماما درباره تغذیه و فعالیت صحبت کنید. افزایش ناگهانی وزن همراه ورم صورت و دست‌ها باید همان روز بررسی شود.']:['lv1','افزایش وزن شما در محدوده مناسب است.','همین روند را با تغذیه متنوع و فعالیت سبک ادامه دهید.'];
-      h2+=`<div class="lv ${st[0]}">${st[1]}<br><span style="font-weight:400">افزایش فعلی: ${fa(g.toFixed(1))} کیلوگرم</span></div><p class="hint">${st[2]}</p>`}
-    const pts=WL.map(x=>[dd(l,P(x[0]))/7,x[1]-w0]).filter(q=>q[0]>=0&&q[0]<=40).sort((a,c)=>a[0]-c[0]);
-    h2+=wchart(band,tot[1]+3,pts);
-    if(WL.length>=2){const a=WL[WL.length-2],c=WL[WL.length-1],d=dd(P(a[0]),P(c[0]));if(d>=3){const r=(c[1]-a[1])/d*7;h2+=`<p class="hint">آخرین روند: ${fa(r.toFixed(2))} کیلوگرم در هفته.</p>`;if(r>1)h2+='<div class="lv lv2">افزایش بیش از ۱ کیلوگرم در هفته. اگر با ورم صورت و دست‌ها یا سردرد همراه است، همان روز به پزشک مراجعه کنید.</div>'}}
-  }
-  if(age&&age<18)h2+='<p class="hint">در بارداری زیر ۱۸ سال معمولاً هدف بالای محدوده توصیه می‌شود و پایش نزدیک‌تر لازم است.</p>';
-  h2+='<p class="hint">محدوده‌ها بر اساس توصیه‌های IOM هستند و برنامه نهایی را پزشک تعیین می‌کند.</p>';
-  o.innerHTML=h2;
+  return g+'</svg><p class="hint">محور افقی: هفته بارداری؛ محور عمودی: افزایش وزن نسبت به پیش از بارداری (کیلوگرم). ناحیه رنگی محدوده تقریبی و نقاط، وزن‌های ثبت‌شده هستند.</p>';
 }
-$('#wAdd').onclick=()=>{const k=+$('#ww1').value;if(k<30||k>250)return;const L=wlog().filter(x=>x[0]!==iso(today()));L.push([iso(today()),k]);L.sort();sv('wlog',JSON.stringify(L.slice(-40)));wt()};
-$('#wLog').onclick=e=>{const d=e.target.dataset.d;if(d){sv('wlog',JSON.stringify(wlog().filter(x=>x[0]!==d)));wt()}};
+function wt(){
+  ['wh','wage','ww0','ww1'].forEach(i=>sv(i,$('#'+i).value));
+  const dateStr=$('#wDate').value||iso(today());
+  $('#wDate').value=dateStr;sv('wDate',dateStr);sv('wtw',$('#wtw').checked?'1':'');
+  const h=+$('#wh').value/100,w0=+$('#ww0').value,w1=+$('#ww1').value,age=+$('#wage').value,tw=$('#wtw').checked,o=$('#wOut'),WL=wlog().slice().sort((a,b)=>a[0].localeCompare(b[0]));
+  const lmpValue=ld('lmpE'),lmp=lmpValue?P(lmpValue):null;
+  const historyRows=WL.map((x,idx)=>{
+    const day=lmp?dd(lmp,P(x[0])):null;
+    const gest=day!==null&&day>=0?`هفته ${fa(Math.floor(day/7))} + ${fa(day%7)} روز`:'—';
+    const gain=w0?fa((+x[1]-w0).toFixed(1)):'—';
+    const prev=idx?WL[idx-1]:null,days=prev?dd(P(prev[0]),P(x[0])):0;
+    const rate=prev&&days>0?`${fa(((+x[1]-+prev[1])/days*7).toFixed(2))} کیلو/هفته`:'—';
+    return `<tr><td>${fs(P(x[0]))}</td><td>${gest}</td><td>${fa(x[1])}</td><td>${gain}</td><td>${rate}</td><td><button type="button" class="btn g" data-d="${esc(x[0])}" aria-label="حذف وزن ثبت‌شده" style="padding:3px 8px;margin:0">حذف</button></td></tr>`;
+  }).join('');
+  $('#wLog').innerHTML=WL.length?`<h3>تاریخچه وزن (${fa(WL.length)} ثبت)</h3><div style="overflow-x:auto"><table><thead><tr><th>تاریخ</th><th>سن بارداری</th><th>وزن</th><th>تغییر از قبل بارداری</th><th>روند بین دو ثبت</th><th>حذف</th></tr></thead><tbody>${historyRows}</tbody></table></div>`:'<p class="hint">هنوز وزنی در تاریخچه ثبت نشده است.</p>';
+  if(!h||!w0){o.innerHTML='<p class="hint">برای شروع، قد و وزن پیش از بارداری را وارد کنید.</p>';return}
+  if(h<1.2||h>2.1||w0<30||w0>200){o.innerHTML='<p class="err">قد یا وزن پیش از بارداری معتبر نیست.</p>';return}
+  if(age>0&&age<18){o.innerHTML='<div class="warn">محدوده‌های استاندارد این محاسبه‌گر برای بزرگسالان تدوین شده‌اند و برای افراد زیر ۱۸ سال قابل تعمیم نیستند. هدف افزایش وزن باید به‌صورت فردی توسط متخصص تعیین شود.</div>';return}
+  const bmi=w0/(h*h),i=bmi<18.5?0:bmi<25?1:bmi<30?2:3,nm=['کم‌وزن','وزن طبیعی','اضافه‌وزن','چاق'][i];
+  const tot=tw?[null,[17,25],[14,23],[11,19]][i]:[[12.5,18],[11.5,16],[7,11.5],[5,9]][i];
+  const rt=[[.44,.58],[.42,.50],[.28,.33],[.22,.27]][i];
+  let out=`<div class="res"><div class="hint">BMI پیش از بارداری: ${fa(bmi.toFixed(1))} (${nm})</div>`;
+  if(!tot){o.innerHTML=out+'<div class="big">محدوده استاندارد مشخص نیست</div><p>برای بارداری دوقلو همراه با BMI کمتر از ۱۸٫۵، هدف افزایش وزن باید به‌صورت فردی تعیین شود.</p></div>';return}
+  const band=w=>tw?[tot[0]*w/40,tot[1]*w/40]:w<=13?[.5*w/13,2*w/13]:[.5+(w-13)*(tot[0]-.5)/27,2+(w-13)*(tot[1]-2)/27];
+  out+=`<div class="big">${fa(tot[0])} تا ${fa(tot[1])} کیلوگرم</div><div>افزایش وزن کل پیشنهادی تا پایان بارداری ${tw?'(دوقلو)':'(تک‌قلو)'}</div><div class="hint">وزن نهایی تقریبی بر اساس این محدوده: ${fa((w0+tot[0]).toFixed(1))} تا ${fa((w0+tot[1]).toFixed(1))} کیلوگرم</div></div>`;
+  if(!tw)out+=`<p class="hint">راهنمای تقریبی سه‌ماهه دوم و سوم: ${fa(rt[0])} تا ${fa(rt[1])} کیلوگرم در هفته؛ افزایش مورد انتظار در سه‌ماهه اول حدود ۰٫۵ تا ۲ کیلوگرم است.</p>`;
+  const selectedDate=P(dateStr),day=lmp?dd(lmp,selectedDate):null,wk=day!==null&&day>=0?Math.min(40,day/7):null;
+  if(dateStr>iso(today()))out+='<p class="warn">تاریخ اندازه‌گیری نمی‌تواند در آینده باشد.</p>';
+  else if(wk===null)out+='<p class="hint">برای نمایش محدوده مورد انتظار در هفته بارداری و نمودار، تاریخ آخرین قاعدگی را در بخش «سن و روزشمار بارداری» ثبت کنید.</p>';
+  else{
+    const [lo,hi]=band(wk),wkp=Math.floor(wk),wday=day%7;
+    out+=`<div class="card"><b>ارزیابی در تاریخ ${fs(selectedDate)}؛ هفته ${fa(wkp)} و ${fa(wday)} روز</b><div class="hint">محدوده افزایش وزن تقریبی تا این زمان: ${fa(lo.toFixed(1))} تا ${fa(hi.toFixed(1))} کیلوگرم</div><div class="hint">وزن متناظر با این محدوده: ${fa((w0+lo).toFixed(1))} تا ${fa((w0+hi).toFixed(1))} کیلوگرم</div></div>`;
+    if(w1>=30&&dateStr<=iso(today())){
+      const gain=w1-w0;
+      const status=gain<lo-.5?['lv2','افزایش وزن کمتر از محدوده تخمینی','در ویزیت بعدی درباره دریافت غذایی، تهوع/استفراغ و روند رشد جنین با پزشک یا ماما صحبت کنید.']:gain>hi+.5?['lv2','افزایش وزن بیشتر از محدوده تخمینی','رژیم کاهش وزن در بارداری را خودسرانه شروع نکنید. افزایش ناگهانی وزن، به‌ویژه همراه سردرد، تاری دید یا ورم صورت و دست‌ها، نیازمند ارزیابی فوری است.']:['lv1','افزایش وزن در محدوده تخمینی','روند را در ویزیت‌های مراقبت بارداری ادامه دهید.'];
+      out+=`<div class="lv ${status[0]}">${status[1]}<br><span style="font-weight:400">تغییر وزن نسبت به قبل بارداری: ${fa(gain.toFixed(1))} کیلوگرم</span></div><p class="hint">${status[2]}</p>`;
+    }
+    let pts=WL.map(x=>[dd(lmp,P(x[0]))/7,+x[1]-w0]).filter(q=>q[0]>=0&&q[0]<=40).sort((a,b)=>a[0]-b[0]);
+    if(w1>=30&&!WL.some(x=>x[0]===dateStr))pts.push([wk,w1-w0]);
+    pts.sort((a,b)=>a[0]-b[0]);
+    out+=wchart(band,Math.max(tot[1]+3,1),pts);
+    if(tw)out+='<p class="hint">برای دوقلویی، محدوده کل افزایش وزن ارائه‌شده راهنمای کلی است؛ توزیع هفتگی در نمودار صرفاً تخمینی است و جایگزین پایش اختصاصی رشد جنین و نظر متخصص نیست.</p>';
+    if(WL.length>=2){
+      const a=WL[WL.length-2],c=WL[WL.length-1],d=dd(P(a[0]),P(c[0]));
+      if(d>=7){const rate=(+c[1]-+a[1])/d*7;out+=`<p class="hint">میانگین تغییر بین دو ثبت اخیر: ${fa(rate.toFixed(2))} کیلوگرم در هفته.</p>`;}
+    }
+  }
+  out+='<p class="hint">مبنای محاسبه: توصیه‌های IOM برای بارداری تک‌قلو و محدوده‌های کلی دوقلویی. این برآورد تشخیص پزشکی نیست؛ BMI، وضعیت جنین، بیماری‌های همراه و روند بالینی باید در کنار هم بررسی شوند.</p>';
+  o.innerHTML=out;
+}
+$('#wAdd').onclick=()=>{
+  const weight=+$('#ww1').value,date=$('#wDate').value||iso(today());
+  if(!Number.isFinite(weight)||weight<30||weight>250){toast('وزن معتبر بین ۳۰ تا ۲۵۰ کیلوگرم وارد کنید.');return}
+  if(date>iso(today())){toast('تاریخ اندازه‌گیری نمی‌تواند در آینده باشد.');return}
+  const list=wlog().filter(x=>x[0]!==date);list.push([date,+weight.toFixed(1)]);list.sort((a,b)=>a[0].localeCompare(b[0]));
+  sv('wlog',JSON.stringify(list.slice(-100)));wt();toast('وزن در تاریخچه ذخیره شد.');
+};
+$('#wLog').onclick=e=>{const d=e.target.dataset.d;if(d){sv('wlog',JSON.stringify(wlog().filter(x=>x[0]!==d)));wt();toast('ثبت وزن حذف شد.')}};
+$('#wExport').onclick=()=>{
+  const list=wlog().slice().sort((a,b)=>a[0].localeCompare(b[0]));
+  if(!list.length){toast('ابتدا حداقل یک وزن ثبت کنید.');return}
+  const lmpValue=ld('lmpE'),lmp=lmpValue?P(lmpValue):null,w0=+$('#ww0').value;
+  const rows=[['تاریخ','سن بارداری','وزن (کیلوگرم)','تغییر نسبت به وزن پیش از بارداری (کیلوگرم)']];
+  list.forEach(x=>{const days=lmp?dd(lmp,P(x[0])):null;const gest=days!==null&&days>=0?`${Math.floor(days/7)}w+${days%7}d`:'';rows.push([x[0],gest,x[1],w0?(+x[1]-w0).toFixed(1):''])});
+  const csv='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+  dl('merso-pregnancy-weight-history.csv',csv,'text/csv');toast('فایل تاریخچه آماده شد.');
+};
 ['wh','wage','ww0','ww1'].forEach(i=>{const x=ld(i);if(x)$('#'+i).value=x;$('#'+i).oninput=wt});
+const storedWDate=ld('wDate');$('#wDate').value=storedWDate||iso(today());$('#wDate').onchange=wt;
 $('#wtw').checked=!!ld('wtw');$('#wtw').onchange=wt;
+
 
 /* ---- home / tools / extras ---- */
 const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m+';charset=utf-8'}));a.download=n;a.click()};
