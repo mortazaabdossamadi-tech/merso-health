@@ -588,7 +588,7 @@ section.on{animation:secFadeIn .22s ease-out}
 <h1>تغذیه در دوران بارداری</h1>
 <p class="hint">مجموعه‌ای از راهنماهای کاربردی درباره تغذیه، غذاها و داروها در بارداری و دوران قاعدگی</p>
 <div class="warn">هیچ دارویی را خودسرانه شروع یا قطع نکنید. داروهای مزمن (صرع، تیروئید، فشار خون، دیابت، افسردگی) را فقط با نظر پزشک تغییر دهید؛ قطع ناگهانی آن‌ها هم می‌تواند خطرناک باشد.</div>
-<div class="card"><label for="fq">جستجوی غذا یا دارو</label><input id="fq" type="search" placeholder="مثلاً ایبوپروفن، قهوه، ماهی، پنیر"><p class="hint">نام فارسی یا انگلیسی را وارد کنید؛ نتیجه، راهنمای عمومی است و جای بررسی دوز، هفته بارداری، بیماری‌های زمینه‌ای و تداخل دارویی را نمی‌گیرد.</p></div><div id="fqR"></div>
+<div class="card"><label for="fq">جستجوی غذا یا دارو</label><input id="fq" type="search" placeholder="مثلاً ایبوپروفن، قهوه، ماهی، پنیر"><label for="medWeek">هفته بارداری (در صورت اطلاع)</label><input id="medWeek" type="number" min="1" max="42" inputmode="numeric" placeholder="مثلاً ۲۴"><p class="hint">نام فارسی یا انگلیسی را وارد کنید. برای دارو، ماده مؤثره و هفته بارداری مهم است. پیدا نشدن نام در فهرست به معنی بی‌خطر بودن آن نیست.</p></div><div id="fqR"></div>
 <div id="fPers"></div>
 <h2>ابزار کاربردی: محاسبه کافئین روزانه در بارداری</h2>
 <div class="card" id="caffCalc"><p>مقدار کافئین نوشیدنی‌ها متغیر است؛ اعداد زیر تخمینی‌اند. در بارداری مجموع روزانه را معمولاً زیر ۲۰۰ میلی‌گرم نگه دارید.</p>
@@ -600,6 +600,38 @@ section.on{animation:secFadeIn .22s ease-out}
 <label>نوشیدنی انرژی‌زا ۲۵۰ میلی‌لیتر (حدود ۸۰ mg)<input id="cafEnergy" type="number" min="0" max="20" value="0"></label>
 </div><div id="cafResult" class="res" aria-live="polite">مقدار نوشیدنی‌ها را وارد کنید تا مجموع کافئین محاسبه شود.</div>
 <p class="hint">شکلات، بعضی داروهای سردرد و مکمل‌ها نیز ممکن است کافئین داشته باشند. برچسب محصول را بررسی کنید؛ انرژی‌زاها در بارداری انتخاب مناسبی نیستند.</p></div>
+<h2>سازنده منوی نمونه روزانه</h2>
+<div class="card">
+<p class="hint">یک الگوی ساده و قابل‌تغییر بر پایه غذاهای معمول؛ هدف، تنوع و تعادل است نه رژیم سخت یا «غذا خوردن به‌جای دو نفر».</p>
+<label for="mealStyle">الگوی غذایی</label>
+<select id="mealStyle"><option value="standard">همه‌چیزخوار</option><option value="vegetarian">گیاه‌خوار (با تخم‌مرغ/لبنیات)</option><option value="vegan">وگان</option></select>
+<button type="button" class="btn" id="mealBuild">نمایش منوی نمونه</button>
+<div id="mealOut"></div>
+</div>
+<h2>بررسی سریع برچسب مکمل بارداری</h2>
+<div class="card">
+<p class="hint">اعداد را از قسمت مقدار در هر وعده روزانه روی بسته وارد کنید. این ابزار مکمل را تأیید نمی‌کند و جای بررسی کامل ترکیبات و سوابق پزشکی نیست.</p>
+<div class="form-grid">
+<label>اسیدفولیک (میکروگرم در روز)<input id="suppFolate" type="number" min="0" max="10000" placeholder="مثلاً ۴۰۰"></label>
+<label>آهن المنتال (میلی‌گرم در روز)<input id="suppIron" type="number" min="0" max="200" placeholder="مثلاً ۲۷"></label>
+<label>نوع ویتامین A
+<select id="suppVitA"><option value="unknown">نامشخص / روی برچسب پیدا نکردم</option><option value="retinol">رتینول یا رتینیل‌استر</option><option value="beta">بتاکاروتن</option><option value="none">فاقد ویتامین A</option></select></label>
+<label>رتینول (IU در روز، اگر درج شده)<input id="suppRetinol" type="number" min="0" max="100000" placeholder="مثلاً ۲۵۰۰"></label>
+</div>
+<button type="button" class="btn" id="suppCheck">بررسی مقادیر واردشده</button>
+<div id="suppOut" aria-live="polite"></div>
+</div>
+<h2>چک‌لیست روزانه تغذیه و ایمنی</h2>
+<div class="card">
+<p class="hint">برای پیگیری شخصی است؛ انجام ندادن یک مورد به‌تنهایی به معنی آسیب به بارداری نیست.</p>
+<label><input type="checkbox" data-nutri-check="variety"> امروز از چند گروه غذایی مختلف خوردم</label>
+<label><input type="checkbox" data-nutri-check="protein"> یک یا چند منبع پروتئین مصرف کردم</label>
+<label><input type="checkbox" data-nutri-check="fruitveg"> میوه و سبزی شسته‌شده مصرف کردم</label>
+<label><input type="checkbox" data-nutri-check="water"> در طول روز مایعات کافی نوشیدم</label>
+<label><input type="checkbox" data-nutri-check="safefood"> غذای خام/نیم‌پز یا لبنیات غیرپاستوریزه مصرف نکردم</label>
+<label><input type="checkbox" data-nutri-check="supp"> مکمل تجویزشده را طبق دستور مصرف کردم (در صورت تجویز)</label>
+<p id="nutriProgress" class="res" aria-live="polite"></p>
+</div>
 <h2>غذاهای مفید و مواد مغذی در بارداری</h2><div id="f1"></div>
 <h2>مواردی که بهتر است محدود شوند</h2><div id="f2"></div>
 <h2>غذاها و مواجهه‌هایی که باید از آن‌ها پرهیز شود</h2><div id="f3"></div>
@@ -611,7 +643,7 @@ section.on{animation:secFadeIn .22s ease-out}
 <h2>آهن، کلسیم، فولات و مکمل‌ها؛ چه نکاتی مهم است؟</h2><div id="f9"></div>
 <h2>اصول ایمن مصرف دارو و مکمل</h2><div id="f10"></div>
 <h2>تغذیه در PCOS، خونریزی شدید و دوران نزدیک یائسگی</h2><div id="f11"></div>
-<p class="hint">این راهنما آموزشی است. در بارداری و شیردهی، ایمنی دارو به ماده مؤثره، دوز، زمان مصرف، سن بارداری، وضعیت مادر و نوزاد بستگی دارد. داروی نسخه‌ای را خودسرانه قطع یا شروع نکنید.</p>
+<p class="hint">این راهنما آموزشی است. در بارداری و شیردهی، ایمنی دارو به ماده مؤثره، دوز، زمان مصرف، سن بارداری، وضعیت مادر و نوزاد بستگی دارد. داروی نسخه‌ای را خودسرانه قطع یا شروع نکنید. اگر داروی پرخطر یا ناشناخته مصرف کرده‌اید، وحشت نکنید؛ نام، مقدار و زمان مصرف را یادداشت کنید و برای ارزیابی فردی با پزشک یا داروساز تماس بگیرید.</p><div class="card"><h3>منابع علمی و زمان بازبینی</h3><p class="hint">مبنای تدوین و بازبینی: Williams Obstetrics، ویرایش ۲۷ (۲۰۲۶)؛ موضوعات تغذیه بارداری در UpToDate با مرور منابع تا نوامبر ۲۰۲۶؛ راهنماهای CDC، FDA، RCOG و NIH Office of Dietary Supplements. متن سایت بازنویسی آموزشی است و جای متن کامل منابع یا توصیه فردی را نمی‌گیرد.</p><ul><li><a href="https://accessmedicine.mhmedical.com/book.aspx?bookid=3799" target="_blank" rel="noopener">Williams Obstetrics 27e</a></li><li><a href="https://www.uptodate.com/contents/nutrition-in-pregnancy-assessment-and-counseling" target="_blank" rel="noopener">UpToDate: Nutrition in pregnancy – assessment and counseling</a></li><li><a href="https://sso.uptodate.com/contents/nutrition-in-pregnancy-dietary-requirements-and-supplements" target="_blank" rel="noopener">UpToDate: Dietary requirements and supplements</a></li><li><a href="https://www.cdc.gov/medicine-and-pregnancy/about/" target="_blank" rel="noopener">CDC: Medicine and Pregnancy</a></li><li><a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic" target="_blank" rel="noopener">FDA: NSAIDs from 20 weeks of pregnancy</a></li><li><a href="https://www.rcog.org.uk/for-the-public/browse-our-patient-information/healthy-eating-and-vitamin-supplements-in-pregnancy/" target="_blank" rel="noopener">RCOG: Healthy eating and vitamin supplements</a></li><li><a href="https://ods.od.nih.gov/factsheets/Pregnancy-HealthProfessional/" target="_blank" rel="noopener">NIH ODS: Pregnancy supplements</a></li></ul><p class="hint">آخرین بازبینی محتوای این بخش: ۱۳ آذر ۱۴۰۵. توصیه‌ها ممکن است با تغییر راهنماها و شرایط فردی به‌روزرسانی شوند.</p></div>
 </section>
 
 <section id="danger">
@@ -843,6 +875,6 @@ section.on{animation:secFadeIn .22s ease-out}
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=22" defer></script>
+<script src="./app.js?v=23" defer></script>
 </body>
 </html>
