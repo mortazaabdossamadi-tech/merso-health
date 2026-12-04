@@ -550,7 +550,7 @@ const caffeineCalc=()=>{const vals=[['cafCoffee',95],['cafEspresso',63],['cafTea
 ['cafCoffee','cafEspresso','cafTea','cafCola','cafEnergy'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('input',caffeineCalc)});caffeineCalc();
 
 /* ---- pregnancy weight tracker ---- */
-const wlog=()=>{try{const a=JSON.parse(ld('wlog')||'[]');return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&x.length===2&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x[0])&&Number.isFinite(+x[1])):[]}catch(e){return[]}};
+const wlog=()=>{try{const a=JSON.parse(ld('wlog')||'[]');return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&x.length===2&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&Number.isFinite(+x[1])):[]}catch(e){return[]}};
 function wchart(band,max,pts){
   const X=w=>34+w/40*278,Y=g=>166-Math.max(0,g)/max*158,hi=[],lo=[];
   for(let w=0;w<=40;w+=2){const b=band(w);hi.push(X(w)+','+Y(b[1]));lo.unshift(X(w)+','+Y(b[0]))}
@@ -624,7 +624,7 @@ $('#wExport').onclick=()=>{
   const lmpValue=ld('lmpE'),lmp=lmpValue?P(lmpValue):null,w0=+$('#ww0').value;
   const rows=[['تاریخ','سن بارداری','وزن (کیلوگرم)','تغییر نسبت به وزن پیش از بارداری (کیلوگرم)']];
   list.forEach(x=>{const days=lmp?dd(lmp,P(x[0])):null;const gest=days!==null&&days>=0?`${Math.floor(days/7)}w+${days%7}d`:'';rows.push([x[0],gest,x[1],w0?(+x[1]-w0).toFixed(1):''])});
-  const csv='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\\r\\n');
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   dl('merso-pregnancy-weight-history.csv',csv,'text/csv');toast('فایل تاریخچه آماده شد.');
 };
 ['wh','wage','ww0','ww1'].forEach(i=>{const x=ld(i);if(x)$('#'+i).value=x;$('#'+i).oninput=wt});
