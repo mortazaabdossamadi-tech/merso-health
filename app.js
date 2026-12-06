@@ -119,6 +119,7 @@ function show(id,options={}){
 }
 $('#nav').onclick=e=>{if(e.target.closest('#navClose')){$('#nav').classList.remove('open');return}const b=e.target.closest('button[data-t]');if(b){$('#nav').classList.remove('open');show(b.dataset.t)}};
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.subtab button');if(b&&b.dataset.sub)show(b.dataset.sub)});
+document.querySelector('#contraception')?.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'});}});
 
 /* ---- period ---- */
 const logArr=()=>{try{return JSON.parse(ld('log')||'[]')}catch(e){return[]}};
