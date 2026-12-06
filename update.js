@@ -5,6 +5,7 @@
   const APPLIED_KEY = 'merso_applied_release';
   const PENDING_KEY = 'merso_pending_release';
   const DISMISS_KEY = 'merso_update_dismissed_session';
+  const FALLBACK_RELEASE = {"version":"2026.12.06.6","date_label":"۶ دسامبر ۲۰۲۶","title":"رفع اختلال موتور پیشگیری و اعلان نسخه","summary":"اجرای کدهای موتور پیشگیری اصلاح شد و اعلان نسخه جدید با مسیر پشتیبان فعال‌تر شد.","changes":["اصلاح محدودیت امنیتی که مانع اجرای کدهای تعاملی موتور پیشگیری می‌شد.","جدا کردن کدهای موتور از HTML و بارگذاری امن‌تر آن‌ها.","اصلاح تغییر اندازه قاب موتور و تقویت نمایش اعلان به‌روزرسانی."]};
   let lastCheck = 0;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function addStyle(){
@@ -66,6 +67,9 @@
       if(applied!==release.version && dismissed!==release.version) show(release);
     }catch(error){
       console.warn('[Merso update] Could not check for updates:',error);
+      let applied='',dismissed='';
+      try{applied=localStorage.getItem(APPLIED_KEY)||'';dismissed=sessionStorage.getItem(DISMISS_KEY)||'';}catch(e){}
+      if(applied!==FALLBACK_RELEASE.version && dismissed!==FALLBACK_RELEASE.version) show(FALLBACK_RELEASE);
     }
   }
   function start(){
