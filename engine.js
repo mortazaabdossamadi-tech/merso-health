@@ -1,5 +1,17 @@
 
-        document.addEventListener('DOMContentLoaded', () => {
+        const initEngine = () => {
+            if (window.__MERSO_CONTRACEPTION_ENGINE_INITIALIZED__) return;
+            window.__MERSO_CONTRACEPTION_ENGINE_INITIALIZED__ = true;
+
+            const normalizeSearch = (value) => String(value ?? '')
+                .normalize('NFKC')
+                .replace(/[يى]/g, 'ی')
+                .replace(/ك/g, 'ک')
+                .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+                .replace(/[\u200c\u200d]/g, ' ')
+                .replace(/\s+/g, '')
+                .toLocaleLowerCase('fa');
+
             // -------------------------------------------------------------------------
             // ۱. تصاویر برداری (SVG) اختصاصی برای هر ۸ روش پیشگیری
             // -------------------------------------------------------------------------
@@ -429,11 +441,11 @@
 
             function renderConditionChips() {
                 conditionsGrid.innerHTML = '';
-                const q = state.searchQuery.trim().toLowerCase();
+                const q = normalizeSearch(state.searchQuery);
 
                 const filtered = CONDITIONS.filter(c => {
                     const matchCat = state.activeCategory === 'all' || c.cat === state.activeCategory;
-                    const matchQuery = !q || c.label.toLowerCase().includes(q);
+                    const matchQuery = !q || normalizeSearch(c.label).includes(q);
                     return matchCat && matchQuery;
                 });
 
@@ -872,5 +884,10 @@
             toggle2024Btn.addEventListener('click', () => {
                 mec2024Content.classList.toggle('hidden');
             });
-        });
-    
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initEngine, { once: true });
+        } else {
+            initEngine();
+        }
