@@ -5,7 +5,7 @@
   const APPLIED_KEY = 'merso_applied_release';
   const PENDING_KEY = 'merso_pending_release';
   const DISMISS_KEY = 'merso_update_dismissed_session';
-  const FALLBACK_RELEASE = {"version":"2026.12.06.7","date_label":"۶ دسامبر ۲۰۲۶","title":"بهبود موتور پیشگیری و جستجوی فارسی","summary":"اجرای موتور مستقل‌تر شد و جستجو با حروف و فاصله‌های رایج فارسی سازگارتر شد.","changes":["اصلاح راه‌اندازی موتور حتی اگر رویداد بارگذاری صفحه قبلاً اجرا شده باشد.","جستجوی فارسی با یکسان‌سازی ی و ي، ک و ك، اعراب و نیم‌فاصله.","اختلال CDN نباید مانع اجرای منطق جستجوی موتور شود."]};
+  const FALLBACK_RELEASE = {"version":"2026.12.06.8","date_label":"۶ دسامبر ۲۰۲۶","title":"بهبود موتور پیشگیری و جستجوی فارسی","summary":"اجرای موتور مستقل‌تر شد و جستجو با حروف و فاصله‌های رایج فارسی سازگارتر شد.","changes":["اصلاح راه‌اندازی موتور حتی اگر رویداد بارگذاری صفحه قبلاً اجرا شده باشد.","جستجوی فارسی با یکسان‌سازی ی و ي، ک و ك، اعراب و نیم‌فاصله.","اختلال CDN نباید مانع اجرای منطق جستجوی موتور شود."]};
   let lastCheck = 0;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function addStyle(){
@@ -50,7 +50,10 @@
     lastCheck=now;
     try{
       const url=RELEASE_URL+'?check='+now;
-      const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),7000);
+      let response;
+      try{response=await fetch(url,{method:'GET',cache:'no-store',credentials:'same-origin',signal:controller.signal,headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})}finally{clearTimeout(timeout)}
       if(!response.ok) throw new Error('Manifest HTTP '+response.status);
       const release=await response.json();
       if(!release || !release.version) throw new Error('Manifest has no version');
