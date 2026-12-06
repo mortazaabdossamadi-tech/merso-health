@@ -58,13 +58,15 @@ const IC={
   cu:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>',
   danger:'<path d="M12 4 3 19h18L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
   women:'<circle cx="12" cy="9" r="7"/><path d="M12 16v6M9 19h6"/>',
-  consult:'<path d="M22 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L2 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M9 12h6M12 9v6"/>'
+  consult:'<path d="M22 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L2 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M9 12h6M12 9v6"/>',
+  contraception:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>'
 };
 const ic=k=>`<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.home}</svg></span>`;
 const tabs=[
   ['home','خانه'],
   ['consult','مشاوره و ویزیت'],
   ['women','سلامت زنان'],
+  ['contraception','پیشگیری از بارداری'],
   ['plan','برنامه من'],
   ['period','پریود و تخمک‌گذاری'],
   ['preg','سن و روزشمار بارداری'],
@@ -78,7 +80,7 @@ const tabs=[
   ['post','پس از زایمان'],
   ['cu','مراقبت‌ها و چکاپ']
 ];
-const ALL_SEC=['home','consult','women','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
+const ALL_SEC=['home','consult','women','contraception','plan','prof','period','check','danger','norm','disch','preg','dly','wt','tools','scr','gdm','log','food','post','cu','cl'];
 const NAV_OF={danger:'check',norm:'check',dly:'preg',tools:'wt',cl:'cu'};
 let pageTrail=[];
 let activePage=null;
@@ -1315,6 +1317,7 @@ function renderNav(){
     {id:'account',title:'خانه و پرونده من',desc:'نمای کلی، برنامه شخصی و اطلاعات حساب',items:['home','plan','prof']},
     {id:'pregnancy',title:'بارداری و زایمان',desc:'سن بارداری، وزن، قند، تغذیه و مراقبت‌ها',items:['preg','wt','gdm','scr','food','post','cu']},
     {id:'women',title:'سلامت عمومی زنان',desc:'قاعدگی، ترشحات و ارزیابی‌های سلامت زنان',items:['women','period','disch']},
+    {id:'prevention',title:'پیشگیری و تنظیم خانواده',desc:'روش‌های پیشگیری، اثربخشی، ایمنی و پیشگیری اورژانسی',items:['contraception']},
     {id:'tracking',title:'پایش و ثبت علائم',desc:'بررسی علائم، راهنمای فوریت و دفتر ثبت روزانه',items:['check','log']},
     {id:'services',title:'مشاوره و خدمات',desc:'درخواست ویزیت و ارتباط با کارشناس',items:['consult']}
   ];
