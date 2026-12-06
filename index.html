@@ -994,7 +994,7 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
   </div>
 
   <div class="card" id="c-engine" style="padding:12px">
-    <iframe id="c-engine-frame" title="موتور تخصصی انتخاب روش پیشگیری از بارداری" src="./contraception-engine.html?v=2" loading="eager" scrolling="no" style="display:block;width:100%;height:2600px;border:0;border-radius:12px;background:#f8fafc" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="c-engine-frame" title="موتور تخصصی انتخاب روش پیشگیری از بارداری" src="./contraception-engine.html?v=3" loading="eager" scrolling="no" style="display:block;width:100%;height:2600px;border:0;border-radius:12px;background:#f8fafc" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 
   <div class="card" id="c-methods">
@@ -1191,16 +1191,8 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
 <script src="./app.js?v=35" defer></script>
-<script src="./update.js?v=1" defer></script>
+<script src="./update.js?v=2" defer></script>
 
-<script>
-window.addEventListener('message',function(event){
-  if(event.origin!==window.location.origin)return;
-  const frame=document.getElementById('c-engine-frame');
-  if(!frame||event.source!==frame.contentWindow||!event.data||event.data.type!=='merso-contraception-engine-height')return;
-  const height=Number(event.data.height);
-  if(Number.isFinite(height))frame.style.height=Math.max(1100,Math.min(10000,height+8))+'px';
-});
-</script>
+<script src="./index-frame.js?v=1" defer></script>
 </body>
 </html>
