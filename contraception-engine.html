@@ -1,375 +1,2040 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="scroll-smooth">
+<html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موتور تخصصی انتخاب روش پیشگیری از بارداری | UpToDate، ویلیامز ۲۶ و CDC US MEC 2024</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موتور تخصصی انتخاب روش پیشگیری از بارداری (UpToDate، ویلیامز ۲۶ و CDC US MEC 2024)</title>
+  <style>
+    /* ==========================================================================
+       100% Isolated & Zero-Dependency Stylesheet
+       All selectors are strictly scoped under #mc-app-root with mc- prefixes
+       ========================================================================== */
+    #mc-app-root,
+    #mc-app-root *,
+    #mc-app-root *::before,
+    #mc-app-root *::after {
+      box-sizing: border-box;
+    }
 
-    <!-- فونت وزیرمتن از گوگل فونت -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF7F2;
+    }
 
-    <!-- بارگذاری Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./engine-config.js?v=1" defer></script>
+    #mc-app-root {
+      --mc-bg: #FAF7F2;
+      --mc-surface: #FFFFFF;
+      --mc-surface-soft: #F4EFE6;
+      --mc-border: #E7E2D8;
+      --mc-text: #1E293B;
+      --mc-text-muted: #526071;
+      --mc-primary: #0F766E;
+      --mc-primary-hover: #115E59;
+      --mc-primary-soft: #E6F4F1;
+      --mc-mec1-bg: #DCFCE7;
+      --mc-mec1-text: #166534;
+      --mc-mec1-border: #22C55E;
+      --mc-mec2-bg: #E0F2FE;
+      --mc-mec2-text: #075985;
+      --mc-mec2-border: #0EA5E9;
+      --mc-mec3-bg: #FEF3C7;
+      --mc-mec3-text: #92400E;
+      --mc-mec3-border: #F59E0B;
+      --mc-mec4-bg: #FEE2E2;
+      --mc-mec4-text: #991B1B;
+      --mc-mec4-border: #EF4444;
+      --mc-radius-sm: 10px;
+      --mc-radius-md: 16px;
+      --mc-radius-lg: 22px;
+      --mc-shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+      --mc-shadow-md: 0 8px 24px rgba(30, 41, 59, 0.08);
 
-    <style>
-        body {
-            background-color: #f8fafc;
-            color: #1e293b;
-            font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
-            overflow-x: hidden;
-        }
+      font-family: Vazirmatn, IRANSans, 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--mc-bg);
+      color: var(--mc-text);
+      line-height: 1.65;
+      direction: rtl;
+      text-align: right;
+      width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
 
-        /* کلاس‌های اختصاصی رنگ‌بندی استاندارد CDC US MEC */
-        .mec-badge-1 {
-            background-color: #dcfce7;
-            color: #166534;
-            border: 1.5px solid #22c55e;
-        }
-        .mec-badge-2 {
-            background-color: #e0f2fe;
-            color: #075985;
-            border: 1.5px solid #0ea5e9;
-        }
-        .mec-badge-3 {
-            background-color: #fef3c7;
-            color: #92400e;
-            border: 1.5px solid #f59e0b;
-        }
-        .mec-badge-4 {
-            background-color: #fee2e2;
-            color: #991b1b;
-            border: 1.5px solid #ef4444;
-        }
+    #mc-app-root button,
+    #mc-app-root input,
+    #mc-app-root select {
+      font-family: inherit;
+    }
 
-        .mec-card-border-1 { border-top: 4px solid #22c55e; }
-        .mec-card-border-2 { border-top: 4px solid #0ea5e9; }
-        .mec-card-border-3 { border-top: 4px solid #f59e0b; }
-        .mec-card-border-4 { border-top: 4px solid #ef4444; }
+    /* Layout Container */
+    #mc-app-root .mc-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
 
-        /* انیمیشن نرم برای میله‌های نمودار */
-        .bar-fill {
-            transition: width 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
+    /* Top Sticky Navigation */
+    #mc-app-root .mc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mc-border);
+      box-shadow: var(--mc-shadow-sm);
+    }
 
-        /* انیمیشن باز و بسته شدن جزئیات علمی */
-        .details-panel {
-            display: none;
-        }
-        .details-panel.open {
-            display: block;
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    #mc-app-root .mc-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    #mc-app-root .mc-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #mc-app-root .mc-brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--mc-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #mc-app-root .mc-brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--mc-text);
+      display: block;
+      line-height: 1.3;
+    }
+
+    #mc-app-root .mc-brand-sub {
+      font-size: 11px;
+      color: var(--mc-text-muted);
+      display: block;
+    }
+
+    #mc-app-root .mc-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #mc-app-root .mc-nav-link {
+      text-decoration: none;
+      color: var(--mc-text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--mc-radius-sm);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    #mc-app-root .mc-nav-link:hover {
+      background: var(--mc-primary-soft);
+      color: var(--mc-primary);
+    }
+
+    /* Hero Header */
+    #mc-app-root .mc-hero {
+      padding: 32px 0 24px;
+      text-align: center;
+    }
+
+    #mc-app-root .mc-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mc-surface);
+      border: 1px solid var(--mc-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mc-primary);
+      box-shadow: var(--mc-shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    #mc-app-root .mc-hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      display: inline-block;
+    }
+
+    #mc-app-root .mc-hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 900;
+      color: var(--mc-text);
+      line-height: 1.35;
+    }
+
+    #mc-app-root .mc-hero-title span {
+      color: var(--mc-primary);
+    }
+
+    #mc-app-root .mc-hero-desc {
+      margin: 0 auto 18px;
+      max-width: 720px;
+      font-size: 14px;
+      color: var(--mc-text-muted);
+    }
+
+    #mc-app-root .mc-mec-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Badges */
+    #mc-app-root .mc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    #mc-app-root .mc-badge-1 { background: var(--mc-mec1-bg); color: var(--mc-mec1-text); border-color: var(--mc-mec1-border); }
+    #mc-app-root .mc-badge-2 { background: var(--mc-mec2-bg); color: var(--mc-mec2-text); border-color: var(--mc-mec2-border); }
+    #mc-app-root .mc-badge-3 { background: var(--mc-mec3-bg); color: var(--mc-mec3-text); border-color: var(--mc-mec3-border); }
+    #mc-app-root .mc-badge-4 { background: var(--mc-mec4-bg); color: var(--mc-mec4-text); border-color: var(--mc-mec4-border); }
+
+    /* Sections */
+    #mc-app-root .mc-section {
+      background: var(--mc-surface);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-lg);
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--mc-shadow-sm);
+    }
+
+    #mc-app-root .mc-section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--mc-border);
+    }
+
+    #mc-app-root .mc-section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-section-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--mc-text-muted);
+    }
+
+    /* Presets Bar */
+    #mc-app-root .mc-presets-box {
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    #mc-app-root .mc-presets-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mc-text);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    #mc-app-root .mc-presets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #mc-app-root .mc-preset-btn {
+      background: var(--mc-surface);
+      border: 1px solid var(--mc-border);
+      color: var(--mc-text);
+      padding: 8px 13px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    #mc-app-root .mc-preset-btn:hover {
+      border-color: var(--mc-primary);
+      background: var(--mc-primary-soft);
+      color: var(--mc-primary);
+    }
+
+    /* Search & Category Controls */
+    #mc-app-root .mc-controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 860px) {
+      #mc-app-root .mc-controls-row {
+        grid-template-columns: 360px 1fr;
+        align-items: center;
+      }
+    }
+
+    #mc-app-root .mc-search-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    #mc-app-root .mc-search-input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      border: 1.5px solid var(--mc-border);
+      border-radius: var(--mc-radius-sm);
+      font-size: 13.5px;
+      background: var(--mc-surface);
+      color: var(--mc-text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #mc-app-root .mc-search-input:focus {
+      border-color: var(--mc-primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    #mc-app-root .mc-search-icon {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--mc-text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    #mc-app-root .mc-search-clear {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--mc-surface-soft);
+      color: var(--mc-text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #mc-app-root .mc-search-clear.mc-visible {
+      display: inline-flex;
+    }
+
+    #mc-app-root .mc-search-clear:hover {
+      background: #E2D9C8;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    #mc-app-root .mc-cat-btn {
+      border: 1px solid var(--mc-border);
+      background: var(--mc-surface-soft);
+      color: var(--mc-text-muted);
+      padding: 8px 12px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    #mc-app-root .mc-cat-btn:hover {
+      border-color: var(--mc-primary);
+      color: var(--mc-primary);
+    }
+
+    #mc-app-root .mc-cat-btn.mc-active {
+      background: var(--mc-primary);
+      border-color: var(--mc-primary);
+      color: #FFFFFF;
+    }
+
+    /* Selected Conditions Bar */
+    #mc-app-root .mc-selected-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--mc-primary-soft);
+      border: 1px solid #B7E4DC;
+      border-radius: var(--mc-radius-sm);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    #mc-app-root .mc-selected-bar.mc-visible {
+      display: flex;
+    }
+
+    #mc-app-root .mc-selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    #mc-app-root .mc-selected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mc-surface);
+      color: var(--mc-primary);
+      border: 1px solid #99D5CA;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    #mc-app-root .mc-selected-tag button {
+      border: none;
+      background: none;
+      color: #DC2626;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    #mc-app-root .mc-reset-btn {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      padding: 6px 12px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    #mc-app-root .mc-reset-btn:hover {
+      background: #FECACA;
+    }
+
+    /* Match count row */
+    #mc-app-root .mc-match-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--mc-text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Conditions Chips Grid */
+    #mc-app-root .mc-conditions-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #mc-app-root .mc-cond-chip {
+      border: 1px solid var(--mc-border);
+      background: var(--mc-surface);
+      color: var(--mc-text);
+      padding: 8px 13px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    #mc-app-root .mc-cond-chip:hover {
+      border-color: var(--mc-primary);
+      background: var(--mc-primary-soft);
+    }
+
+    #mc-app-root .mc-cond-chip.mc-selected {
+      background: var(--mc-primary);
+      border-color: var(--mc-primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    #mc-app-root .mc-empty-state {
+      width: 100%;
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--mc-bg);
+      border: 1px dashed var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      color: var(--mc-text-muted);
+      font-size: 13.5px;
+    }
+
+    #mc-app-root .mc-btn-primary {
+      background: var(--mc-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #mc-app-root .mc-btn-primary:hover {
+      background: var(--mc-primary-hover);
+    }
+
+    /* Results Summary Banner */
+    #mc-app-root .mc-summary-banner {
+      background: var(--mc-surface);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--mc-shadow-sm);
+    }
+
+    #mc-app-root .mc-summary-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-summary-counts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Methods Grid */
+    #mc-app-root .mc-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    #mc-app-root .mc-method-card {
+      background: var(--mc-surface);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--mc-shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    #mc-app-root .mc-method-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--mc-shadow-md);
+    }
+
+    #mc-app-root .mc-card-mec-1 { border-top: 4px solid var(--mc-mec1-border); }
+    #mc-app-root .mc-card-mec-2 { border-top: 4px solid var(--mc-mec2-border); }
+    #mc-app-root .mc-card-mec-3 { border-top: 4px solid var(--mc-mec3-border); }
+    #mc-app-root .mc-card-mec-4 { border-top: 4px solid var(--mc-mec4-border); background: #FFFDFD; }
+
+    #mc-app-root .mc-svg-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--mc-border);
+      margin-bottom: 12px;
+      background: var(--mc-bg);
+    }
+
+    #mc-app-root .mc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    #mc-app-root .mc-tier-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mc-text-muted);
+    }
+
+    #mc-app-root .mc-method-name {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-sm);
+      padding: 8px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    #mc-app-root .mc-stat-label {
+      font-size: 10.5px;
+      color: var(--mc-text-muted);
+      display: block;
+    }
+
+    #mc-app-root .mc-stat-val-good {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--mc-primary);
+    }
+
+    #mc-app-root .mc-stat-val-warn {
+      font-size: 13px;
+      font-weight: 900;
+      color: #BE123C;
+    }
+
+    #mc-app-root .mc-rationale-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    #mc-app-root .mc-rationale-item {
+      padding: 8px 10px;
+      border-radius: var(--mc-radius-sm);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    #mc-app-root .mc-rat-1 { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    #mc-app-root .mc-rat-2 { background: #F0F9FF; color: #075985; border: 1px solid #BAE6FD; }
+    #mc-app-root .mc-rat-3 { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    #mc-app-root .mc-rat-4 { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    #mc-app-root .mc-humor-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: var(--mc-radius-sm);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #78350F;
+      margin-top: 8px;
+    }
+
+    #mc-app-root .mc-details-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: var(--mc-radius-sm);
+      border: 1px solid var(--mc-border);
+      background: var(--mc-surface-soft);
+      color: var(--mc-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #mc-app-root .mc-details-btn:hover {
+      background: #EBE4D6;
+    }
+
+    #mc-app-root .mc-details-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: var(--mc-radius-sm);
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      font-size: 12px;
+      color: var(--mc-text-muted);
+    }
+
+    #mc-app-root .mc-details-box.mc-open {
+      display: block;
+    }
+
+    /* EC Calculator */
+    #mc-app-root .mc-ec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      #mc-app-root .mc-ec-grid {
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+      }
+    }
+
+    #mc-app-root .mc-ec-form {
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    #mc-app-root .mc-ec-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-btn-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 7px;
+    }
+
+    #mc-app-root .mc-opt-btn {
+      padding: 9px 10px;
+      border-radius: var(--mc-radius-sm);
+      border: 1px solid var(--mc-border);
+      background: var(--mc-surface);
+      color: var(--mc-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    #mc-app-root .mc-opt-btn.mc-active {
+      background: var(--mc-primary);
+      border-color: var(--mc-primary);
+      color: #FFFFFF;
+    }
+
+    #mc-app-root .mc-ec-results {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #mc-app-root .mc-ec-card {
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-md);
+      padding: 14px 16px;
+    }
+
+    #mc-app-root .mc-ec-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    #mc-app-root .mc-ec-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--mc-text);
+    }
+
+    #mc-app-root .mc-ec-card-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--mc-text-muted);
+    }
+
+    /* Pure CSS Animated Bar Chart */
+    #mc-app-root .mc-chart-toggle {
+      display: inline-flex;
+      background: var(--mc-surface-soft);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    #mc-app-root .mc-chart-btn {
+      border: none;
+      background: transparent;
+      color: var(--mc-text-muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    #mc-app-root .mc-chart-btn.mc-active-typical {
+      background: #BE123C;
+      color: #FFFFFF;
+    }
+
+    #mc-app-root .mc-chart-btn.mc-active-perfect {
+      background: var(--mc-primary);
+      color: #FFFFFF;
+    }
+
+    #mc-app-root .mc-chart-note {
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--mc-text);
+      margin-bottom: 18px;
+    }
+
+    #mc-app-root .mc-bars-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    #mc-app-root .mc-bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    #mc-app-root .mc-bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--mc-surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    #mc-app-root .mc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 2024 Updates Section */
+    #mc-app-root .mc-updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    #mc-app-root .mc-update-card {
+      background: var(--mc-bg);
+      border: 1px solid var(--mc-border);
+      border-right: 4px solid var(--mc-primary);
+      border-radius: var(--mc-radius-md);
+      padding: 14px 16px;
+    }
+
+    #mc-app-root .mc-update-title {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--mc-primary);
+    }
+
+    #mc-app-root .mc-update-text {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--mc-text-muted);
+    }
+
+    /* Footer */
+    #mc-app-root .mc-footer {
+      text-align: center;
+      padding: 20px 16px 0;
+      font-size: 12px;
+      color: var(--mc-text-muted);
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+<body>
 
-    <!-- نوار ناوبری بالا -->
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center text-white shadow-sm">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            <path d="M9 12l2 2 4-4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <span class="font-extrabold text-base sm:text-lg text-slate-900 block leading-tight">موتور تخصصی پیشگیری از بارداری</span>
-                        <span class="text-[11px] text-slate-500 font-medium hidden sm:block">UpToDate • Williams 26th Ed • CDC US MEC 2024</span>
-                    </div>
-                </div>
-
-                <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                    <a href="#decision-engine" class="hover:text-[#0f766e] transition-colors">موتور انتخاب روش</a>
-                    <a href="#ec-calculator" class="hover:text-rose-600 transition-colors">ماشین‌حساب اورژانسی (EC)</a>
-                    <a href="#efficacy-chart" class="hover:text-[#0f766e] transition-colors">نمودار شکست ویلیامز</a>
-                    <a href="#mec-2024" class="hover:text-[#0f766e] transition-colors">آپدیت ۲۰۲۴</a>
-                </div>
-
-                <a href="#decision-engine" class="bg-[#0f766e] hover:bg-teal-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition-all">
-                    شروع ارزیابی
-                </a>
-            </div>
+<div id="mc-app-root" dir="rtl">
+  <!-- نوار ناوبری -->
+  <nav class="mc-nav" aria-label="ناوبری بخش‌ها">
+    <div class="mc-container mc-nav-inner">
+      <div class="mc-brand">
+        <div class="mc-brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
         </div>
-    </nav>
-
-    <!-- هدر معرفی -->
-    <header class="bg-gradient-to-b from-teal-50/70 to-[#f8fafc] pt-10 pb-8 border-b border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto text-center space-y-4">
-                <div class="inline-flex flex-wrap justify-center items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-teal-200 shadow-sm text-xs font-bold text-[#0f766e]">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    منابع بالینی: UpToDate • مامایی ویلیامز (ویرایش ۲۶) • CDC US MEC 2024
-                </div>
-                <h1 class="text-2xl sm:text-4xl font-black text-slate-900 leading-snug">
-                    انتخاب هوشمند و ایمن <span class="text-[#0f766e]">روش پیشگیری از بارداری</span> بر اساس شرایط پزشکی شما
-                </h1>
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-                    یک یا چند شرایط پزشکی همزمان (مثل میگرن، شیردهی، سیگار، فشار خون، مصرف داروهای خاص و...) را انتخاب کنید تا سیستم به‌طور خودکار بر اساس معیارهای رسمی <strong>CDC US MEC 2024</strong>، روش‌ها را از <strong>ایمن‌ترین تا ممنوع‌ترین</strong> رتبه‌بندی کند.
-                </p>
-
-                <!-- راهنمای سریع رنگ‌های MEC -->
-                <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
-                    <span class="mec-badge-1 px-3 py-1 rounded-full">MEC 1: آزاد / بی‌مانع</span>
-                    <span class="mec-badge-2 px-3 py-1 rounded-full">MEC 2: مزایا بیشتر از ریسک</span>
-                    <span class="mec-badge-3 px-3 py-1 rounded-full">MEC 3: ریسک بیشتر از مزایا (منع نسبی)</span>
-                    <span class="mec-badge-4 px-3 py-1 rounded-full">MEC 4: منع مطلق</span>
-                </div>
-            </div>
+        <div>
+          <span class="mc-brand-title">موتور تخصصی انتخاب روش پیشگیری از بارداری</span>
+          <span class="mc-brand-sub">UpToDate • Williams 26th Ed • CDC US MEC 2024</span>
         </div>
-    </header>
+      </div>
+      <div class="mc-nav-links">
+        <a class="mc-nav-link" href="#mc-sec-engine">موتور MEC 2024</a>
+        <a class="mc-nav-link" href="#mc-sec-ec">اورژانسی (EC)</a>
+        <a class="mc-nav-link" href="#mc-sec-chart">نمودار ویلیامز</a>
+        <a class="mc-nav-link" href="#mc-sec-updates">آپدیت ۲۰۲۴</a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- ========================================================================= -->
-    <!-- بخش ۱: موتور تصمیم‌گیری بالینی چندشرایطی (CDC US MEC 2024 & UpToDate) -->
-    <!-- ========================================================================= -->
-    <main id="decision-engine" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+  <!-- هدر معرفی -->
+  <header class="mc-hero">
+    <div class="mc-container">
+      <div class="mc-hero-pill">
+        <span class="mc-hero-dot"></span>
+        منابع: UpToDate • مامایی ویلیامز (ویرایش ۲۶) • CDC US MEC 2024
+      </div>
+      <h1 class="mc-hero-title">
+        انتخاب هوشمند و ایمن <span>روش پیشگیری از بارداری</span> بر اساس شرایط پزشکی
+      </h1>
+      <p class="mc-hero-desc">
+        یک یا چند شرایط پزشکی را جستجو و انتخاب کنید تا سیستم به‌صورت خودکار بالاترین درجه محدودیت (<strong>CDC US MEC 2024</strong>) را محاسبه کرده و ۹ روش پیشگیری را از <strong>ایمن‌ترین تا ممنوع‌ترین</strong> مرتب کند.
+      </p>
+      <div class="mc-mec-legend">
+        <span class="mc-badge mc-badge-1">MEC 1: ایمن و بی‌مانع</span>
+        <span class="mc-badge mc-badge-2">MEC 2: مجاز با احتیاط (مزایا &gt; ریسک)</span>
+        <span class="mc-badge mc-badge-3">MEC 3: معمولاً غیرمجاز (ریسک &gt; مزایا)</span>
+        <span class="mc-badge mc-badge-4">MEC 4: ممنوع مطلق</span>
+      </div>
+    </div>
+  </header>
 
-        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
-            <!-- هدر پنل انتخاب شرایط -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
-                        <span class="w-8 h-8 rounded-lg bg-teal-50 text-[#0f766e] flex items-center justify-center text-base">🩺</span>
-                        ۱. شرایط پزشکی یا وضعیت فعلی بیمار را انتخاب کنید
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        می‌توانید همزمان چندین شرایط را انتخاب کنید؛ سیستم به‌طور خودکار سخت‌گیرانه‌ترین (حداکثر) درجه MEC را محاسبه می‌کند.
-                    </p>
-                </div>
-
-                <!-- شمارنده و دکمه پاک کردن همه -->
-                <div class="flex items-center gap-3 self-start md:self-center">
-                    <span id="selected-counter" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold border border-slate-200">
-                        ۰ شرایط انتخاب شده
-                    </span>
-                    <button id="btn-reset-conditions" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-all hidden">
-                        پاک کردن همه ✕
-                    </button>
-                </div>
-            </div>
-
-            <!-- کیس‌های رایج مطب (Preset Cases) -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                    <span class="text-xs font-extrabold text-slate-700">⚡ کیس‌های رایج مطب (انتخاب با یک کلیک):</span>
-                    <span class="text-[11px] text-slate-500">برای تست سریع موتور روی یکی از سناریوها بزنید</span>
-                </div>
-                <div class="flex flex-wrap gap-2" id="preset-cases-container">
-                    <button type="button" data-preset="bf_15d" class="preset-btn px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-[#0f766e] border border-slate-200 hover:border-teal-400 text-xs font-bold shadow-xs transition-all">
-                        🤱 مادر شیرده ۱۵ روز پس از زایمان
-                    </button>
-                    <button type="button" data-preset="smoke_migraine" class="preset-btn px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-[#0f766e] border border-slate-200 hover:border-teal-400 text-xs font-bold shadow-xs transition-all">
-                        🚬 خانم ۳۸ ساله سیگاری (≥۱۵ نخ) + میگرن با اورا
-                    </button>
-                    <button type="button" data-preset="dvt_hmb" class="preset-btn px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-[#0f766e] border border-slate-200 hover:border-teal-400 text-xs font-bold shadow-xs transition-all">
-                        🩸 سابقه DVT + خونریزی شدید قاعدگی
-                    </button>
-                    <button type="button" data-preset="epilepsy_obese" class="preset-btn px-3.5 py-2 rounded-xl bg-white hover:bg-teal-50 text-slate-700 hover:text-[#0f766e] border border-slate-200 hover:border-teal-400 text-xs font-bold shadow-xs transition-all">
-                        💊 صرع (مصرف کاربامازپین) + چاقی BMI≥30
-                    </button>
-                </div>
-            </div>
-
-            <!-- جستجو و تب‌های دسته‌بندی تخصصی -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                <div class="lg:col-span-4 relative">
-                    <input id="condition-search" type="text" placeholder="جستجوی شرایط (مثلاً: میگرن، شیردهی، دیابت، لوپوس...)" class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f766e] focus:ring-2 focus:ring-teal-100 outline-none text-sm bg-white transition-all">
-                    <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                </div>
-
-                <div class="lg:col-span-8 flex flex-wrap gap-1.5" id="specialty-tabs">
-                    <button type="button" data-cat="all" class="cat-tab active px-3 py-2 rounded-xl text-xs font-bold bg-[#0f766e] text-white transition-all">همه شرایط (۱۹)</button>
-                    <button type="button" data-cat="cardio" class="cat-tab px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">قلبی-عروقی</button>
-                    <button type="button" data-cat="neuro" class="cat-tab px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">نورولوژی و داروها</button>
-                    <button type="button" data-cat="gyn" class="cat-tab px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">زنان و شیردهی</button>
-                    <button type="button" data-cat="metabolic" class="cat-tab px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">متابولیک و گوارش</button>
-                    <button type="button" data-cat="heme" class="cat-tab px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">خون، کلیه و روماتولوژی</button>
-                </div>
-            </div>
-
-            <!-- چیپ‌های قابل انتخاب شرایط پزشکی -->
-            <div id="conditions-grid" class="flex flex-wrap gap-2.5 pt-1">
-                <!-- توسط JS رندر می‌شود -->
-            </div>
-        </section>
-
-        <!-- نتایج رتبه‌بندی شده روش‌ها -->
-        <section id="results-section" class="space-y-6 scroll-mt-20">
-            <!-- بنر خلاصه وضعیت -->
-            <div id="summary-banner" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <!-- توسط JS رندر می‌شود -->
-            </div>
-
-            <!-- شبکه ۸ کارت روش پیشگیری -->
-            <div id="methods-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-5">
-                <!-- توسط JS رندر می‌شود -->
-            </div>
-        </section>
-
-        <!-- ========================================================================= -->
-        <!-- بخش ۲: ماشین‌حساب تعاملی پیشگیری اورژانسی (EC) بر اساس UpToDate -->
-        <!-- ========================================================================= -->
-        <section id="ec-calculator" class="bg-white rounded-3xl border border-rose-200/80 shadow-sm p-6 sm:p-8 scroll-mt-20">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold mb-2">
-                        ⏱️ Emergency Contraception Calculator (UpToDate)
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900">ماشین‌حساب تخصصی پیشگیری اورژانسی (دقیقه ۹۰!)</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                        زمان سپری‌شده از رابطه محافظت‌نشده، BMI و ترجیح خود را مشخص کنید تا بهترین روش اورژانسی دقیقاً طبق آپتودیت رتبه‌بندی شود.
-                    </p>
-                </div>
-                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 text-xs text-amber-900 font-medium max-w-xs">
-                    <strong>😉 طنز کلینیکی:</strong> قرص اورژانسی مثل کپسول آتش‌نشانی است؛ برای مواقع اضطراری عالیه، ولی قرار نیست هر هفته باهاش آشپزی کنید!
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- فرم ورودی ماشین‌حساب -->
-                <div class="lg:col-span-5 space-y-5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
-                    <!-- ۱. زمان -->
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-2">۱. زمان سپری‌شده از رابطه محافظت‌نشده:</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <button type="button" data-ec-time="0-72" class="ec-time-btn active px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0f766e] text-white border border-[#0f766e] transition-all">۰ تا ۷۲ ساعت</button>
-                            <button type="button" data-ec-time="72-120" class="ec-time-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-teal-500 transition-all">۷۲ تا ۱۲۰ ساعت</button>
-                            <button type="button" data-ec-time=">120" class="ec-time-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-rose-400 transition-all">بیش از ۱۲۰ ساعت</button>
-                        </div>
-                    </div>
-
-                    <!-- ۲. BMI -->
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-2">۲. شاخص توده بدنی (BMI):</label>
-                        <div class="grid grid-cols-3 gap-2">
-                            <button type="button" data-ec-bmi="<25" class="ec-bmi-btn active px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0f766e] text-white border border-[#0f766e] transition-all">زیر ۲۵</button>
-                            <button type="button" data-ec-bmi="25-29.9" class="ec-bmi-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-teal-500 transition-all">۲۵ تا ۲۹.۹</button>
-                            <button type="button" data-ec-bmi=">=30" class="ec-bmi-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-teal-500 transition-all">۳۰ و بالاتر</button>
-                        </div>
-                    </div>
-
-                    <!-- ۳. ترجیح -->
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-2">۳. ترجیح روش:</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <button type="button" data-ec-pref="any" class="ec-pref-btn active px-3 py-2.5 rounded-xl text-xs font-bold bg-[#0f766e] text-white border border-[#0f766e] transition-all">مایل به IUD یا بهترین گزینه</button>
-                            <button type="button" data-ec-pref="oral" class="ec-pref-btn px-3 py-2.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:border-teal-500 transition-all">فقط روش خوراکی می‌خواهم</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- خروجی پویا ماشین‌حساب -->
-                <div id="ec-output" class="lg:col-span-7 space-y-3">
-                    <!-- توسط JS پر می‌شود -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================================= -->
-        <!-- بخش ۳: نمودار تعاملی مقایسه شکست روش‌ها (ویلیامز ویرایش ۲۶) -->
-        <!-- ========================================================================= -->
-        <section id="efficacy-chart" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 scroll-mt-20">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="text-xs font-extrabold text-[#0f766e] bg-teal-50 px-3 py-1 rounded-full">Williams Obstetrics, 26th Edition</span>
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">تفاوت «روی کاغذ» با «کفِ واقعیت» (درصد شکست سال اول)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">مقایسه درصد بارداری ناخواسته در ۱۰۰ زن در طول یک سال اول استفاده.</p>
-                </div>
-
-                <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
-                    <button id="btn-chart-typical" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-xs transition-all">
-                        مصرف معمول (Typical Use)
-                    </button>
-                    <button id="btn-chart-perfect" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-all">
-                        مصرف ایده‌آل (Perfect Use)
-                    </button>
-                </div>
-            </div>
-
-            <div id="chart-note" class="mb-6 p-3.5 rounded-xl bg-rose-50 border border-rose-100 text-xs sm:text-sm text-rose-900">
-                <!-- توسط JS پر می‌شود -->
-            </div>
-
-            <div id="chart-container" class="space-y-4">
-                <!-- توسط JS پر می‌شود -->
-            </div>
-        </section>
-
-        <!-- ========================================================================= -->
-        <!-- بخش ۴: مهم‌ترین تغییرات آپدیت CDC US MEC 2024 -->
-        <!-- ========================================================================= -->
-        <section id="mec-2024" class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-md scroll-mt-20">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                <div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 text-xs font-extrabold">
-                        🆕 Highlights of CDC US MEC 2024
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-black mt-2">۴ تغییر کلیدی و مهم در آپدیت ۲۰۲۴ (که باید بدانید!)</h2>
-                </div>
-                <button id="toggle-2024-btn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15 self-start sm:self-center transition-all">
-                    بستن / باز کردن جزئیات
-                </button>
-            </div>
-
-            <div id="mec-2024-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-4 border border-white/10 space-y-2">
-                    <div class="text-rose-300 font-extrabold text-sm">۱. بیماری سلول داسی‌شکل (Sickle Cell)</div>
-                    <p class="text-xs text-slate-200 leading-relaxed">
-                        روش‌های حاوی استروژن (CHC) در آپدیت ۲۰۲۴ به دلیل ریسک بالای ترومبوز از <strong>MEC 2 به MEC 4 (منع مطلق)</strong> ارتقا یافتند! روش‌های پروژستینی و IUD همچنان ایمن هستند.
-                    </p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-4 border border-white/10 space-y-2">
-                    <div class="text-amber-300 font-extrabold text-sm">۲. آمپول DMPA و ریسک ترومبوز (VTE)</div>
-                    <p class="text-xs text-slate-200 leading-relaxed">
-                        در افراد با ریسک بالای ترومبوآمبولی وریدی (سابقه DVT/PE، ترومبوفیلی، دیابت با عارضه عروقی و سندرم نفروتیک)، آمپول سه‌ماهه DMPA اکنون <strong>MEC 3</strong> محسوب می‌شود.
-                    </p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-4 border border-white/10 space-y-2">
-                    <div class="text-sky-300 font-extrabold text-sm">۳. سندرم نفروتیک و CKD شدید</div>
-                    <p class="text-xs text-slate-200 leading-relaxed">
-                        به دلیل وضعیت هایپرکواگولابل در سندرم نفروتیک، روش‌های ترکیبی (CHC) <strong>MEC 4 (منع مطلق)</strong> و روش‌های IUD / ایمپلنت / POP ایمن (MEC 1) هستند.
-                    </p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-4 border border-white/10 space-y-2">
-                    <div class="text-emerald-300 font-extrabold text-sm">۴. LNG-IUD 52mg برای اورژانسی (EC)</div>
-                    <p class="text-xs text-slate-200 leading-relaxed">
-                        آی‌یودی هورمونی ۵۲ میلی‌گرمی (میرنا/لیلتا) رسماً هم‌تراز با آی‌یودی مسی به‌عنوان <strong>مؤثرترین روش پیشگیری اورژانسی تا ۵ روز (۱۲۰ ساعت)</strong> تأیید شد.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- فوتر و سلب مسئولیت پزشکی -->
-    <footer class="bg-white border-t border-slate-200 py-10 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-            <div class="flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-600">
-                <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">UpToDate Clinical Reference</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">Williams Obstetrics, 26th Edition</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200">CDC US MEC 2024</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>سلب مسئولیت پزشکی:</strong> این ابزار جهت آموزش پزشکی و تصمیم‌گیری مشترک بالینی بر اساس منابع UpToDate، ویلیامز ویرایش ۲۶ و CDC US MEC 2024 طراحی شده و جایگزین معاینه و مشاوره تخصصی پزشک نیست.
-            </p>
+  <main class="mc-container">
+    <!-- =======================================================================
+         بخش ۱: موتور تصمیم‌گیری چندشرایطی CDC US MEC 2024
+         ======================================================================= -->
+    <section id="mc-sec-engine" class="mc-section">
+      <div class="mc-section-header">
+        <div>
+          <h2 class="mc-section-title">۱. شرایط پزشکی یا وضعیت فعلی را انتخاب کنید</h2>
+          <p class="mc-section-sub">امکان انتخاب همزمان چند شرایط وجود دارد؛ موتور به‌صورت خودکار سخت‌گیرانه‌ترین (حداکثر) درجه MEC را اعمال می‌کند.</p>
         </div>
-    </footer>
+      </div>
 
-    <!-- ========================================================================= -->
-    <!-- منطق کامل جاوااسکریپت (Pure Vanilla JS - بدون هیچ وابستگی خارجی) -->
-    <!-- ========================================================================= -->
-    <script src="./engine.js?v=1" defer></script>
+      <!-- کیس‌های رایج مطب -->
+      <div class="mc-presets-box">
+        <span class="mc-presets-label">⚡ کیس‌های رایج مطب (تست سریع با یک کلیک):</span>
+        <div class="mc-presets-list" id="mc-presets-list">
+          <button type="button" class="mc-preset-btn" data-mc-preset="bf_3w">🤱 مادر شیرده ۳ هفته‌ای</button>
+          <button type="button" class="mc-preset-btn" data-mc-preset="smoke_migraine">🚬 خانم ۳۸ ساله سیگاری + میگرن با اورا</button>
+          <button type="button" class="mc-preset-btn" data-mc-preset="epilepsy">💊 بیمار صرعی با مصرف کاربامازپین</button>
+          <button type="button" class="mc-preset-btn" data-mc-preset="dvt_obese">🩸 سابقه DVT و BMI 33</button>
+        </div>
+      </div>
 
-<script src="./engine-height.js?v=1" defer></script>
+      <!-- جستجو و فیلتر دسته‌بندی -->
+      <div class="mc-controls-row">
+        <div class="mc-search-wrap">
+          <span class="mc-search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="mc-search-input"
+            class="mc-search-input"
+            placeholder="جستجو (مثلاً: میگرن، شیردهی، DVT، سیگار، دیابت...)"
+            autocomplete="off"
+            aria-label="جستجوی شرایط پزشکی"
+          >
+          <button type="button" id="mc-search-clear" class="mc-search-clear" title="پاک کردن جستجو" aria-label="پاک کردن جستجو">×</button>
+        </div>
+
+        <div class="mc-cat-tabs" id="mc-cat-tabs" role="tablist">
+          <button type="button" class="mc-cat-btn mc-active" data-mc-cat="all">همه (۲۰)</button>
+          <button type="button" class="mc-cat-btn" data-mc-cat="cardio">قلبی و ترومبوز</button>
+          <button type="button" class="mc-cat-btn" data-mc-cat="pregnancy">بارداری و شیردهی</button>
+          <button type="button" class="mc-cat-btn" data-mc-cat="neuro_endo">مغز و غدد</button>
+          <button type="button" class="mc-cat-btn" data-mc-cat="gyn_cancer">زنان و سرطان</button>
+          <button type="button" class="mc-cat-btn" data-mc-cat="drugs_life">داروها و سبک زندگی</button>
+        </div>
+      </div>
+
+      <!-- نوار شرایط انتخاب‌شده -->
+      <div id="mc-selected-bar" class="mc-selected-bar">
+        <div class="mc-selected-tags" id="mc-selected-tags"></div>
+        <button type="button" id="mc-reset-all" class="mc-reset-btn">پاک کردن همه ×</button>
+      </div>
+
+      <!-- شمارنده نتایج جستجو -->
+      <div class="mc-match-meta">
+        <span id="mc-match-count">نمایش ۲۰ شرایط از ۲۰</span>
+        <span>برای انتخاب یا لغو، روی هر شرایط کلیک کنید</span>
+      </div>
+
+      <!-- چیپ‌های شرایط پزشکی -->
+      <div id="mc-conditions-grid" class="mc-conditions-grid"></div>
+    </section>
+
+    <!-- بنر خلاصه نتایج و کارت‌های ۹ روش پیشگیری -->
+    <div id="mc-results-anchor">
+      <div id="mc-summary-banner" class="mc-summary-banner"></div>
+      <div id="mc-methods-grid" class="mc-methods-grid"></div>
+    </div>
+
+    <!-- =======================================================================
+         بخش ۲: ماشین‌حساب پیشگیری اورژانسی (EC)
+         ======================================================================= -->
+    <section id="mc-sec-ec" class="mc-section">
+      <div class="mc-section-header">
+        <div>
+          <h2 class="mc-section-title">۲. ماشین‌حساب پیشگیری اورژانسی (Emergency Contraception)</h2>
+          <p class="mc-section-sub">بر اساس الگوریتم UpToDate و CDC US MEC 2024 با در نظر گرفتن زمان، BMI، شیردهی و ترجیح روش.</p>
+        </div>
+      </div>
+
+      <div class="mc-ec-grid">
+        <div class="mc-ec-form">
+          <div>
+            <span class="mc-ec-label">۱. زمان سپری‌شده از رابطه محافظت‌نشده:</span>
+            <div class="mc-btn-group">
+              <button type="button" class="mc-opt-btn mc-active" data-mc-ec-key="time" data-mc-ec-val="0-72">۰ تا ۷۲ ساعت</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="time" data-mc-ec-val="72-120">۷۲ تا ۱۲۰ ساعت</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="time" data-mc-ec-val=">120">بیش از ۱۲۰ ساعت</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="mc-ec-label">۲. شاخص توده بدنی (BMI):</span>
+            <div class="mc-btn-group">
+              <button type="button" class="mc-opt-btn mc-active" data-mc-ec-key="bmi" data-mc-ec-val="<25">زیر ۲۵</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="bmi" data-mc-ec-val="25-30">۲۵ تا ۲۹.۹</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="bmi" data-mc-ec-val=">=30">۳۰ و بالاتر</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="mc-ec-label">۳. ترجیح روش:</span>
+            <div class="mc-btn-group">
+              <button type="button" class="mc-opt-btn mc-active" data-mc-ec-key="pref" data-mc-ec-val="iud_ok">مایل به IUD یا بهترین گزینه</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="pref" data-mc-ec-val="oral_only">فقط قرص خوراکی</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="mc-ec-label">۴. آیا در دوران شیردهی هستید؟</span>
+            <div class="mc-btn-group">
+              <button type="button" class="mc-opt-btn mc-active" data-mc-ec-key="bf" data-mc-ec-val="no">خیر</button>
+              <button type="button" class="mc-opt-btn" data-mc-ec-key="bf" data-mc-ec-val="yes">بله (شیردهی)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mc-ec-results" class="mc-ec-results"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         بخش ۳: نمودار درصد شکست روش‌ها (ویلیامز ۲۶) - Pure CSS
+         ======================================================================= -->
+    <section id="mc-sec-chart" class="mc-section">
+      <div class="mc-section-header">
+        <div>
+          <h2 class="mc-section-title">۳. نمودار درصد شکست در سال اول (مامایی ویلیامز، ویرایش ۲۶)</h2>
+          <p class="mc-section-sub">تعداد بارداری ناخواسته به ازای هر ۱۰۰ زن در یک سال اول استفاده.</p>
+        </div>
+        <div class="mc-chart-toggle">
+          <button type="button" id="mc-btn-typical" class="mc-chart-btn mc-active-typical">مصرف معمول (Typical Use)</button>
+          <button type="button" id="mc-btn-perfect" class="mc-chart-btn">مصرف ایده‌آل (Perfect Use)</button>
+        </div>
+      </div>
+
+      <div id="mc-chart-note" class="mc-chart-note"></div>
+      <div id="mc-bars-wrap" class="mc-bars-wrap"></div>
+    </section>
+
+    <!-- =======================================================================
+         بخش ۴: مهم‌ترین تغییرات آپدیت CDC US MEC 2024
+         ======================================================================= -->
+    <section id="mc-sec-updates" class="mc-section">
+      <div class="mc-section-header">
+        <div>
+          <h2 class="mc-section-title">۴. چهار تغییر کلیدی در آپدیت CDC US MEC 2024</h2>
+          <p class="mc-section-sub">خلاصه به‌روزرسانی‌های مهم بالینی برای تصمیم‌گیری دقیق‌تر در مطب.</p>
+        </div>
+      </div>
+
+      <div class="mc-updates-grid">
+        <div class="mc-update-card">
+          <h3 class="mc-update-title">۱. سندرم نفروتیک و CKD شدید</h3>
+          <p class="mc-update-text">به دلیل وضعیت افزایش انعقادپذیری در سندرم نفروتیک، روش‌های ترکیبی حاوی استروژن (CHC) <strong>MEC 4 (ممنوع مطلق)</strong> شدند؛ در حالی که IUD، ایمپلنت و POP ایمن (MEC 1) هستند.</p>
+        </div>
+        <div class="mc-update-card">
+          <h3 class="mc-update-title">۲. بیماری سلول داسی‌شکل (Sickle Cell)</h3>
+          <p class="mc-update-text">روش‌های ترکیبی (COC، پچ و حلقه) در آپدیت ۲۰۲۴ به دلیل ریسک بالای ترومبوآمبولی از MEC 2 به <strong>MEC 4 (ممنوع مطلق)</strong> ارتقا یافتند.</p>
+        </div>
+        <div class="mc-update-card">
+          <h3 class="mc-update-title">۳. مدیریت درد تعبیه آی‌یودی (IUD)</h3>
+          <p class="mc-update-text">توصیه صریح به مشاوره پیش از تعبیه و استفاده از بی‌حسی موضعی (بلوک پاراسرویکال یا ژل/اسپری لیدوکائین) برای کاهش درد بیمار هنگام جایگذاری IUD.</p>
+        </div>
+        <div class="mc-update-card">
+          <h3 class="mc-update-title">۴. مشاوره تغییرات خونریزی</h3>
+          <p class="mc-update-text">تأکید بر مشاوره پیشگیرانه درباره لکه‌بینی یا قطع قاعدگی با روش‌های پروژستینی و ارائه گزینه‌های درمانی ایمن (مثل NSAID کوتاه‌مدت) برای افزایش رضایت و تداوم مصرف.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mc-footer">
+    <div class="mc-container">
+      <strong>سلب مسئولیت پزشکی:</strong> این ابزار صرفاً جهت آموزش و کمک به تصمیم‌گیری بالینی بر اساس UpToDate، ویلیامز ۲۶ و CDC US MEC 2024 طراحی شده و جایگزین معاینه و نظر پزشک متخصص نیست.
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================================
+     ابزار نرمال‌سازی هوشمند متن فارسی و انگلیسی برای جستجوی بدون خطا
+     ========================================================================= */
+  function normalizeFa(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/ي/g, 'ی')
+      .replace(/ك/g, 'ک')
+      .replace(/ة/g, 'ه')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/\u200c/g, ' ')
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  /* =========================================================================
+     تصاویر برداری (Inline SVG) برای ۹ روش پیشگیری
+     ========================================================================= */
+  var METHOD_SVGS = {
+    cu_iud: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#FFFBEB"/><path d="M38 14 Q60 9 82 14 Q76 36 67 45 L67 56 L53 56 L53 45 Q44 36 38 14 Z" fill="#FFE4E6" stroke="#F43F5E" stroke-width="1.2"/><line x1="48" y1="22" x2="72" y2="22" stroke="#B45309" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="22" x2="60" y2="46" stroke="#D97706" stroke-width="3" stroke-linecap="round"/><line x1="51" y1="22" x2="56" y2="22" stroke="#F59E0B" stroke-width="4"/><line x1="64" y1="22" x2="69" y2="22" stroke="#F59E0B" stroke-width="4"/></svg>',
+    lng_iud: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#F0FDFA"/><path d="M38 14 Q60 9 82 14 Q76 36 67 45 L67 56 L53 56 L53 45 Q44 36 38 14 Z" fill="#FFE4E6" stroke="#F43F5E" stroke-width="1.2"/><path d="M49 22 Q60 19 71 22" stroke="#0F766E" stroke-width="3" stroke-linecap="round" fill="none"/><line x1="60" y1="21" x2="60" y2="46" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/><rect x="57" y="27" width="6" height="13" rx="2.5" fill="#14B8A6"/></svg>',
+    implant: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#F0FDFA"/><path d="M14 46 Q48 22 106 29 L106 54 Q50 50 14 60 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/><rect x="46" y="34" width="32" height="4.5" rx="2.2" fill="#0F766E" transform="rotate(-5 62 36)"/><circle cx="62" cy="36" r="10" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 2"/></svg>',
+    dmpa: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#FFFBEB"/><rect x="68" y="14" width="36" height="38" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.4"/><rect x="68" y="14" width="36" height="10" rx="4" fill="#D97706"/><text x="86" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">۳ ماه</text><g transform="translate(14,18) rotate(-22 20 16)"><rect x="14" y="12" width="26" height="8" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/><rect x="19" y="13.5" width="13" height="5" fill="#CCFBF1"/><line x1="40" y1="16" x2="52" y2="16" stroke="#0F766E" stroke-width="1.5"/><line x1="6" y1="16" x2="14" y2="16" stroke="#0F766E" stroke-width="1.5"/></g></svg>',
+    pop: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#ECFDF5"/><circle cx="46" cy="33" r="15" fill="#FFFFFF" stroke="#059669" stroke-width="2"/><text x="46" y="37" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">POP</text><path d="M84 20 C84 20 93 31 93 38 A9 9 0 0 1 75 38 C75 31 84 20 84 20 Z" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/></svg>',
+    coc: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#FFF1F2"/><rect x="30" y="12" width="60" height="42" rx="7" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/><circle cx="42" cy="23" r="3.5" fill="#FDA4AF"/><circle cx="54" cy="23" r="3.5" fill="#FDA4AF"/><circle cx="66" cy="23" r="3.5" fill="#FDA4AF"/><circle cx="78" cy="23" r="3.5" fill="#FDA4AF"/><circle cx="42" cy="34" r="3.5" fill="#FDA4AF"/><circle cx="54" cy="34" r="3.5" fill="#FDA4AF"/><circle cx="66" cy="34" r="3.5" fill="#FDA4AF"/><circle cx="78" cy="34" r="3.5" fill="#FDA4AF"/><circle cx="42" cy="44" r="3.5" fill="#E2E8F0"/><circle cx="54" cy="44" r="3.5" fill="#E2E8F0"/><circle cx="66" cy="44" r="3.5" fill="#E2E8F0"/><circle cx="78" cy="44" r="3.5" fill="#E2E8F0"/></svg>',
+    patch_ring: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#FDF2F8"/><rect x="24" y="16" width="32" height="32" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/><circle cx="84" cy="32" r="14" fill="none" stroke="#0F766E" stroke-width="4.5"/></svg>',
+    barrier: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#EFF6FF"/><path d="M60 10 L84 18 V35 C84 47 74 54 60 59 C46 54 36 47 36 35 V18 L60 10Z" fill="#DBEAFE" stroke="#0F766E" stroke-width="1.8"/><text x="60" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#0F766E">محافظ STI</text><path d="M54 42 L58 46 L67 38" stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+    permanent: '<svg viewBox="0 0 120 66" width="100%" height="62" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="66" fill="#F0FDFA"/><circle cx="60" cy="33" r="21" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/><rect x="51" y="31" width="18" height="14" rx="3" fill="#0F766E"/><path d="M55 31 V26 A5 5 0 0 1 65 26 V31" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="38" r="2" fill="#FFFFFF"/></svg>'
+  };
+
+  /* =========================================================================
+     دیتابیس ۹ روش پیشگیری (Williams 26th Ed & UpToDate)
+     ========================================================================= */
+  var METHODS = [
+    {
+      id: 'implant',
+      name: 'ایمپلنت بازویی (پروژستینی)',
+      rank: 1,
+      tier: 'سطح ۱ (LARC)',
+      perfectFail: '0.1%',
+      typicalFail: '0.1%',
+      duration: '۳ سال (مطالعات تا ۵ سال)',
+      mechanism: 'مهار تخمک‌گذاری + غلیظ کردن موکوس دهانه رحم (اتونوژسترل).',
+      fertilityReturn: 'فوری پس از خروج',
+      humor: '«بذار و فراموش کن!» حتی اگر کلید خانه‌ات را هر روز گم می‌کنی، این میله کوچک حواسش هست.'
+    },
+    {
+      id: 'lng_iud',
+      name: 'آی‌یودی هورمونی (LNG-IUD)',
+      rank: 2,
+      tier: 'سطح ۱ (LARC)',
+      perfectFail: '0.1-0.4%',
+      typicalFail: '0.1-0.4%',
+      duration: 'تا ۸ سال (نوع ۵۲mg مثل میرنا)',
+      mechanism: 'غلیظ کردن موکوس سرویکس + نازک کردن آندومتر (اثر موضعی).',
+      fertilityReturn: 'فوری پس از خروج',
+      humor: 'هم پیشگیری فوق‌العاده، هم خداحافظی با پریودهای سنگین و کلافه‌کننده!'
+    },
+    {
+      id: 'permanent',
+      name: 'روش‌های دائمی (توبکتومی / وازکتومی)',
+      rank: 3,
+      tier: 'سطح ۱ (دائمی)',
+      perfectFail: '0.1-0.5%',
+      typicalFail: '0.15-0.5%',
+      duration: 'دائمی',
+      mechanism: 'انسداد مسیر اسپرم (وازکتومی) یا بستن/برداشتن لوله‌های رحمی.',
+      fertilityReturn: 'دائمی (غیرقابل‌برگشت در نظر گرفته شود)',
+      humor: 'وقتی ۱۰۰٪ مطمئنید پرونده بچه‌دار شدن بسته شده! (وازکتومی ایمن‌تر و ساده‌تر است).'
+    },
+    {
+      id: 'cu_iud',
+      name: 'آی‌یودی مسی (Cu-IUD)',
+      rank: 4,
+      tier: 'سطح ۱ (بدون هورمون)',
+      perfectFail: '0.6%',
+      typicalFail: '0.8%',
+      duration: '۱۰ تا ۱۲ سال',
+      mechanism: 'واکنش التهابی استریل موضعی (سمی برای اسپرم) — کاملاً بدون هورمون.',
+      fertilityReturn: 'فوری پس از خروج',
+      humor: 'یک دهه آرامشِ بدون هورمون! فقط روزهای اول پریود، کیسه آب گرمت را دم دست نگه دار.'
+    },
+    {
+      id: 'dmpa',
+      name: 'آمپول سه‌ماهه (DMPA)',
+      rank: 5,
+      tier: 'سطح ۲',
+      perfectFail: '0.2%',
+      typicalFail: '4%',
+      duration: 'هر ۳ ماه (۱۳ هفته)',
+      mechanism: 'مهار تخمک‌گذاری با پروژستین تزریقی (مدروکسی‌پروژسترون).',
+      fertilityReturn: 'تأخیر در بازگشت باروری (میانگین ۱۰ ماه)',
+      humor: 'سالی فقط ۴ بار یادآوری می‌خواهد؛ ولی اگر سال بعد قصد بارداری داری، سمتش نرو!'
+    },
+    {
+      id: 'coc',
+      name: 'قرص ترکیبی (COC / ال‌دی)',
+      rank: 6,
+      tier: 'سطح ۲',
+      perfectFail: '0.3%',
+      typicalFail: '7%',
+      duration: 'مصرف روزانه',
+      mechanism: 'مهار تخمک‌گذاری با ترکیب استروژن و پروژستین.',
+      fertilityReturn: 'فوری پس از قطع',
+      humor: 'اگر آلارم گوشی‌ات را هر شب Snooze می‌کنی، حواست به فراموشی قرص‌ها باشد!'
+    },
+    {
+      id: 'patch_ring',
+      name: 'پچ پوستی و حلقه واژینال (CHC)',
+      rank: 7,
+      tier: 'سطح ۲',
+      perfectFail: '0.3%',
+      typicalFail: '7%',
+      duration: 'هفتگی (پچ) / ماهانه (حلقه)',
+      mechanism: 'مهار تخمک‌گذاری با استروژن + پروژستین (بدون عبور اولیه کبدی).',
+      fertilityReturn: 'فوری پس از قطع',
+      humor: 'همان مزایای قرص ترکیبی، ولی بدون نیاز به یادآوری هر شب!'
+    },
+    {
+      id: 'pop',
+      name: 'قرص فقط پروژستین (مینی‌پیل / POP)',
+      rank: 8,
+      tier: 'سطح ۲',
+      perfectFail: '0.3%',
+      typicalFail: '7%',
+      duration: 'مصرف روزانه (ساعت دقیق)',
+      mechanism: 'غلیظ کردن موکوس سرویکس (و مهار تخمک‌گذاری در نوع دروسپیرنون).',
+      fertilityReturn: 'فوری پس از قطع',
+      humor: 'دوست صمیمی مادران شیرده و کسانی که با استروژن میانه خوبی ندارند!'
+    },
+    {
+      id: 'barrier',
+      name: 'کاندوم و روش‌های سدی (Barrier)',
+      rank: 9,
+      tier: 'سطح ۳',
+      perfectFail: '2%',
+      typicalFail: '13%',
+      duration: 'در هر رابطه',
+      mechanism: 'ایجاد سد فیزیکی مانع ورود اسپرم + محافظت در برابر عفونت‌های مقاربتی (STI).',
+      fertilityReturn: 'فوری',
+      humor: 'قهرمان بی‌رقیب در برابر STI! ترکیبش با روش‌های سطح ۱ یعنی محافظت دوگانه.'
+    }
+  ];
+
+  /* =========================================================================
+     دیتابیس ۲۰ شرایط پزشکی دقیقاً طبق CDC US MEC 2024 & UpToDate
+     ========================================================================= */
+  var CONDITIONS = [
+    {
+      id: 'migraine_aura',
+      title: 'میگرن با اورا (Migraine with aura)',
+      cat: 'neuro_endo',
+      keywords: 'سردرد میگرنی اورا اختلال بینایی migraine aura headache',
+      mec: { cu_iud: 1, lng_iud: 2, implant: 2, dmpa: 2, pop: 2, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): افزایش چشمگیر ریسک سکته مغزی ایسکمیک با استروژن.',
+        patch_ring: 'منع مطلق (MEC 4): حاوی استروژن و افزایش ریسک سکته مغزی.'
+      }
+    },
+    {
+      id: 'migraine_no_aura_35',
+      title: 'میگرن بدون اورا (سن ≥ ۳۵ سال)',
+      cat: 'neuro_endo',
+      keywords: 'سردرد میگرن بدون اورا بالای ۳۵ سال migraine without aura',
+      mec: { cu_iud: 1, lng_iud: 2, implant: 2, dmpa: 2, pop: 1, coc: 2, patch_ring: 2, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'MEC 2 در CDC US MEC 2024 (توجه: در صورت بروز اورا فوراً قطع شود).',
+        patch_ring: 'MEC 2 در CDC US MEC 2024 (مزایا معمولاً بیشتر از ریسک).'
+      }
+    },
+    {
+      id: 'smoke_35_15',
+      title: 'سیگار کشیدن (سن ≥ ۳۵ و ≥ ۱۵ نخ در روز)',
+      cat: 'drugs_life',
+      keywords: 'سیگاری دخانیات smoking cigarettes tobacco 35',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 1, dmpa: 1, pop: 1, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک بسیار بالای سکته قلبی و ترومبوآمبولی.',
+        patch_ring: 'منع مطلق (MEC 4): استروژن + سیگار بالای ۳۵ سال خطر شدید قلبی دارد.'
+      }
+    },
+    {
+      id: 'htn_controlled',
+      title: 'فشار خون کنترل‌شده (۱۴۰-۱۵۹ / ۹۰-۹۹)',
+      cat: 'cardio',
+      keywords: 'فشارخون پرفشاری خون hypertension htn bp',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 1, dmpa: 2, pop: 1, coc: 3, patch_ring: 3, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'معمولاً غیرمجاز (MEC 3): استروژن ریسک حوادث قلبی-عروقی را بالا می‌برد.',
+        patch_ring: 'معمولاً غیرمجاز (MEC 3): ترجیح با روش‌های بدون استروژن است.'
+      }
+    },
+    {
+      id: 'htn_severe',
+      title: 'فشار خون بالا (≥ ۱۶۰/۱۰۰ یا عارضه عروقی)',
+      cat: 'cardio',
+      keywords: 'فشارخون شدید فشار بالا severe hypertension vascular',
+      mec: { cu_iud: 1, lng_iud: 2, implant: 2, dmpa: 3, pop: 2, coc: 4, patch_ring: 4, barrier: 1, permanent: 2 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک شدید سکته مغزی و انفارکتوس میوکارد.',
+        patch_ring: 'منع مطلق (MEC 4): استروژن اکیداً ممنوع است.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): در فشار خون شدید و بیماری عروقی توصیه نمی‌شود.'
+      }
+    },
+    {
+      id: 'vte_dvt',
+      title: 'سابقه لخته خون (DVT/PE) یا ترومبوفیلی',
+      cat: 'cardio',
+      keywords: 'لخته خون ترومبوز آمبولی ریه dvt pe vte thrombophilia',
+      mec: { cu_iud: 1, lng_iud: 2, implant: 2, dmpa: 3, pop: 2, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک بالای عود لخته خون و آمبولی.',
+        patch_ring: 'منع مطلق (MEC 4): استروژن ریسک ترومبوز را به‌شدت افزایش می‌دهد.',
+        dmpa: 'آپدیت ۲۰۲۴ (MEC 3): احتیاط در افراد با ریسک بالای ترومبوآمبولی وریدی.'
+      }
+    },
+    {
+      id: 'postpartum_lt21',
+      title: 'پس از زایمان (کمتر از ۲۱ روز)',
+      cat: 'pregnancy',
+      keywords: 'زایمان نفاس پس از زایمان postpartum delivery',
+      mec: { cu_iud: 2, lng_iud: 2, implant: 1, dmpa: 1, pop: 1, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک بالای ترومبوآمبولی (VTE) در ۲۱ روز اول پس از زایمان.',
+        patch_ring: 'منع مطلق (MEC 4): ریسک بالای لخته خون پس از زایمان.',
+        cu_iud: 'نکته زمانی: تا ۴۸ ساعت اول مجاز (MEC 2)؛ از ۴۸ ساعت تا ۴ هفته MEC 3 است.',
+        lng_iud: 'نکته زمانی: تا ۴۸ ساعت اول مجاز (MEC 2)؛ از ۴۸ ساعت تا ۴ هفته MEC 3 است.'
+      }
+    },
+    {
+      id: 'bf_lt1m',
+      title: 'شیردهی (کمتر از ۱ ماه پس از زایمان)',
+      cat: 'pregnancy',
+      keywords: 'شیر دهی شیرده مادر شیرده breastfeeding lactation',
+      mec: { cu_iud: 2, lng_iud: 2, implant: 2, dmpa: 2, pop: 2, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق زیر ۲۱ روز (MEC 4) و MEC 3 در روزهای ۲۱-۳۰: کاهش شیر و ریسک لخته.',
+        patch_ring: 'منع مطلق/شدید: استروژن تولید شیر مادر را کاهش می‌دهد.'
+      }
+    },
+    {
+      id: 'bf_1_6m',
+      title: 'شیردهی (۱ تا ۶ ماه پس از زایمان)',
+      cat: 'pregnancy',
+      keywords: 'شیر دهی شیرده نوزاد breastfeeding 1 6 month',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 1, dmpa: 1, pop: 1, coc: 2, patch_ring: 2, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'MEC 2: پس از ۱ ماهگی معمولاً مجاز است ولی روش‌های بدون استروژن همچنان ارجح‌ترند.',
+        patch_ring: 'MEC 2: در صورت کاهش حجم شیر، به روش پروژستینی تغییر دهید.'
+      }
+    },
+    {
+      id: 'breast_ca_current',
+      title: 'سرطان پستان فعال',
+      cat: 'gyn_cancer',
+      keywords: 'سرطان سینه پستان breast cancer active',
+      mec: { cu_iud: 1, lng_iud: 4, implant: 4, dmpa: 4, pop: 4, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        lng_iud: 'منع مطلق (MEC 4): تمام روش‌های هورمونی در سرطان پستان فعال ممنوع‌اند.',
+        implant: 'منع مطلق (MEC 4): روش هورمونی ممنوع است.',
+        dmpa: 'منع مطلق (MEC 4): روش هورمونی ممنوع است.',
+        pop: 'منع مطلق (MEC 4): روش هورمونی ممنوع است.',
+        coc: 'منع مطلق (MEC 4): روش هورمونی ممنوع است.',
+        patch_ring: 'منع مطلق (MEC 4): روش هورمونی ممنوع است.',
+        cu_iud: 'بهترین گزینه برگشت‌پذیر و کاملاً بدون هورمون (MEC 1).'
+      }
+    },
+    {
+      id: 'breast_ca_past5',
+      title: 'سابقه سرطان پستان (بیش از ۵ سال بدون عود)',
+      cat: 'gyn_cancer',
+      keywords: 'سابقه سرطان سینه پستان breast cancer history 5 years',
+      mec: { cu_iud: 1, lng_iud: 3, implant: 3, dmpa: 3, pop: 3, coc: 3, patch_ring: 3, barrier: 1, permanent: 1 },
+      notes: {
+        lng_iud: 'معمولاً غیرمجاز (MEC 3): ترجیح با روش‌های غیرهورمونی مثل آی‌یودی مسی است.',
+        implant: 'معمولاً غیرمجاز (MEC 3): ریسک نظری عود تومور حساس به هورمون.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): روش‌های غیرهورمونی ارجح‌اند.',
+        pop: 'معمولاً غیرمجاز (MEC 3): روش‌های غیرهورمونی ارجح‌اند.',
+        coc: 'معمولاً غیرمجاز (MEC 3): روش‌های غیرهورمونی ارجح‌اند.',
+        patch_ring: 'معمولاً غیرمجاز (MEC 3): روش‌های غیرهورمونی ارجح‌اند.'
+      }
+    },
+    {
+      id: 'unexplained_bleeding',
+      title: 'خونریزی واژینال با علت نامشخص',
+      cat: 'gyn_cancer',
+      keywords: 'خونریزی رحم واژینال نامشخص unexplained vaginal bleeding',
+      mec: { cu_iud: 4, lng_iud: 4, implant: 3, dmpa: 3, pop: 2, coc: 2, patch_ring: 2, barrier: 1, permanent: 1 },
+      notes: {
+        cu_iud: 'منع مطلق برای شروع (MEC 4): ابتدا باید علت خونریزی بررسی و تشخیص داده شود.',
+        lng_iud: 'منع مطلق برای شروع (MEC 4): پیش از تعبیه نیاز به بررسی تشخیصی است.',
+        implant: 'معمولاً غیرمجاز (MEC 3): می‌تواند الگوی خونریزی را تغییر داده و تشخیص را به تأخیر بیندازد.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): تا مشخص شدن علت خونریزی توصیه نمی‌شود.'
+      }
+    },
+    {
+      id: 'active_pid',
+      title: 'عفونت فعال لگنی (PID) یا سرویسیت چرکی',
+      cat: 'gyn_cancer',
+      keywords: 'عفونت لگن دهانه رحم pid cervicitis sti',
+      mec: { cu_iud: 4, lng_iud: 4, implant: 1, dmpa: 1, pop: 1, coc: 1, patch_ring: 1, barrier: 1, permanent: 1 },
+      notes: {
+        cu_iud: 'منع مطلق برای تعبیه جدید (MEC 4): ریسک گسترش عفونت؛ ابتدا درمان کامل آنتی‌بیوتیکی.',
+        lng_iud: 'منع مطلق برای تعبیه جدید (MEC 4): پس از درمان کامل عفونت قابل تعبیه است.'
+      }
+    },
+    {
+      id: 'distorted_uterus',
+      title: 'تغییر شکل حفره رحم (فیبروم ساب‌موکوزال)',
+      cat: 'gyn_cancer',
+      keywords: 'فیبروم میوم رحم ساب موکوزال fibroid myoma distorted cavity',
+      mec: { cu_iud: 4, lng_iud: 4, implant: 1, dmpa: 1, pop: 1, coc: 1, patch_ring: 1, barrier: 1, permanent: 1 },
+      notes: {
+        cu_iud: 'منع مطلق (MEC 4): تغییر شکل حفره رحم مانع جایگذاری ایمن IUD و افزایش ریسک خروج/سوراخ‌شدگی است.',
+        lng_iud: 'منع مطلق (MEC 4): در صورت درگیری حفره رحم قابل تعبیه نیست.'
+      }
+    },
+    {
+      id: 'dm_vascular',
+      title: 'دیابت با عارضه عروقی (نفروپاتی/رتینوپاتی)',
+      cat: 'neuro_endo',
+      keywords: 'دیابت قند خون نفروپاتی رتینوپاتی diabetes vascular',
+      mec: { cu_iud: 1, lng_iud: 2, implant: 2, dmpa: 3, pop: 2, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک بسیار بالای حوادث عروقی و ترومبوز.',
+        patch_ring: 'منع مطلق (MEC 4): استروژن در دیابت با عارضه عروقی ممنوع است.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): به دلیل اثرات متابولیک و عروقی.'
+      }
+    },
+    {
+      id: 'cirrhosis_tumor',
+      title: 'سیروز کبدی جبران‌نشده یا تومور کبدی',
+      cat: 'neuro_endo',
+      keywords: 'کبد سیروز آدنوم تومور کبدی liver cirrhosis adenoma',
+      mec: { cu_iud: 1, lng_iud: 3, implant: 3, dmpa: 3, pop: 3, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک رشد/پارگی آدنوم و تشدید نارسایی کبدی.',
+        patch_ring: 'منع مطلق (MEC 4): متابولیسم کبدی استروژن و ریسک شدید.',
+        lng_iud: 'معمولاً غیرمجاز (MEC 3): متابولیسم کبدی هورمون‌ها.',
+        implant: 'معمولاً غیرمجاز (MEC 3): متابولیسم کبدی هورمون‌ها.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): متابولیسم کبدی هورمون‌ها.',
+        pop: 'معمولاً غیرمجاز (MEC 3): متابولیسم کبدی هورمون‌ها.'
+      }
+    },
+    {
+      id: 'obesity_30',
+      title: 'چاقی (BMI ≥ 30)',
+      cat: 'drugs_life',
+      keywords: 'چاقی اضافه وزن bmi obesity weight',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 1, dmpa: 1, pop: 1, coc: 2, patch_ring: 2, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'MEC 2: مجاز است اما ریسک پایه ترومبوز کمی بالاتر است.',
+        patch_ring: 'MEC 2: توجه کنید اثربخشی پچ پوستی در وزن ≥ ۹۰ کیلوگرم کاهش می‌یابد.'
+      }
+    },
+    {
+      id: 'enzyme_inducers',
+      title: 'مصرف داروهای القاکننده آنزیم کبدی (فنی‌توئین، کاربامازپین، ریفامپین)',
+      cat: 'drugs_life',
+      keywords: 'صرع تشنج کاربامازپین فنی توئین ریفامپین توپیرامات epilepsy carbamazepine phenytoin rifampin',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 2, dmpa: 1, pop: 3, coc: 3, patch_ring: 3, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'معمولاً غیرمجاز (MEC 3): القای آنزیم CYP450 باعث افت شدید اثربخشی و بارداری ناخواسته می‌شود.',
+        patch_ring: 'معمولاً غیرمجاز (MEC 3): کاهش شدید اثربخشی به دلیل تداخل دارویی.',
+        pop: 'معمولاً غیرمجاز (MEC 3): کاهش شدید اثربخشی.',
+        implant: 'MEC 2: احتمال کاهش نسبی اثربخشی با القاکننده‌های قوی آنزیمی.',
+        dmpa: 'مزیت مهم (MEC 1): بدون تداخل آنزیمی با داروهای ضدتشنج!'
+      }
+    },
+    {
+      id: 'sle_apl',
+      title: 'لوپوس (SLE) با آنتی‌بادی آنتی‌فسفولیپید مثبت',
+      cat: 'cardio',
+      keywords: 'لوپوس آنتی فسفولیپید sle lupus apl antiphospholipid',
+      mec: { cu_iud: 1, lng_iud: 3, implant: 3, dmpa: 3, pop: 3, coc: 4, patch_ring: 4, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'منع مطلق (MEC 4): ریسک بسیار بالای ترومبوز شریانی و وریدی.',
+        patch_ring: 'منع مطلق (MEC 4): ریسک شدید ترومبوز.',
+        lng_iud: 'معمولاً غیرمجاز (MEC 3): احتیاط در حضور آنتی‌بادی آنتی‌فسفولیپید.',
+        implant: 'معمولاً غیرمجاز (MEC 3): احتیاط در حضور aPL.',
+        dmpa: 'معمولاً غیرمجاز (MEC 3): احتیاط در حضور aPL.',
+        pop: 'معمولاً غیرمجاز (MEC 3): احتیاط در حضور aPL.',
+        cu_iud: 'ایمن‌ترین انتخاب برگشت‌پذیر (MEC 1).'
+      }
+    },
+    {
+      id: 'bariatric_malabs',
+      title: 'سابقه جراحی باریاتریک (سوءجذبی مثل بای‌پس)',
+      cat: 'drugs_life',
+      keywords: 'باریاتریک بای پس معده لاغری bariatric bypass surgery',
+      mec: { cu_iud: 1, lng_iud: 1, implant: 1, dmpa: 1, pop: 3, coc: 3, patch_ring: 1, barrier: 1, permanent: 1 },
+      notes: {
+        coc: 'معمولاً غیرمجاز (MEC 3): کاهش جذب خوراکی قرص پس از بای‌پس معده.',
+        pop: 'معمولاً غیرمجاز (MEC 3): کاهش جذب خوراکی قرص.',
+        patch_ring: 'مزیت بزرگ (MEC 1): جذب غیرخوراکی (پوستی/واژینال) بدون مشکل سوءجذب!'
+      }
+    }
+  ];
+
+  // پیش‌محاسبه متن نرمال‌شده برای جستجوی فوق‌العاده سریع
+  CONDITIONS.forEach(function (c) {
+    c._searchBlob = normalizeFa(c.title + ' ' + c.keywords + ' ' + c.cat);
+  });
+
+  var MEC_META = {
+    1: { label: 'MEC 1 • ایمن و بی‌مانع', badge: 'mc-badge-1', card: 'mc-card-mec-1' },
+    2: { label: 'MEC 2 • مجاز با احتیاط', badge: 'mc-badge-2', card: 'mc-card-mec-2' },
+    3: { label: 'MEC 3 • معمولاً غیرمجاز', badge: 'mc-badge-3', card: 'mc-card-mec-3' },
+    4: { label: 'MEC 4 • ممنوع مطلق', badge: 'mc-badge-4', card: 'mc-card-mec-4' }
+  };
+
+  var PRESETS = {
+    bf_3w: ['postpartum_lt21', 'bf_lt1m'],
+    smoke_migraine: ['smoke_35_15', 'migraine_aura'],
+    epilepsy: ['enzyme_inducers'],
+    dvt_obese: ['vte_dvt', 'obesity_30']
+  };
+
+  var CHART_DATA = [
+    { name: 'ایمپلنت بازویی (Nexplanon)', perfect: 0.1, typical: 0.1, color: '#059669' },
+    { name: 'آی‌یودی هورمونی (LNG-IUD)', perfect: 0.2, typical: 0.2, color: '#059669' },
+    { name: 'روش‌های دائمی (وازکتومی / توبکتومی)', perfect: 0.15, typical: 0.5, color: '#0F766E' },
+    { name: 'آی‌یودی مسی (Cu-IUD)', perfect: 0.6, typical: 0.8, color: '#0D9488' },
+    { name: 'آمپول سه‌ماهه (DMPA)', perfect: 0.2, typical: 4.0, color: '#D97706' },
+    { name: 'قرص ترکیبی / پچ / حلقه (CHC)', perfect: 0.3, typical: 7.0, color: '#EA580C' },
+    { name: 'قرص فقط پروژستین (POP)', perfect: 0.3, typical: 7.0, color: '#EA580C' },
+    { name: 'کاندوم مردانه (Barrier)', perfect: 2.0, typical: 13.0, color: '#E11D48' },
+    { name: 'روش طبیعی / منقطع (Withdrawal)', perfect: 4.0, typical: 20.0, color: '#9F1239' }
+  ];
+
+  /* =========================================================================
+     تابع راه‌اندازی امن (کارکرد تضمینی در حالت مستقل، iframe یا تزریق در سایت)
+     ========================================================================= */
+  function init() {
+    var root = document.getElementById('mc-app-root');
+    if (!root || root.getAttribute('data-mc-initialized') === '1') return;
+    root.setAttribute('data-mc-initialized', '1');
+
+    var state = {
+      selectedIds: [],
+      category: 'all',
+      query: '',
+      ec: { time: '0-72', bmi: '<25', pref: 'iud_ok', bf: 'no' },
+      chartMode: 'typical'
+    };
+
+    // المان‌های DOM
+    var searchInput = root.querySelector('#mc-search-input');
+    var searchClear = root.querySelector('#mc-search-clear');
+    var catTabs = root.querySelector('#mc-cat-tabs');
+    var selectedBar = root.querySelector('#mc-selected-bar');
+    var selectedTags = root.querySelector('#mc-selected-tags');
+    var resetAllBtn = root.querySelector('#mc-reset-all');
+    var matchCountEl = root.querySelector('#mc-match-count');
+    var condGrid = root.querySelector('#mc-conditions-grid');
+    var summaryBanner = root.querySelector('#mc-summary-banner');
+    var methodsGrid = root.querySelector('#mc-methods-grid');
+    var ecResultsEl = root.querySelector('#mc-ec-results');
+    var chartNoteEl = root.querySelector('#mc-chart-note');
+    var barsWrapEl = root.querySelector('#mc-bars-wrap');
+    var btnTypical = root.querySelector('#mc-btn-typical');
+    var btnPerfect = root.querySelector('#mc-btn-perfect');
+
+    function isSelected(id) {
+      return state.selectedIds.indexOf(id) !== -1;
+    }
+
+    function toggleCondition(id) {
+      var idx = state.selectedIds.indexOf(id);
+      if (idx === -1) {
+        state.selectedIds.push(id);
+      } else {
+        state.selectedIds.splice(idx, 1);
+      }
+      renderAllDecision();
+    }
+
+    /* -----------------------------------------------------------------------
+       رندر چیپ‌های شرایط پزشکی و نوار انتخاب‌شده‌ها
+       ----------------------------------------------------------------------- */
+    function renderConditions() {
+      var normQ = normalizeFa(state.query);
+      if (normQ.length > 0) {
+        searchClear.classList.add('mc-visible');
+      } else {
+        searchClear.classList.remove('mc-visible');
+      }
+
+      var filtered = CONDITIONS.filter(function (c) {
+        var matchCat = state.category === 'all' || c.cat === state.category;
+        var matchQ = !normQ || c._searchBlob.indexOf(normQ) !== -1;
+        return matchCat && matchQ;
+      });
+
+      matchCountEl.textContent = 'نمایش ' + filtered.length + ' شرایط از ' + CONDITIONS.length;
+      condGrid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        var empty = document.createElement('div');
+        empty.className = 'mc-empty-state';
+        empty.innerHTML = 'هیچ شرایط پزشکی با عبارت <strong>«' + state.query + '»</strong> یافت نشد.<br>';
+        var showAllBtn = document.createElement('button');
+        showAllBtn.type = 'button';
+        showAllBtn.className = 'mc-btn-primary';
+        showAllBtn.textContent = 'نمایش همه شرایط';
+        showAllBtn.addEventListener('click', function () {
+          state.query = '';
+          state.category = 'all';
+          searchInput.value = '';
+          updateCatTabsUI();
+          renderConditions();
+        });
+        empty.appendChild(showAllBtn);
+        condGrid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(function (cond) {
+        var active = isSelected(cond.id);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mc-cond-chip' + (active ? ' mc-selected' : '');
+        btn.innerHTML = '<span>' + (active ? '✓' : '+') + '</span><span>' + cond.title + '</span>';
+        btn.addEventListener('click', function () {
+          toggleCondition(cond.id);
+        });
+        condGrid.appendChild(btn);
+      });
+    }
+
+    function renderSelectedBar() {
+      if (state.selectedIds.length === 0) {
+        selectedBar.classList.remove('mc-visible');
+        selectedTags.innerHTML = '';
+        return;
+      }
+      selectedBar.classList.add('mc-visible');
+      selectedTags.innerHTML = '';
+      state.selectedIds.forEach(function (id) {
+        var cond = CONDITIONS.find(function (c) { return c.id === id; });
+        if (!cond) return;
+        var tag = document.createElement('span');
+        tag.className = 'mc-selected-tag';
+        tag.innerHTML = '<span>' + cond.title + '</span>';
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.textContent = '×';
+        rm.title = 'حذف';
+        rm.addEventListener('click', function () {
+          toggleCondition(id);
+        });
+        tag.appendChild(rm);
+        selectedTags.appendChild(tag);
+      });
+    }
+
+    /* -----------------------------------------------------------------------
+       محاسبه Math.max MEC و رندر ۹ کارت روش پیشگیری
+       ----------------------------------------------------------------------- */
+    function renderMethods() {
+      var selectedConds = CONDITIONS.filter(function (c) { return isSelected(c.id); });
+
+      var evaluated = METHODS.map(function (m) {
+        if (selectedConds.length === 0) {
+          return { method: m, finalMec: 1, rationales: [], isDefault: true };
+        }
+        var maxMec = 1;
+        var rationales = [];
+        selectedConds.forEach(function (c) {
+          var score = c.mec[m.id] || 1;
+          if (score > maxMec) maxMec = score;
+          if (c.notes && c.notes[m.id]) {
+            rationales.push({ title: c.title, mec: score, text: c.notes[m.id] });
+          } else if (score >= 2) {
+            rationales.push({
+              title: c.title,
+              mec: score,
+              text: score === 4 ? 'منع مطلق (MEC 4).' : score === 3 ? 'ریسک بیشتر از مزایا (MEC 3).' : 'مجاز با احتیاط (MEC 2).'
+            });
+          }
+        });
+        return { method: m, finalMec: maxMec, rationales: rationales, isDefault: false };
+      });
+
+      // مرتب‌سازی از ایمن‌ترین (MEC 1) به ممنوع‌ترین (MEC 4)، سپس بالاترین اثربخشی
+      evaluated.sort(function (a, b) {
+        if (a.finalMec !== b.finalMec) return a.finalMec - b.finalMec;
+        return a.method.rank - b.method.rank;
+      });
+
+      var safeCount = evaluated.filter(function (x) { return x.finalMec <= 2; }).length;
+      var warnCount = evaluated.filter(function (x) { return x.finalMec === 3; }).length;
+      var stopCount = evaluated.filter(function (x) { return x.finalMec === 4; }).length;
+
+      summaryBanner.innerHTML =
+        '<h3 class="mc-summary-title">' +
+        (selectedConds.length === 0
+          ? 'نتیجه برای فرد سالم (مرتب‌شده بر اساس بالاترین اثربخشی):'
+          : 'نتیجه تجمیعی برای ' + selectedConds.length + ' شرایط انتخاب‌شده (از ایمن‌ترین به ممنوع‌ترین):') +
+        '</h3>' +
+        '<div class="mc-summary-counts">' +
+          '<span class="mc-badge mc-badge-1">ایمن (MEC 1-2): ' + safeCount + ' روش</span>' +
+          '<span class="mc-badge mc-badge-3">احتیاط (MEC 3): ' + warnCount + ' روش</span>' +
+          '<span class="mc-badge mc-badge-4">ممنوع (MEC 4): ' + stopCount + ' روش</span>' +
+        '</div>';
+
+      methodsGrid.innerHTML = '';
+      evaluated.forEach(function (item) {
+        var m = item.method;
+        var meta = MEC_META[item.finalMec];
+        var card = document.createElement('article');
+        card.className = 'mc-method-card ' + meta.card;
+
+        var ratHtml = '';
+        if (item.rationales.length > 0) {
+          ratHtml = '<div class="mc-rationale-list">' + item.rationales.map(function (r) {
+            return '<div class="mc-rationale-item mc-rat-' + r.mec + '"><strong>• ' + r.title + ':</strong> ' + r.text + '</div>';
+          }).join('') + '</div>';
+        } else if (!item.isDefault) {
+          ratHtml = '<div class="mc-rationale-list"><div class="mc-rationale-item mc-rat-1">✓ بدون منع مصرف یا تداخل مهم در شرایط انتخاب‌شده.</div></div>';
+        }
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="mc-svg-box">' + METHOD_SVGS[m.id] + '</div>' +
+            '<div class="mc-card-top">' +
+              '<span class="mc-badge ' + meta.badge + '">' + meta.label + '</span>' +
+              '<span class="mc-tier-label">' + m.tier + '</span>' +
+            '</div>' +
+            '<h4 class="mc-method-name">' + m.name + '</h4>' +
+            '<div class="mc-stats-row">' +
+              '<div><span class="mc-stat-label">شکست ایده‌آل</span><span class="mc-stat-val-good">' + m.perfectFail + '</span></div>' +
+              '<div><span class="mc-stat-label">شکست معمول</span><span class="mc-stat-val-warn">' + m.typicalFail + '</span></div>' +
+            '</div>' +
+            ratHtml +
+          '</div>' +
+          '<div>' +
+            '<div class="mc-humor-box"><strong>😉 طنز کلینیکی:</strong> ' + m.humor + '</div>' +
+            '<button type="button" class="mc-details-btn">جزئیات علمی (ویلیامز و آپتودیت) ▾</button>' +
+            '<div class="mc-details-box">' +
+              '<div><strong>مکانیسم:</strong> ' + m.mechanism + '</div>' +
+              '<div><strong>مدت اثر:</strong> ' + m.duration + '</div>' +
+              '<div><strong>بازگشت باروری:</strong> ' + m.fertilityReturn + '</div>' +
+            '</div>' +
+          '</div>';
+
+        var detBtn = card.querySelector('.mc-details-btn');
+        var detBox = card.querySelector('.mc-details-box');
+        detBtn.addEventListener('click', function () {
+          var isOpen = detBox.classList.toggle('mc-open');
+          detBtn.textContent = isOpen ? 'بستن جزئیات علمی ▴' : 'جزئیات علمی (ویلیامز و آپتودیت) ▾';
+        });
+
+        methodsGrid.appendChild(card);
+      });
+    }
+
+    function renderAllDecision() {
+      renderSelectedBar();
+      renderConditions();
+      renderMethods();
+    }
+
+    function updateCatTabsUI() {
+      var btns = catTabs.querySelectorAll('.mc-cat-btn');
+      btns.forEach(function (b) {
+        if (b.getAttribute('data-mc-cat') === state.category) {
+          b.classList.add('mc-active');
+        } else {
+          b.classList.remove('mc-active');
+        }
+      });
+    }
+
+    // رویدادهای جستجو (input, keyup, search)
+    function handleSearch() {
+      state.query = searchInput.value;
+      renderConditions();
+    }
+    searchInput.addEventListener('input', handleSearch);
+    searchInput.addEventListener('keyup', handleSearch);
+    searchInput.addEventListener('search', handleSearch);
+
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      state.query = '';
+      renderConditions();
+      searchInput.focus();
+    });
+
+    // رویداد تب‌های دسته‌بندی
+    catTabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('.mc-cat-btn');
+      if (!btn) return;
+      state.category = btn.getAttribute('data-mc-cat');
+      updateCatTabsUI();
+      renderConditions();
+    });
+
+    // رویداد پاک کردن همه
+    resetAllBtn.addEventListener('click', function () {
+      state.selectedIds = [];
+      renderAllDecision();
+    });
+
+    // رویداد کیس‌های رایج مطب
+    root.querySelectorAll('.mc-preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-mc-preset');
+        state.selectedIds = (PRESETS[key] || []).slice();
+        state.category = 'all';
+        state.query = '';
+        searchInput.value = '';
+        updateCatTabsUI();
+        renderAllDecision();
+        var anchor = root.querySelector('#mc-results-anchor');
+        if (anchor && anchor.scrollIntoView) {
+          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       بخش ۲: ماشین‌حساب پیشگیری اورژانسی (EC)
+       ----------------------------------------------------------------------- */
+    function renderEC() {
+      var t = state.ec.time;
+      var bmi = state.ec.bmi;
+      var pref = state.ec.pref;
+      var bf = state.ec.bf;
+
+      if (t === '>120') {
+        ecResultsEl.innerHTML =
+          '<div class="mc-ec-card" style="border-color:#FCA5A5;background:#FEF2F2;">' +
+            '<div class="mc-ec-card-head"><h4 class="mc-ec-card-title" style="color:#991B1B;">⚠️ بیش از ۱۲۰ ساعت (۵ روز) گذشته است</h4><span class="mc-badge mc-badge-4">خارج از بازه EC</span></div>' +
+            '<p class="mc-ec-card-desc" style="color:#7F1D1D;">طبق UpToDate پس از ۱۲۰ ساعت، روش‌های پیشگیری اورژانسی اثربخشی تأییدشده ندارند. ۲ هفته پس از رابطه (یا در صورت تأخیر قاعدگی) تست بارداری انجام دهید و برای روش روتین مشاوره بگیرید.</p>' +
+          '</div>';
+        return;
+      }
+
+      var cards = [];
+      if (pref === 'iud_ok') {
+        cards.push({
+          title: 'تعبیه آی‌یودی مسی (Cu-IUD) یا هورمونی ۵۲mg (LNG-IUD)',
+          badge: 'mc-badge-1',
+          rank: 'انتخاب اول (>۹۹٪ اثربخشی)',
+          desc: 'مؤثرترین روش اورژانسی تا ۱۲۰ ساعت (۵ روز). اثربخشی آن کاملاً مستقل از BMI است، در شیردهی ایمن است و بلافاصله به‌عنوان پیشگیری بلندمدت ادامه می‌یابد.'
+        });
+      }
+
+      var uliDesc = 'تک‌دوز خوراکی مؤثر تا ۱۲۰ ساعت (۵ روز). ';
+      if (bmi === '>=30') uliDesc += 'در BMI ≥ 30 اثربخشی کمی کاهش می‌یابد اما همچنان از لوونورژسترل بهتر است (IUD ارجح است). ';
+      else if (bmi === '25-30') uliDesc += 'در BMI بین ۲۵ تا ۲۹.۹ به‌وضوح از لوونورژسترل مؤثرتر است. ';
+      uliDesc += '⚠️ قانون ۵ روز (UpToDate): شروع روش‌های هورمونی را تا ۵ روز پس از مصرف اولیپریستال به تعویق بیندازید.';
+      if (bf === 'yes') uliDesc += ' 🤱 نکته شیردهی: در برخی گایدلاین‌ها توصیه به دوشیدن و دور ریختن شیر تا ۲۴ ساعت پس از مصرف می‌شود (در شیردهی، IUD یا لوونورژسترل ساده‌ترند).';
+
+      cards.push({
+        title: 'قرص اولیپریستال استات ۳۰ میلی‌گرم (Ella)',
+        badge: (pref === 'oral_only' || t === '72-120' || bmi !== '<25') ? 'mc-badge-1' : 'mc-badge-2',
+        rank: pref === 'oral_only' ? 'انتخاب اول خوراکی' : 'بهترین گزینه خوراکی',
+        desc: uliDesc
+      });
+
+      if (t === '0-72') {
+        var lngBadge = 'mc-badge-2';
+        var lngDesc = 'تک‌دوز خوراکی بدون نسخه (OTC)؛ هرچه سریع‌تر در ۷۲ ساعت اول مصرف شود مؤثرتر است. در دوران شیردهی کاملاً ایمن است.';
+        if (bmi === '25-30') {
+          lngBadge = 'mc-badge-3';
+          lngDesc = '⚠️ در BMI بین ۲۵ تا ۲۹.۹ اثربخشی لوونورژسترل کاهش می‌یابد؛ اولیپریستال یا IUD ارجح است.';
+        } else if (bmi === '>=30') {
+          lngBadge = 'mc-badge-4';
+          lngDesc = '⚠️ در BMI ≥ 30 اثربخشی لوونورژسترل به‌شدت افت می‌کند؛ IUD (یا در صورت عدم تمایل، اولیپریستال) اکیداً ارجح است.';
+        }
+        cards.push({
+          title: 'قرص لوونورژسترل ۱.۵ میلی‌گرم (تک‌دوز)',
+          badge: lngBadge,
+          rank: 'گزینه خوراکی تا ۷۲ ساعت',
+          desc: lngDesc
+        });
+      } else {
+        cards.push({
+          title: 'قرص لوونورژسترل ۱.۵ میلی‌گرم',
+          badge: 'mc-badge-4',
+          rank: 'توصیه نمی‌شود (۷۲-۱۲۰ ساعت)',
+          desc: 'پس از ۷۲ ساعت اثربخشی بسیار پایینی دارد. در این بازه از IUD یا اولیپریستال استات استفاده کنید.'
+        });
+      }
+
+      ecResultsEl.innerHTML = cards.map(function (c) {
+        return '<div class="mc-ec-card">' +
+          '<div class="mc-ec-card-head">' +
+            '<h4 class="mc-ec-card-title">' + c.title + '</h4>' +
+            '<span class="mc-badge ' + c.badge + '">' + c.rank + '</span>' +
+          '</div>' +
+          '<p class="mc-ec-card-desc">' + c.desc + '</p>' +
+        '</div>';
+      }).join('');
+    }
+
+    root.querySelectorAll('.mc-opt-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-mc-ec-key');
+        var val = btn.getAttribute('data-mc-ec-val');
+        state.ec[key] = val;
+        root.querySelectorAll('.mc-opt-btn[data-mc-ec-key="' + key + '"]').forEach(function (b) {
+          b.classList.remove('mc-active');
+        });
+        btn.classList.add('mc-active');
+        renderEC();
+      });
+    });
+
+    /* -----------------------------------------------------------------------
+       بخش ۳: نمودار Pure CSS ویلیامز ۲۶
+       ----------------------------------------------------------------------- */
+    function renderChart() {
+      var mode = state.chartMode;
+      chartNoteEl.innerHTML = mode === 'typical'
+        ? '<strong>💡 مصرف معمول (Typical Use):</strong> واقعیت زندگی روزمره شامل فراموشی قرص یا استفاده نادرست. روش‌های LARC (ایمپلنت و IUD) تقریباً هیچ تفاوتی با مصرف ایده‌آل ندارند.'
+        : '<strong>📘 مصرف ایده‌آل (Perfect Use):</strong> فرض می‌کند روش در طول یک سال کامل بدون حتی یک خطا استفاده شود.';
+
+      barsWrapEl.innerHTML = CHART_DATA.map(function (d) {
+        var val = mode === 'typical' ? d.typical : d.perfect;
+        var pct = Math.max((val / 22) * 100, 2);
+        return '<div>' +
+          '<div class="mc-bar-row-head">' +
+            '<span>' + d.name + '</span>' +
+            '<span style="color:' + d.color + ';">' + val + '% شکست</span>' +
+          '</div>' +
+          '<div class="mc-bar-track">' +
+            '<div class="mc-bar-fill" style="width:' + pct + '%;background:' + d.color + ';"></div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    btnTypical.addEventListener('click', function () {
+      state.chartMode = 'typical';
+      btnTypical.className = 'mc-chart-btn mc-active-typical';
+      btnPerfect.className = 'mc-chart-btn';
+      renderChart();
+    });
+
+    btnPerfect.addEventListener('click', function () {
+      state.chartMode = 'perfect';
+      btnPerfect.className = 'mc-chart-btn mc-active-perfect';
+      btnTypical.className = 'mc-chart-btn';
+      renderChart();
+    });
+
+    // اجرای اولیه تمام بخش‌ها
+    renderAllDecision();
+    renderEC();
+    renderChart();
+  }
+
+  // راه‌اندازی امن بدون وابستگی به زمان لود صفحه
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  function reportHeight() {
+    var height = Math.max(document.documentElement ? document.documentElement.scrollHeight : 0, document.body ? document.body.scrollHeight : 0);
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({type:'merso-contraception-engine-height',height:height},window.location.origin);
+    }
+  }
+  function scheduleReport() {
+    requestAnimationFrame(function(){reportHeight();setTimeout(reportHeight,120);setTimeout(reportHeight,500);});
+  }
+  window.addEventListener('load',scheduleReport);
+  window.addEventListener('resize',scheduleReport);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scheduleReport); else scheduleReport();
+  if(window.ResizeObserver&&document.documentElement) new ResizeObserver(scheduleReport).observe(document.documentElement);
+  if(window.MutationObserver&&document.documentElement) new MutationObserver(scheduleReport).observe(document.documentElement,{childList:true,subtree:true,attributes:true});
+})();
+</script>
 </body>
 </html>
