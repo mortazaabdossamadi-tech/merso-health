@@ -61,7 +61,31 @@ const IC={
   consult:'<path d="M22 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L2 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M9 12h6M12 9v6"/>',
   contraception:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>'
 };
-const ic=k=>`<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]||IC.home}</svg></span>`;
+const PHOTO_IC={
+  home:'https://images.unsplash.com/photo-1762341116197-fb94a4f37173?auto=format&fit=crop&w=160&q=78',
+  plan:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=160&q=78',
+  prof:'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=160&q=78',
+  period:'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=160&q=78',
+  preg:'https://images.unsplash.com/photo-1710897778422-aa4748478b62?auto=format&fit=crop&w=160&q=78',
+  check:'https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=160&q=78',
+  disch:'https://images.unsplash.com/photo-1631217873430-6eabf5ee1b0e?auto=format&fit=crop&w=160&q=78',
+  gdm:'https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=160&q=78',
+  scr:'https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=160&q=78',
+  wt:'https://images.unsplash.com/photo-1710897778422-aa4748478b62?auto=format&fit=crop&w=160&q=78',
+  log:'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=160&q=78',
+  food:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=160&q=78',
+  post:'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=160&q=78',
+  cu:'https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=160&q=78',
+  danger:'https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=160&q=78',
+  women:'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=160&q=78',
+  consult:'https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=160&q=78',
+  contraception:'https://images.unsplash.com/photo-1631217873430-6eabf5ee1b0e?auto=format&fit=crop&w=160&q=78',
+  dly:'https://images.unsplash.com/photo-1710897778422-aa4748478b62?auto=format&fit=crop&w=160&q=78',
+  tools:'https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=160&q=78',
+  cl:'https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=160&q=78',
+  norm:'https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=160&q=78'
+};
+const ic=k=>`<span class="ni photo-ni" aria-hidden="true"><img loading="lazy" decoding="async" src="${PHOTO_IC[k]||PHOTO_IC.home}" alt=""></span>`;
 const tabs=[
   ['home','خانه'],
   ['consult','مشاوره و ویزیت'],
