@@ -36,7 +36,7 @@
       .pd-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
       .pd-group{min-width:0;padding:13px;border:1px solid var(--line);border-radius:19px;background:var(--card);box-shadow:0 5px 18px rgba(65,35,58,.045)}
       .pd-group-title{display:flex;align-items:center;gap:8px;margin-bottom:9px}
-      .pd-group-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:12px;background:var(--brand2);font-size:17px}
+      .pd-group-art{width:58px;height:58px;display:block;flex:none;border-radius:18px;overflow:hidden;filter:drop-shadow(0 5px 8px rgba(75,45,70,.09))}.pd-group-art svg{display:block;width:100%;height:100%}
       .pd-group-title b{display:block;font-size:12.5px;color:var(--ink)}
       .pd-group-title small{display:block;color:var(--mute);font-size:10px}
       .pd-links{display:grid;gap:7px}
@@ -83,7 +83,7 @@
         <div class="pd-section-head"><div><h3>همه ابزارهای بارداری</h3><p>امکانات موجود، مرتب‌شده بر اساس نیازهای مادر</p></div><span class="pd-live">یکپارچه و شخصی‌سازی‌شده</span></div>
         <div class="pd-groups">
           <section class="pd-group">
-            <div class="pd-group-title"><span class="pd-group-icon">🌱</span><div><b>سن بارداری و رشد جنین</b><small>محاسبه و مشاهده روند رشد</small></div></div>
+            <div class="pd-group-title"><span class="pd-group-art" role="img" aria-label="Pregnancy and fetal growth illustration"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="pdg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d8e9"/><stop offset="1" stop-color="#e2f1e9"/></linearGradient></defs><rect x="3" y="3" width="90" height="90" rx="27" fill="url(#pdg1)"/><circle cx="49" cy="31" r="12" fill="#d99ab9"/><path d="M35 47c-7 9-7 25 1 32 7 6 23 5 29-3 6-8 1-21-7-28-6-5-16-6-23-1Z" fill="#fff8fc" stroke="#b66f98" stroke-width="3"/><path d="M47 52c-9 1-12 10-7 17 4 6 13 6 17 0 4-6-1-15-10-17Z" fill="#e8a9c9"/><path d="M49 57c-4 3-4 8 0 10 3 2 7-1 7-4 0-4-3-6-7-6Z" fill="#a8cdb7"/><path d="M22 27c4-6 10-8 15-6M69 21c5 1 8 4 10 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="m24 66 4 4 7-9M72 61l3 3 5-7" fill="none" stroke="#75a98c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>سن بارداری و رشد جنین</b><small>محاسبه و مشاهده روند رشد</small></div></div>
             <div class="pd-links">
               <button class="pd-link" type="button" data-pd-target="preg"><span class="pd-link-emoji">📅</span><span class="pd-link-copy"><b>سن بارداری و موعد زایمان</b><small>محاسبه بر اساس LMP و سونوگرافی</small></span><span class="pd-arrow">‹</span></button>
               <button class="pd-link" type="button" data-pd-target="dly"><span class="pd-link-emoji">🗓️</span><span class="pd-link-copy"><b>روزشمار بارداری</b><small>مرور روز و هفته فعلی</small></span><span class="pd-arrow">‹</span></button>
@@ -91,7 +91,7 @@
             </div>
           </section>
           <section class="pd-group">
-            <div class="pd-group-title"><span class="pd-group-icon">💗</span><div><b>پایش سلامت مادر</b><small>ثبت و پیگیری تغییرات</small></div></div>
+            <div class="pd-group-title"><span class="pd-group-art" role="img" aria-label="Maternal health monitoring illustration"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="pdg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0e2"/><stop offset="1" stop-color="#f5e5f1"/></linearGradient></defs><rect x="3" y="3" width="90" height="90" rx="27" fill="url(#pdg2)"/><rect x="20" y="20" width="56" height="57" rx="13" fill="#fff" stroke="#e3b6c8" stroke-width="2.5"/><path d="M31 35h34M31 44h14" stroke="#d9b3c6" stroke-width="3" stroke-linecap="round"/><path d="M28 59h8l5-9 8 17 6-12 4 4h9" fill="none" stroke="#d56f91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 27c-5-8-17-2-13 7 3 6 13 12 13 12s10-6 13-12c4-9-8-15-13-7Z" fill="#e88ba8"/><circle cx="70" cy="70" r="10" fill="#8eb9a0" stroke="#fff" stroke-width="3"/><path d="m66 70 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>پایش سلامت مادر</b><small>ثبت و پیگیری تغییرات</small></div></div>
             <div class="pd-links">
               <button class="pd-link" type="button" data-pd-target="wt"><span class="pd-link-emoji">⚖️</span><span class="pd-link-copy"><b>وزن‌گیری و پایش جنین</b><small>BMI، نمودار و تاریخچه وزن</small></span><span class="pd-arrow">‹</span></button>
               <button class="pd-link" type="button" data-pd-target="gdm"><span class="pd-link-emoji">🩸</span><span class="pd-link-copy"><b>دیابت بارداری</b><small>ثبت قند و مشاهده روند</small></span><span class="pd-arrow">‹</span></button>
@@ -100,7 +100,7 @@
             </div>
           </section>
           <section class="pd-group">
-            <div class="pd-group-title"><span class="pd-group-icon">🗂️</span><div><b>مراقبت‌ها و آزمایش‌ها</b><small>برنامه‌ریزی و پیگیری</small></div></div>
+            <div class="pd-group-title"><span class="pd-group-art" role="img" aria-label="Prenatal care and tests illustration"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="pdg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcecf8"/><stop offset="1" stop-color="#e8e5f7"/></linearGradient></defs><rect x="3" y="3" width="90" height="90" rx="27" fill="url(#pdg3)"/><rect x="19" y="23" width="43" height="52" rx="8" fill="#fff" stroke="#9ebbd6" stroke-width="2.5"/><path d="M29 19h23v10H29z" rx="3" fill="#8eaccb"/><path d="M29 41h23M29 50h17M29 59h19" stroke="#a9bfd5" stroke-width="3" stroke-linecap="round"/><path d="M69 37v23l-7 11a7 7 0 0 0 6 10h8a7 7 0 0 0 6-10l-7-11V37" fill="#fff" stroke="#6f9fbd" stroke-width="2.5" stroke-linejoin="round"/><path d="M67 64h12l4 7a7 7 0 0 1-7 10h-4a7 7 0 0 1-7-10Z" fill="#b9d8ec"/><path d="M66 37h12" stroke="#6f9fbd" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="51" r="3" fill="#8eb9d3"/></svg></span><div><b>مراقبت‌ها و آزمایش‌ها</b><small>برنامه‌ریزی و پیگیری</small></div></div>
             <div class="pd-links">
               <button class="pd-link" type="button" data-pd-target="scr"><span class="pd-link-emoji">🧪</span><span class="pd-link-copy"><b>غربالگری و آزمایش‌ها</b><small>زمان‌بندی مراحل بارداری</small></span><span class="pd-arrow">‹</span></button>
               <button class="pd-link" type="button" data-pd-target="cu"><span class="pd-link-emoji">🩻</span><span class="pd-link-copy"><b>مراقبت‌ها و چکاپ</b><small>ویزیت‌ها و بررسی‌های دوره‌ای</small></span><span class="pd-arrow">‹</span></button>
@@ -108,7 +108,7 @@
             </div>
           </section>
           <section class="pd-group">
-            <div class="pd-group-title"><span class="pd-group-icon">🥗</span><div><b>تغذیه و مراحل بعدی</b><small>سبک زندگی و ادامه مراقبت</small></div></div>
+            <div class="pd-group-title"><span class="pd-group-art" role="img" aria-label="Nutrition and postpartum care illustration"><svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="pdg4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1f1df"/><stop offset="1" stop-color="#fff0d9"/></linearGradient></defs><rect x="3" y="3" width="90" height="90" rx="27" fill="url(#pdg4)"/><path d="M48 29c-13-15-31 0-24 17 6 15 24 28 24 28s18-13 24-28c7-17-11-32-24-17Z" fill="#f18b8c"/><path d="M48 29c-1-9 5-15 14-17-1 9-5 15-14 17Z" fill="#6da77d"/><path d="M48 29c-8-8-17-8-23-4 5 8 13 10 23 4Z" fill="#8ab98b"/><path d="M29 57c6 8 12 12 19 17 7-5 13-9 19-17" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="70" cy="69" r="11" fill="#fff" stroke="#e5cda7" stroke-width="2"/><path d="M70 62v14M63 69h14" stroke="#83ad8d" stroke-width="2.5" stroke-linecap="round"/></svg></span><div><b>تغذیه و مراحل بعدی</b><small>سبک زندگی و ادامه مراقبت</small></div></div>
             <div class="pd-links">
               <button class="pd-link" type="button" data-pd-target="food"><span class="pd-link-emoji">🍎</span><span class="pd-link-copy"><b>تغذیه، مکمل و دارو</b><small>راهنمای انتخاب‌های ایمن</small></span><span class="pd-arrow">‹</span></button>
               <button class="pd-link" type="button" data-pd-target="post"><span class="pd-link-emoji">🤱</span><span class="pd-link-copy"><b>مراقبت‌های پس از زایمان</b><small>راهنمای دوره پس از تولد</small></span><span class="pd-arrow">‹</span></button>
