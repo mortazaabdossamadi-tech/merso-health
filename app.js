@@ -1315,19 +1315,19 @@ function renderNav(){
   const o=on?(ORD[st]||[]):[];
   const L=o.map(id=>tabs.find(t=>t[0]===id)).filter(Boolean).concat(tabs.filter(t=>o.indexOf(t[0])<0)).filter(t=>hid.indexOf(t[0])<0||t[0]===cur);
   const groups=[
-    {id:'account',title:'خانه و پرونده من',desc:'نمای کلی، برنامه شخصی و اطلاعات حساب',items:['home','plan','prof']},
-    {id:'pregnancy',title:'بارداری و زایمان',desc:'سن بارداری، وزن، قند، تغذیه و مراقبت‌ها',items:['preg','wt','gdm','scr','food','post','cu']},
-    {id:'women',title:'سلامت عمومی زنان',desc:'قاعدگی، ترشحات و ارزیابی‌های سلامت زنان',items:['women','period','disch']},
-    {id:'prevention',title:'پیشگیری و تنظیم خانواده',desc:'روش‌های پیشگیری، اثربخشی، ایمنی و پیشگیری اورژانسی',items:['contraception']},
-    {id:'tracking',title:'پایش و ثبت علائم',desc:'بررسی علائم، راهنمای فوریت و دفتر ثبت روزانه',items:['check','log']},
-    {id:'services',title:'مشاوره و خدمات',desc:'درخواست ویزیت و ارتباط با کارشناس',items:['consult']}
+    {id:'account',title:'خانه و پرونده من',desc:'نمای کلی، برنامه شخصی و اطلاعات حساب',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#f5e2ef"/><path d="M14 29 32 14l18 15v20H14Z" fill="#fff" stroke="#9a527e" stroke-width="3" stroke-linejoin="round"/><path d="M26 49V35h12v14" fill="#d9a8c7" stroke="#9a527e" stroke-width="2.5"/><circle cx="48" cy="16" r="7" fill="#83b59a"/></svg>',items:['home','plan','prof']},
+    {id:'pregnancy',title:'بارداری و زایمان',desc:'سن بارداری، وزن، قند، تغذیه و مراقبت‌ها',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#f8e3ee"/><circle cx="31" cy="17" r="8" fill="#d995b8"/><path d="M21 29c-8 8-7 22 2 27 9 5 23 1 25-9 2-9-5-18-14-20-5-1-9 0-13 2Z" fill="#fff" stroke="#ad638d" stroke-width="2.5"/><path d="M33 35c-7 1-10 8-6 13 4 5 12 4 14-1 2-5-2-11-8-12Z" fill="#e7a5c5"/><path d="M33 39c-3 2-3 5 0 7 3 1 5-1 5-3s-2-4-5-4Z" fill="#8db89b"/></svg>',items:['preg','wt','gdm','scr','food','post','cu']},
+    {id:'women',title:'سلامت عمومی زنان',desc:'قاعدگی، ترشحات و ارزیابی‌های سلامت زنان',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#fce8ed"/><circle cx="32" cy="25" r="13" fill="#fff" stroke="#c77c9b" stroke-width="3"/><path d="M32 38v14m-7-7h14" stroke="#9a527e" stroke-width="4" stroke-linecap="round"/><path d="M19 17c4-5 8-7 13-7" stroke="#83b59a" stroke-width="3" stroke-linecap="round"/></svg>',items:['women','period','disch']},
+    {id:'prevention',title:'پیشگیری و تنظیم خانواده',desc:'روش‌های پیشگیری، اثربخشی، ایمنی و پیشگیری اورژانسی',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#e9edf9"/><path d="M32 12 49 19v12c0 11-7 18-17 22-10-4-17-11-17-22V19Z" fill="#fff" stroke="#7e8ebd" stroke-width="3" stroke-linejoin="round"/><path d="m23 31 6 6 13-14" fill="none" stroke="#76a98d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',items:['contraception']},
+    {id:'tracking',title:'پایش و ثبت علائم',desc:'بررسی علائم، راهنمای فوریت و دفتر ثبت روزانه',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#e4f1ef"/><rect x="14" y="13" width="36" height="39" rx="7" fill="#fff" stroke="#79a99f" stroke-width="2.5"/><path d="M21 25h22M21 33h9m4 0h9M21 42h22" stroke="#9abdb5" stroke-width="3" stroke-linecap="round"/><path d="m29 33 3 4 5-8" fill="none" stroke="#7baf8d" stroke-width="2.5" stroke-linecap="round"/></svg>',items:['check','log']},
+    {id:'services',title:'مشاوره و خدمات',desc:'درخواست ویزیت و ارتباط با کارشناس',art:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="19" fill="#f7eddf"/><path d="M13 29c0-9 8-16 19-16s19 7 19 16-8 16-19 16h-6l-10 6 3-11c-4-3-6-7-6-11Z" fill="#fff" stroke="#c49b67" stroke-width="2.7" stroke-linejoin="round"/><path d="M23 29h18m-9-9v18" stroke="#8baf91" stroke-width="3.5" stroke-linecap="round"/></svg>',items:['consult']}
   ];
   const markup=groups.map(g=>{
     const items=L.filter(t=>g.items.includes(t[0]));
     if(!items.length)return '';
     const active=items.some(t=>t[0]===cur);
     return `<details class="nav-group" data-nav-group="${g.id}" ${active?'open':''}>
-      <summary><span class="nav-group-copy"><b>${g.title}</b><small>${g.desc}</small></span><span class="nav-group-count">${fa(items.length)}</span></summary>
+      <summary><span class="nav-group-art" aria-hidden="true">${g.art}</span><span class="nav-group-copy"><b>${g.title}</b><small>${g.desc}</small></span><span class="nav-group-count">${fa(items.length)}</span></summary>
       <div class="nav-group-items">${items.map(t=>`<button type="button" class="nav-item" role="tab" data-t="${t[0]}" aria-selected="${t[0]===cur}">${ic(t[0])}<span>${t[1]}</span></button>`).join('')}</div>
     </details>`;
   }).join('');
