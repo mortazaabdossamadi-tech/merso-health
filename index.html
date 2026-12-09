@@ -383,6 +383,26 @@ nav#nav.open{display:block!important;max-width:540px!important;padding:8px 16px 
 .nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;list-style:none;cursor:pointer}
 .nav-group-art{width:92px;height:92px;display:block;flex:none;border-radius:18px;overflow:hidden;background:#f3e8ef;box-shadow:0 5px 15px rgba(75,45,70,.13)}
 .nav-group-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* Photographic icons across all app sections */
+nav#nav .nav-item .ni.photo-ni{width:38px;height:38px;min-width:38px;border-radius:11px;overflow:hidden;padding:0;background:#f8edf3;display:inline-flex}
+nav#nav .nav-item .ni.photo-ni img{display:block;width:100%;height:100%;object-fit:cover}
+.qico{width:40px!important;height:40px!important;border-radius:12px!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;font-size:0!important;color:transparent!important;overflow:hidden}
+.qico svg{display:none!important}
+#go [data-go="preg"] .qico,.home-tool-grid [data-jump="preg"] .qico{background-image:url('https://images.unsplash.com/photo-1710897778422-aa4748478b62?auto=format&fit=crop&w=220&q=80')!important}
+#go [data-go="women"] .qico,.home-tool-grid [data-jump="women"] .qico{background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=220&q=80')!important}
+#go [data-go="check"] .qico,.home-tool-grid [data-jump="check"] .qico{background-image:url('https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=220&q=80')!important}
+#go [data-go="consult"] .qico,.home-tool-grid [data-jump="consult"] .qico{background-image:url('https://images.unsplash.com/photo-1758691462743-f9fc9e430d39?auto=format&fit=crop&w=220&q=80')!important}
+.home-tool-grid [data-jump="wt"] .qico{background-image:url('https://images.unsplash.com/photo-1710897778422-aa4748478b62?auto=format&fit=crop&w=220&q=80')!important}
+.home-tool-grid [data-jump="gdm"] .qico{background-image:url('https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=220&q=80')!important}
+.home-tool-grid [data-jump="food"] .qico{background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=220&q=80')!important}
+.bnav button:not([data-bn="log"]) svg{display:none}
+.bnav button:not([data-bn="log"]){position:relative}
+.bnav button[data-bn="home"]:before,.bnav button[data-bn="toolsMenu"]:before,.bnav button[data-bn="women"]:before,.bnav button[data-bn="prof"]:before{content:"";display:block;width:28px;height:28px;margin:0 auto 3px;border-radius:9px;background-size:cover;background-position:center;box-shadow:0 1px 5px rgba(50,30,45,.12)}
+.bnav button[data-bn="home"]:before{background-image:url('https://images.unsplash.com/photo-1762341116197-fb94a4f37173?auto=format&fit=crop&w=120&q=75')}
+.bnav button[data-bn="toolsMenu"]:before{background-image:url('https://images.unsplash.com/photo-1758691461935-202e2ef6b69f?auto=format&fit=crop&w=120&q=75')}
+.bnav button[data-bn="women"]:before{background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=120&q=75')}
+.bnav button[data-bn="prof"]:before{background-image:url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=120&q=75')}
+
 .nav-group summary{justify-content:flex-start}
 .nav-group-count{margin-right:auto}
 @media(max-width:380px){.nav-group-art{width:78px;height:78px;border-radius:15px}}
@@ -1195,7 +1215,7 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=37" defer></script>
+<script src="./app.js?v=38" defer></script>
 <script src="./update.js?v=4" defer></script>
 
 <script src="./index-frame.js?v=1" defer></script> <script src="./pregnancy-dashboard.js?v=2" defer></script>
