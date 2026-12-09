@@ -381,11 +381,11 @@ nav#nav.open{display:block!important;max-width:540px!important;padding:8px 16px 
 .nav-group{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:17px;margin:8px 0;overflow:hidden;box-shadow:0 3px 12px rgba(70,32,62,.035)}
 .nav-group[open]{border-color:rgba(122,46,92,.27);box-shadow:0 6px 18px rgba(122,46,92,.07)}
 .nav-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;list-style:none;cursor:pointer}
-.nav-group-art{width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:18px;overflow:hidden;filter:drop-shadow(0 4px 7px rgba(75,45,70,.10))}
-.nav-group-art svg{display:block;width:100%;height:100%}
+.nav-group-art{width:92px;height:92px;display:block;flex:none;border-radius:18px;overflow:hidden;background:#f3e8ef;box-shadow:0 5px 15px rgba(75,45,70,.13)}
+.nav-group-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .nav-group summary{justify-content:flex-start}
 .nav-group-count{margin-right:auto}
-@media(max-width:380px){.nav-group-art{width:52px;height:52px}}
+@media(max-width:380px){.nav-group-art{width:78px;height:78px;border-radius:15px}}
 .nav-group summary::-webkit-details-marker{display:none}
 .nav-group summary:after{content:"⌄";color:var(--brand);font-size:19px;line-height:1;transition:transform .18s}
 .nav-group[open] summary:after{transform:rotate(180deg)}
@@ -1195,7 +1195,7 @@ nav#nav .nav-group-items button.nav-item[aria-selected=true] .ni{background:rgba
   <button type="button" data-bn="prof"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>پروفایل</span></button>
 </nav>
 <footer>این برنامه آموزشی است و جایگزین معاینه، تشخیص یا درمان پزشک نیست. در شرایط اورژانسی با ۱۱۵ تماس بگیرید. اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.</footer>
-<script src="./app.js?v=36" defer></script>
+<script src="./app.js?v=37" defer></script>
 <script src="./update.js?v=4" defer></script>
 
 <script src="./index-frame.js?v=1" defer></script> <script src="./pregnancy-dashboard.js?v=2" defer></script>
