@@ -21,6 +21,7 @@ jobs:
           mkdir -p dist
           cp index.html 404.html _headers manifest.webmanifest sw.js icon-192.png icon-512.png app.js bg-medical.jpg merso-logo.png 59432054.txt contraception-engine.html contraception-engine.js index-frame.js update.js app-update.json pregnancy-dashboard.js dist/
           if [ -d fetus ]; then cp -r fetus dist/; fi
+          if [ -d functions ]; then cp -r functions dist/; fi
 
       - name: Validate dashboard JavaScript
         run: node --check pregnancy-dashboard.js
