@@ -1,0 +1,5 @@
+const CACHE_NAME = 'merso-vip-ob-v18';
+const SHELL = ['./','./index.html','./manifest.webmanifest'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('merso-vip-ob-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch', e => {const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==self.location.origin)return;e.respondWith((async()=>{try{const x=await fetch(r);if(x&&x.ok&&x.type==='basic'){const c=await caches.open(CACHE_NAME);c.put(r,x.clone()).catch(()=>{});}return x;}catch(err){const c=await caches.match(r);if(c)return c;if(r.mode==='navigate'){const s=await caches.match('./index.html');if(s)return s;}return new Response('برای فعال‌سازی لایسنس و استفاده، ابتدا یک‌بار آنلاین شوید.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}})());});
