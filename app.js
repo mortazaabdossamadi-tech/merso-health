@@ -2074,22 +2074,41 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     const name=($('#consultName')?.value||'').trim();
     const phone=($('#consultPhone')?.value||'').trim();
     const note=($('#consultNote')?.value||'').trim();
-    if(!service||!date||!time||!name||!phone||!note){toast('لطفاً همه فیلدهای ضروری را تکمیل کنید.');return}
-    const phoneDigits=phone.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\\s-]/g,'');
-    if(!/^09\d{9}$/.test(phoneDigits)){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کنید.');return}
+    if(!service||!date||!time||!name||!phone){
+      toast('لطفاً نوع خدمت، تاریخ، ساعت، نام و شماره تماس را تکمیل کنید.');
+      return;
+    }
+    const phoneDigits=phone
+      .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/[^0-9]/g,'');
+    if(!/^09\d{9}$/.test(phoneDigits)){
+      toast('شماره موبایل را به صورت ۱۱ رقم و با ۰۹ وارد کنید.');
+      $('#consultPhone')?.focus();
+      return;
+    }
     const dateLabel=typeof fmtShort==='function'?fmtShort(date):date;
-    const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phoneDigits,'توضیحات: '+note,'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\n');
-    const chatWindow=window.open('https://ble.ir/midwife_soniya','_blank','noopener,noreferrer');
+    const message=['سلام، درخواست نوبت از سایت مِرسو دارم.','نوع خدمت: '+service,'تاریخ پیشنهادی: '+dateLabel,'بازه زمانی پیشنهادی: '+time,'نام: '+name,'شماره تماس: '+phoneDigits,'توضیحات: '+(note||'ندارد'),'توجه: این درخواست تا زمان تأیید ارائه‌دهنده، نوبت قطعی محسوب نمی‌شود.'].join('\n');
+    // Open the chat directly in the original user gesture to reduce popup blocking.
+    const chatWindow=window.open('https://ble.ir/midwife_soniya','_blank');
     let copied=false;
-    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(message);
+        copied=true;
+      }
+    }catch(err){}
     if(copied){
-      toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی بله ارسال کنید.');
+      toast('متن درخواست کپی شد؛ در گفت‌وگوی بله آن را جای‌گذاری و ارسال کنید.');
     }else{
       const noteBox=$('#consultNote');
       if(noteBox){noteBox.value=message;noteBox.focus();noteBox.select()}
-      toast('متن درخواست آماده شد؛ آن را کپی و در بله ارسال کنید.');
+      toast('کپی خودکار انجام نشد؛ متن درخواست در کادر توضیحات قرار گرفت.');
     }
-    if(!chatWindow)toast('بله را باز کنید و متن درخواست را ارسال کنید.');
+    if(!chatWindow){
+      toast('پنجره بله باز نشد؛ در حال باز کردن بله در همین صفحه هستیم.');
+      window.location.href='https://ble.ir/midwife_soniya';
+    }
   });
 })();;
 
