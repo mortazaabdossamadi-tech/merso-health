@@ -16,5 +16,6 @@
   Cache-Control: no-store, no-cache, must-revalidate
 
 /obstetric-emergency/*
+  ! Content-Security-Policy
   Content-Security-Policy: default-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.merso1405.ir; frame-src 'self' data: blob:; worker-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests
   Cache-Control: no-cache
