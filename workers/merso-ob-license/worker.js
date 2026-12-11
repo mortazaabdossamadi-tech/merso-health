@@ -11,6 +11,17 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:8765"
 ]);
 
+function isAllowedOrigin(origin) {
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  try {
+    const u = new URL(origin);
+    return u.protocol === "https:" &&
+      (u.hostname === "healthproject-7zr.pages.dev" || u.hostname.endsWith(".healthproject-7zr.pages.dev"));
+  } catch {
+    return false;
+  }
+}
+
 function corsHeaders(origin) {
   const headers = {
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -19,7 +30,7 @@ function corsHeaders(origin) {
     "Cache-Control": "no-store, max-age=0",
     "Vary": "Origin"
   };
-  if (ALLOWED_ORIGINS.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  if (isAllowedOrigin(origin)) headers["Access-Control-Allow-Origin"] = origin;
   return headers;
 }
 
