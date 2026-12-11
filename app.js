@@ -2045,7 +2045,7 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
       if(isMob){
         e.preventDefault();
         window.location.href='tg://resolve?domain=midwife_soniya';
-        setTimeout(()=>{window.open('https://t.me/midwife_soniya','_blank','noopener,noreferrer')},900);
+        setTimeout(()=>{window.open('https://ble.ir/midwife_soniya','_blank','noopener,noreferrer')},900);
       }
     };
   }
@@ -2083,13 +2083,13 @@ $('#bkToggle').onclick=()=>{$('#bkBox').hidden=!$('#bkBox').hidden};
     let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(message);copied=true}}catch(err){}
     if(copied){
-      toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی تلگرام ارسال کنید.');
+      toast('متن درخواست کپی شد؛ آن را در گفت‌وگوی بله ارسال کنید.');
     }else{
       const noteBox=$('#consultNote');
       if(noteBox){noteBox.value=message;noteBox.focus();noteBox.select()}
-      toast('متن درخواست آماده شد؛ آن را کپی و در تلگرام ارسال کنید.');
+      toast('متن درخواست آماده شد؛ آن را کپی و در بله ارسال کنید.');
     }
-    if(!chatWindow)toast('تلگرام را باز کنید و متن درخواست را ارسال کنید.');
+    if(!chatWindow)toast('بله را باز کنید و متن درخواست را ارسال کنید.');
   });
 })();;
 
