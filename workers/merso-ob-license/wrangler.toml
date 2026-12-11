@@ -1,0 +1,8 @@
+name = "merso-ob-license"
+main = "worker.js"
+compatibility_date = "2026-12-11"
+workers_dev = false
+
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "71fc956198914c15b77e9695b0136661"
